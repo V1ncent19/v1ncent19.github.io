@@ -4,6 +4,15 @@
 
 最初走查是候选建议；下文后续记录包含实际修改、撤销与试验。**当前定稿以 `FEATURE_HOME_NAVIGATION.md` 和 `FEATURE_TRAVEL_LOG.md` 为准**，不能把历史参数当成现行规则。About 整组文字下移只讨论过，尚未实施；用户已撤回后续 Anitabi 幕布故障报告。
 
+## 2026-11-30 Egypt 与 Playground 发布验收
+
+- 完整静态导出通过；Egypt、Playground、资源引用、双语字段与轨迹镜像检查通过。改动文件 ESLint 无错误；`TravelMap.tsx` 原有两条 effect 依赖警告保留。
+- Chrome 1440 × 960 核对中英文 Egypt 页面：十个日期、30 个时段头、38 个定位段，无自动填充标题；原文字词、时间边界和疑问编号保持不变。图书馆／教堂、开罗市中心／城堡等合并时段中，激活条连续，地图与时间仍跟随内部阅读位置。
+- 390 × 844 窄屏无横向溢出；PTES 原章节标题和样式不变。
+- Playground 静音进入后默认播放，地图点选保持播放；手动暂停后再次选点恢复播放。埃及日出近景连续采集 296 帧，实际 GPU 程序包含固定距离体积采样和面积过滤，地面 16 点光锥、4096² 阴影与缓存版本正确，浏览器无运行错误。保留远程已有的全景移动降采样及近景逐帧阴影更新。
+- 中英文首页、Project 和旅行页均有 Playground 入口。旅行页 Egypt 卡片已显示 `IMG_3476` 的 WebP 封面；Gallery `img-3673` 为精选，灯箱分别显示 Dusk on the Nile／尼罗河暮色，加载 1390 × 1680 的清晰图，下载文件名为 `IMG_3673.webp`。
+- 本轮部署目标为 `main` 的 GitHub Pages 工作流；线上复核另以发布完成后的页面为准。
+
 ## 范围与方法
 
 在本地站点以桌面浏览器约 1250 × 710 的视口浏览首页、About、CV、Travel、Blog、Project、Guestbook、长文详情、`/travel/just-because/` 和 `/travel/ptes-2025/`。实际操作了 About 的事实卡片展开、Travel 的清单展开和图库筛选/排序、照片灯箱键盘翻页、Blog 搜索、旅行日志滚动联动及按日期跳转。Guestbook 的 Giscus 评论区可见。

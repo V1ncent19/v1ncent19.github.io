@@ -1,7 +1,37 @@
 # Handover — 站点现状与新功能启动入口
 
-**最后更新：2026-11-16。** 这是 `structure_file/` 的主入口。接手时**先读这一份**，再按需查：
+**最后更新：2026-11-30。** 这是 `structure_file/` 的主入口。接手时**先读这一份**，再按需查：
 `ARCHITECTURE.md`（系统怎么搭的）、`CONVENTIONS.md`（该怎么做）、`FEATURE_TRAVEL_LOG.md`（公共日志）、`FEATURE_GUATEMALA_TERRAIN_LOG.md`（Guatemala 三维地形日志）、`FEATURE_PILGRIMAGE.md`（巡礼页）、`FEATURE_HOME_NAVIGATION.md`（首页、导航、标签与卡片）。
+
+---
+
+## 2026-11-30 Egypt 2026 日志、花窗与照片
+
+实际旅行日志为 `/travel/egypt-2026/` 和 `/travel/zh/egypt-2026/`，与旧的直达行前计划 `/travel/egypt2026/` 分开。人工正文在 `content/travel/egypt-2026/story.json`；十天共 30 个可见时段，内部保留 38 个原始定位段。相邻同名时段只显示一次编号、胶囊和完整激活条，不自动补标题。原文仅整理段落与混排空格；待确认的时间归属单列在 `TIMING_REVIEW.md`。保留 Beta 和整理期 `noindex`。
+
+公开 GPS 快照入库 `generated/travel/egypt-2026/`，构建时由 `sync:data` 镜像大轨迹。三段机场间航线采用大圆，飞机沿球面切线朝向，跨夜飞行保持时间连续。私有年度 GPS、原稿和全尺寸原图均不发布。
+
+Playground 现为五扇实窗、三扇预留空窗；Egypt 使用 `ring-1-02`，原四扇的图集序号保持不变。窗面分片、装饰格、地面与空气彩光共用动态。日出光影用固定距离体积采样、面积过滤及 4096² 阴影图稳定连续播放。加载时保持赤道晨光，Enter 时开始播放；地图选点继续或恢复播放，保留当前模拟时刻。合并保留远程主分支已有的访问统计、双语入口、相机惯性和夜间材质更新。
+
+日志封面取自花窗原始照片 `IMG_3476.jpeg`，发布版为 `public/assets/photos/travel/egypt-2026/cover.webp`。Gallery 新增精选 `img-3673`，标题 Dusk on the Nile／尼罗河暮色，拍摄时间与坐标由 EXIF 读取。相册现为 50 张，两档 WebP 入库，原图留在被忽略的 `original/`。
+
+本轮通过 Egypt、Playground、资源引用、双语字段和轨迹镜像检查；完整静态构建通过。浏览器及发布检查记录见 `INTERACTION_AUDIT.md`。此前各节保留历史状态，现行日志与窗位数量以本节为准。
+
+---
+
+## 2026-11-17 页面访问量迁移到 GoatCounter
+
+首页 Page views 不再请求 Busuanzi。全站追踪组件在
+`components/analytics/goatcounter.tsx`：根布局只在 `tuoruipeng.com` / `www.tuoruipeng.com`
+加载固定 SRI 的 GoatCounter v5 脚本，并在每次 Next.js pathname 变化时手动发送 page view；
+`no_onload` 防止首屏重复，`no_session` 让指标与页面上的 Page views 文案一致。本地开发和
+GitHub Pages 预览域名不计数。
+
+中英文首页通过 `components/home/site-page-views.tsx` 读取公开的 `TOTAL.json`，显示
+`content/site/profile.json` 中 `legacyStats.sitePvBaseline`（当前 24,823）加 GoatCounter
+新计数。GoatCounter 账号代号也配置在同一文件的 `analytics.goatCounterCode`；它不是密钥。
+账号设置必须打开 **Allow adding visitor counts on your website**，否则公开总数接口只会回退
+显示旧基线。GoatCounter 的公开访客计数最多缓存约四小时，因此首页数字不会逐次实时跳动。
 
 ---
 
