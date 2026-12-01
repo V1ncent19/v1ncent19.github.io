@@ -34,7 +34,7 @@
 - ⚠️ 旧计划「Gallery 在主导航」已废，**且 `/gallery` 路由本身已于 2026-09-28 删除** ——
   完整相册体验并进 `/travel` 的「Stories & frames」（`GalleryView` 组件仍被 `/travel` 消费）。
 - 中文嵌套 `/zh`；blog slug kebab-case；单数 `project`。
-- Egypt 实际日志使用标准 `/travel/egypt-2026/` 与 `/travel/zh/egypt-2026/`；行前计划的直达地址为 `/travel/egypt2026/`，二者分别维护。
+- Egypt 日志使用标准双语路由 `/travel/egypt-2026/` 与 `/travel/zh/egypt-2026/`。
 - `bilingualBases` 现在**由 `navItems` 推导**（`content/site/navigation.ts`），不再手工维护。
 - ⚠️ 旧计划「Cloudflare Pages 部署」已改为 **GitHub Pages**（现部署 v1ncent19.github.io，public/CNAME）。
 

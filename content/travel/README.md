@@ -13,7 +13,6 @@ content/travel/
   guatemala-2026/          card.json, story.json
   france-2024/             card.json, story.json
   egypt-2026/              card.json, story.json, gps.json
-  egypt2026/               guide.md (direct URL only; no card.json)
 
 generated/travel/
   ptes-2025/               sanitized track.json, diagnostics.json
@@ -60,8 +59,3 @@ The common shell, layouts, transitions and mobile split are documented in
 `structure_file/FEATURE_TRAVEL_LOG.md`. Trip-specific generation and privacy
 rules are in `FEATURE_PILGRIMAGE.md`, `FEATURE_GUATEMALA_TERRAIN_LOG.md`, and
 `content/travel/france-2024/README.md`.
-
-`egypt2026/` is an unlisted itinerary draft at `/travel/egypt2026/`, not a
-registered travel log. It has no `card.json`, so it does not appear in the
-Travel hub, Blog, Recent Posts, or site navigation. `noindex` is a search
-request, not access control; the page and repository content remain public.

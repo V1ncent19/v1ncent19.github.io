@@ -49,5 +49,3 @@
 旅行卡片封面为花窗原始素材 `IMG_3476.jpeg`，WebP 发布版在 `public/assets/photos/travel/egypt-2026/cover.webp`；原图在同主题被忽略的 `original/` 目录。它与 Gallery 精选 `img-3673`（Dusk on the Nile）是两张不同的照片，后者的标题和精选开关维护在 `content/travel/gallery/items.json`。
 
 `content/playground/travelogues.json → travelogues` 已启用本篇，使用 `assetId: "egypt"`、窗位 `ring-1-02`，位于 France 和 Iberia 之间。绘稿为 `assets-src/playground/egypt-nile.png`，保留已确认的帆船构图、分片和蜂蜜金／青绿配色；共用哥特石框、透射与折射材质、分片闪烁、悬浮埋线，以及地面和空气彩光同步。装饰格、图集及后续修改见 [素材规范](../../../structure_file/AtelierDuVitrail/ASSETS.md)。
-
-原行前计划位于 `content/travel/egypt2026/guide.md`，网址为 `/travel/egypt2026/`，与本篇旅行日志分别维护。

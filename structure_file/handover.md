@@ -1,6 +1,6 @@
 # Handover — 站点现状与新功能启动入口
 
-**最后更新：2026-11-30。** 这是 `structure_file/` 的主入口。接手时**先读这一份**，再按需查：
+**最后更新：2026-12-01。** 这是 `structure_file/` 的主入口。接手时**先读这一份**，再按需查：
 `ARCHITECTURE.md`（系统怎么搭的）、`CONVENTIONS.md`（该怎么做）、`FEATURE_TRAVEL_LOG.md`（公共日志）、`FEATURE_GUATEMALA_TERRAIN_LOG.md`（Guatemala 三维地形日志）、`FEATURE_PILGRIMAGE.md`（巡礼页）、`FEATURE_HOME_NAVIGATION.md`（首页、导航、标签与卡片）。
 
 ---
@@ -9,7 +9,7 @@
 
 后续界面命名统一为 Wanderlogue／Wanderlogues，Travel 卡片的阅读链接共用 `lib/i18n.ts`，不再按篇覆盖；链接上方的地图类型说明仍使用各篇原有 `cardMeta`。注册表改为渲染时调用 `getTripCards()`，修复本地开发进程保留旧卡片资料、导致 Egypt 封面节点未生成的问题。卡片布局、遮罩及悬浮圆形展开参数不变；详细规则见 `FEATURE_HOME_NAVIGATION.md`。
 
-实际旅行日志为 `/travel/egypt-2026/` 和 `/travel/zh/egypt-2026/`，与旧的直达行前计划 `/travel/egypt2026/` 分开。人工正文在 `content/travel/egypt-2026/story.json`；十天共 30 个可见时段，内部保留 38 个原始定位段。相邻同名时段只显示一次编号、胶囊和完整激活条，不自动补标题。原文仅整理段落与混排空格；待确认的时间归属单列在 `TIMING_REVIEW.md`。保留 Beta 和整理期 `noindex`。
+实际旅行日志为 `/travel/egypt-2026/` 和 `/travel/zh/egypt-2026/`。旧的独立行前计划已在 2026-12-01 移除。人工正文在 `content/travel/egypt-2026/story.json`；十天共 30 个可见时段，内部保留 38 个原始定位段。相邻同名时段只显示一次编号、胶囊和完整激活条，不自动补标题。原文仅整理段落与混排空格；待确认的时间归属单列在 `TIMING_REVIEW.md`。保留 Beta 和整理期 `noindex`。
 
 公开 GPS 快照入库 `generated/travel/egypt-2026/`，构建时由 `sync:data` 镜像大轨迹。三段机场间航线采用大圆，飞机沿球面切线朝向，跨夜飞行保持时间连续。私有年度 GPS、原稿和全尺寸原图均不发布。
 
@@ -51,11 +51,8 @@ Playground 随 `main` 的静态构建与 GitHub Pages 工作流发布。现役�
 
 ## 2026-11-06 发布分支统一
 
-`main` 定为唯一发布分支。Guatemala／France 日志和此前独立的 `/travel/egypt2026/`
-行程概览均汇入 `main`。埃及页只有直达 URL，无 `card.json`，不进入站内导航、
-Travel hub、Blog 或 Recent Posts；`noindex` 不是访问控制。正文真源在
-`content/travel/egypt2026/guide.md`。相册徽章源在 `assets-src/gallery-badges/`；
-灯箱可下载当前展示的 `large` WebP。
+`main` 定为唯一发布分支，Guatemala／France 日志汇入 `main`。
+相册徽章源在 `assets-src/gallery-badges/`，灯箱可下载当前展示的 `large` WebP。
 
 ---
 
