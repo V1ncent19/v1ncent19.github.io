@@ -248,7 +248,7 @@ export const copy: Record<Lang, Copy> = {
     blog: {
       eyebrow: "Essays · notes · recipes",
       title: "Blog",
-      lead: "Study notes and half-formed ideas alongside recipes and the occasional travel log. Posts are indexed here in the language they were written in.",
+      lead: "Study notes and half-formed ideas alongside recipes and the occasional Wanderlogue. Posts are indexed here in the language they were written in.",
       statPosts: "Posts",
       statCategories: "Categories",
       statLatest: "Latest",
@@ -260,13 +260,13 @@ export const copy: Record<Lang, Copy> = {
       sortDate: "By date",
       sortTitle: "By title",
       minRead: "min read",
-      readTravel: "Read the log",
+      readTravel: "Read the Wanderlogue",
       allPosts: "All posts",
       category: {
         knowledge: "Mathematics & Statistics",
         cuisine: "Cuisine",
         documentation: "Documentation",
-        travel: "Travel logs",
+        travel: "Wanderlogues",
       },
       lang: { zh: "中文", en: "English", mix: "中文 / English" },
       empty: "Nothing matches that search — try another keyword or clear the filters.",
@@ -404,7 +404,7 @@ export const copy: Record<Lang, Copy> = {
       sortDate: "按时间",
       sortTitle: "按标题",
       minRead: "分钟",
-      readTravel: "阅读旅行志",
+      readTravel: "阅读碎碎念",
       allPosts: "全部文章",
       category: {
         knowledge: "数学与统计",

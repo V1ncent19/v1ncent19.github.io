@@ -1,6 +1,6 @@
 # 首页、总导航与标签：当前定稿
 
-最后核对：2026-11-17。本文记录当前实现；交互试验与被撤销方案见 `INTERACTION_AUDIT.md`，不要将旧参数当作现行规则。
+最后核对：2026-11-30。本文记录当前实现；交互试验与被撤销方案见 `INTERACTION_AUDIT.md`，不要将旧参数当作现行规则。
 
 ## 文件与职责
 
@@ -16,6 +16,13 @@
 | `components/gallery/gallery-view.tsx` | StoryTile 的 320ms 确认、站内路由、画廊返回设置恢复 |
 | `lib/travel/log/entry-transition.ts` | Travel 卡片源页蓝幕及目标页接管；详细机制见 `FEATURE_TRAVEL_LOG.md` |
 | `app/globals.css` | 导航底板、标题胶囊、确认图形及辅助标签样式 |
+
+## Travel 故事卡片
+
+- 互动游记的英文名称统一为 `Wanderlogue`，阅读 CTA 为 `Read the Wanderlogue`（中文“阅读碎碎念”），与 Blog、Recent Posts 共用 `copy.*.blog.readTravel`。链接上方的说明保留原文，由各篇 `cardMeta` 描述 3D 地形、巡礼地图等特点，不强制换成统一分类。
+- `card.json` 管理标题、封面、地点、说明、统计和各篇状态；不再使用 `cardCta` 覆盖阅读按钮。`cardMeta` 和 `cardFacts` 继续按巡礼、徒步、多日行程配置。故事卡的编号、Beta、精选排序、布局和原有悬浮／点击确认保持原规则。
+- `getTripCards()` 在页面渲染时读取 `card.json`，不保留模块初始化时的全局数组。否则 Next 开发进程会把后来添加的封面或元数据遗漏，直到重启。静态发布仍在编译时读取，浏览器不额外请求卡片 JSON。
+- 封面有值时必须生成 `.story-orb > img`，共用从右下向外展开的 500ms 圆形裁切与原遮罩。排查缺图时先检查节点和数据，再检查裁切动画；不能用调色掩盖节点缺失。
 
 ## 首页导航卡片
 

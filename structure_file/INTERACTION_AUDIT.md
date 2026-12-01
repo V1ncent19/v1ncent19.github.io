@@ -4,6 +4,14 @@
 
 最初走查是候选建议；下文后续记录包含实际修改、撤销与试验。**当前定稿以 `FEATURE_HOME_NAVIGATION.md` 和 `FEATURE_TRAVEL_LOG.md` 为准**，不能把历史参数当成现行规则。About 整组文字下移只讨论过，尚未实施；用户已撤回后续 Anitabi 幕布故障报告。
 
+## 2026-11-30 Wanderlogue 命名与 Egypt 卡片封面
+
+- 阅读链接统一为英文 `Read the Wanderlogue`、中文“阅读碎碎念”，Travel 卡片链接上方的说明保留各篇原有 `cardMeta`。Blog、Recent Posts 的游记分类和 Playground 的游记称呼同步为 Wanderlogue／Wanderlogues。
+- 在用户当前 Edge 的 `127.0.0.1:4232/travel/` 复现 Egypt 卡片缺少 `.story-orb` 和图片节点；其他卡片存在。原因是模块初始化时缓存了 `card.json`，遗漏后补封面。改为渲染时调用 `getTripCards()`；同一个 Edge 页面热更新后图片节点出现，加载到 1141px 宽的封面，展开／收回恢复。遮罩、圆形裁切及 500ms 时序保持原样。
+- 注册表回归检查在不重新导入模块的情况下添加封面、修改标题，后续读取均得到新值。Chrome 静态预览核对中英文五张卡片的独立说明、统一 CTA 和封面；检测到展开过程的中间半径，最终 142%，移开回到 0%。390px 窄屏无横向溢出，浏览器无运行错误。
+- 全站 80 页静态编译、改动代码 ESLint、引用和双语字段检查通过；Egypt 和 Playground 专项检查通过。
+- 发布前按作者当前清单重新核对中英文 Travel／About：17 个已到访、10 个心愿地点，Egypt 排首位，条目名称与顺序逐项一致。Playground 实际加载五扇花窗，显示 Wanderlogue 欢迎语，并默认播放光位时间。窄屏检查等待客户端分列与字体布局稳定后通过。
+
 ## 2026-11-30 Egypt 与 Playground 发布验收
 
 - 完整静态导出通过；Egypt、Playground、资源引用、双语字段与轨迹镜像检查通过。改动文件 ESLint 无错误；`TravelMap.tsx` 原有两条 effect 依赖警告保留。

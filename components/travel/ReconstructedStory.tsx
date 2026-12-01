@@ -157,7 +157,7 @@ export default function ReconstructedStory({ data, lang, reading, onReading, foc
 
   return <div className="fr-story" ref={rootRef}>
     <header className="fr-hero">
-      <div className="fr-hero-eyebrow">{data.story.dateLabel} · {lang === "zh" ? "旅途手记" : "Travel notebook"}</div>
+      <div className="fr-hero-eyebrow">{data.story.dateLabel} · {lang === "zh" ? "旅途手记" : "Wanderlogue"}</div>
       <h1>{lang === "zh" ? data.story.title : "Europe 2024 · Pages from the Road"}</h1>
       <p className="fr-hero-subtitle">{data.story.subtitle}</p>
       <p className="fr-hero-intro">{data.story.intro}</p>
@@ -179,6 +179,6 @@ export default function ReconstructedStory({ data, lang, reading, onReading, foc
         <p className="fr-cuisine-source">{lang === "zh" ? "餐馆简评见 " : "Meals along the way are recorded in: "}<a href={CUISINE_URL}>{lang === "zh" ? "2024 巴黎餐馆简评 ↗" : "2024 Paris restaurant reviews ↗"}</a></p>
       </section>
     </main>
-    <ChapterNavigation chapters={chapters} activeId={reading.dayId} scopeRef={rootRef} kind="reconstructed" lang={lang} title={lang === "zh" ? "2024 欧洲春游" : "Europe 2024"} />
+    <ChapterNavigation chapters={chapters} activeId={reading.dayId} scopeRef={rootRef} kind="reconstructed" lang={lang} title={lang === "zh" ? "2024 西欧春游" : "Western Europe 2024"} />
   </div>;
 }

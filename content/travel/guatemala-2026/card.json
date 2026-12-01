@@ -26,10 +26,6 @@
     "en": "Interactive 3D terrain log",
     "zh": "攀登地图"
   },
-  "cardCta": {
-    "en": "Climb the route",
-    "zh": "阅读旅行志"
-  },
   "cardFacts": {
     "en": ["2 days", "June 1, 2026", "3,617 m"],
     "zh": ["2 日", "2026.06.01", "3,617 m"]

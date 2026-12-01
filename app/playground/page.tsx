@@ -5,7 +5,7 @@ import { windows } from "@/assets-src/playground/window-gallery.mjs";
 import manifest from "@/content/playground/travelogues.json";
 import intro from "@/content/playground/intro.json";
 import { pick } from "@/lib/localized";
-import { tripCards } from "@/lib/travel/trips";
+import { getTripCards } from "@/lib/travel/trips";
 import "./playground.css";
 
 export const metadata: Metadata = {
@@ -14,6 +14,7 @@ export const metadata: Metadata = {
 };
 
 export default function PlaygroundPage() {
+  const tripCards = getTripCards();
   const seen = new Set<string>();
   const entries: TravelWindow[] = manifest.travelogues.map((entry) => {
     const trip = tripCards.find(({ id }) => id === entry.tripId);

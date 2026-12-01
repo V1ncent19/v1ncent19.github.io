@@ -37,6 +37,8 @@ into the initial page bundle. `npm run sync:data` mirrors it byte for byte from
 
 ## Editing a trip
 
+The journeys are called **Wanderlogues**, with the shared CTA **Read the Wanderlogue** (Chinese: 阅读碎碎念) in `lib/i18n.ts`. Keep the descriptive line above the link in each trip's `cardMeta`; it can describe a 3D terrain map or pilgrimage. The title, cover, stops, flags and optional `cardFacts` also stay in `card.json`; `cardCta` no longer overrides the reading link. `getTripCards()` reads the cards when a server page renders, so refreshing a development page picks up new cover and metadata values without restarting Next.
+
 | Trip | Edit | Generated data used by the page |
 |---|---|---|
 | PTES | `card.json`, `trip.json`, `scenes.json`, `attractions.json` | `generated/travel/ptes-2025/track.json` (fetched through the unchanged public URL) |

@@ -341,7 +341,7 @@ export default function PlaygroundExperience({ entries }: { entries: TravelWindo
       <div inert={opening !== "done" || Boolean(closing)} aria-hidden={opening !== "done" || Boolean(closing) || undefined}>
         <div ref={sceneAction} className="playground-scene" aria-busy={status === "loading"}
           role={selected ? "button" : undefined} tabIndex={selected && !flight ? 0 : undefined}
-          aria-label={selected ? `Open travelogue: ${selected.title}` : undefined} aria-disabled={flight ? true : undefined}
+          aria-label={selected ? `Open Wanderlogue: ${selected.title}` : undefined} aria-disabled={flight ? true : undefined}
           onKeyDown={(event) => {
             if (!selected || event.target !== event.currentTarget || (event.key !== "Enter" && event.key !== " ")) return;
             event.preventDefault();
@@ -422,7 +422,7 @@ export default function PlaygroundExperience({ entries }: { entries: TravelWindo
                 onClick={() => onStep(1)}>→</button>
             </nav>
           )}
-          <nav ref={mainActions} className="playground-logs sundial-menu-logs" aria-label="Travelogues" tabIndex={-1} inert={Boolean(selected)}>
+          <nav ref={mainActions} className="playground-logs sundial-menu-logs" aria-label="Wanderlogues" tabIndex={-1} inert={Boolean(selected)}>
             {entries.map(({ id, label, href }, index) => status === "unavailable"
               ? <Link key={id} href={href} onNavigate={() => rememberTravelLogSource(href)}>{label} <span aria-hidden="true">↗</span></Link>
               : <button key={id} type="button" aria-label={`Preview ${label}`} disabled={status !== "ready"} data-active={hoverIndex === index || undefined} data-window-index={index}
@@ -461,7 +461,7 @@ export default function PlaygroundExperience({ entries }: { entries: TravelWindo
             {status === "ready" && (
               <div className="sundial-opening-options">
                 <h2 id="sundial-opening-title">
-                  <span className="sundial-opening-greeting">Welcome to my TravelLog Garden</span>{" "}
+                  <span className="sundial-opening-greeting">Welcome to my Wanderlogue Garden</span>{" "}
                   <span lang="fr">Atelier du <em>Vitrail</em></span>
                 </h2>
                 <div>

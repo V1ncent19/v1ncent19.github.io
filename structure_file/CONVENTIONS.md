@@ -40,6 +40,8 @@
 
 ## 四、内容与功能定案
 
+- 互动游记的英文名称统一为 **Wanderlogue**（复数 **Wanderlogues**）。Travel 故事卡共用阅读 CTA，链接上方的地图类型说明保留各篇原文；Blog、Recent Posts、Playground 等入口沿用同一名称。路由、内部类型和文件名保持稳定，不能为显示命名而迁移 URL。
+
 - 首页无搜索框、无评论区；Site Statistics 用 legacy 基线占位（真实旧不蒜子数值待用户补）。
 - giscus：博文详情页 + Guestbook（term 固定 "index"，改名会孤儿化历史评论）；其余页面不挂。
 - OtherActivity / joke → documentation 博文；HighDim2024 是 Project 下的长笔记；三篇未发布草稿（HMC/NTK/Mahalanobis）不迁移。

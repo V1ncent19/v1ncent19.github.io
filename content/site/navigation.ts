@@ -81,7 +81,7 @@ export const navItems: NavItem[] = [
     order: 3,
     label: { en: "Travel", zh: "旅行" },
     summary: {
-      en: "Interactive trip logs with GPS maps.",
+      en: "Interactive Wanderlogues with maps.",
       zh: "交互式旅行志与 GPS 地图。",
     },
     href: { en: "/travel", zh: "/travel/zh" },

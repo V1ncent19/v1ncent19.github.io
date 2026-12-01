@@ -9,6 +9,7 @@
 | 博文 | `content/blog/*.md` | frontmatter：title/date/category；`_drafts/` 不发布 |
 | About 正文 | `content/about/en.md` / `zh.md` | 手写双语，不自动翻译 |
 | About 爱好/事实板、世界地图板 | `content/about/personality.json`、`travel.json`、`facts.tsx` | `facts.tsx` 是「封缄卡片」的富文本（含内联链接，所以是 tsx 不是 json）；组件只负责渲染 |
+| Travel／About 地球仪与地点清单 | `content/about/travel.json` | 共用 `visited`／`wishlist`，数组顺序即列表顺序；`collectGlobePoints` 将前者画为实心已到访标点，后者画为虚线心愿标点，双语列表及计数同步 |
 | 项目笔记 | `content/project/*.md` | frontmatter 的 `summary` 是 `{ en, zh }`；正文加一行 `<!-- zh -->` 就能上下分语言（见 § 双语模型） |
 | CV 条目 | `content/cv/entries.ts` | TS 结构化（桌面双栏布局消费）；含 `cvSections` / `publications` / `cvHonors` / `cvInterests` / `cvRoute` |
 | 相册照片地点/标题 | `content/travel/gallery/items.json` | 服务于 `/travel` 的「Stories & frames」；`place` / `placeLocal` / `title` 是 `{ en, zh }`；人工字段，`gallery:gen` 不会覆盖 |

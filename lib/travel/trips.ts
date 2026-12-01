@@ -60,16 +60,15 @@ export interface TripCard {
   /** object-position for the hover-orb cover, e.g. "center 30%". */
   coverPos?: string;
   /**
-   * Per-trip overrides for the hub card's stat line / meta / CTA.
+   * Per-trip overrides for the hub card's descriptive line and facts.
    *
    * Needed because the default trio ("N days · X km · N GPS pts") only makes
    * sense for a tracked multi-day road trip. The pilgrimage (2026-10-16) is a
    * single 2.5-hour ride whose "photos" are composites, so it counts scenes
-   * rather than GPS samples and reads "Anime pilgrimage map" instead of
-   * "Interactive map log". Omit these and the trip-log defaults apply.
+   * rather than GPS samples, and can explain its own map format.
+   * Only the reading CTA is shared UI copy: "Read the Wanderlogue".
    */
   cardMeta?: { en: string; zh: string };
-  cardCta?: { en: string; zh: string };
   /** The stat line, already formatted. Overrides days/distance/gpsPoints. */
   cardFacts?: { en: string[]; zh: string[] };
 }
@@ -93,12 +92,12 @@ const REQUIRED: (keyof TripCard)[] = [
 /**
  * Read every `content/travel/<id>/card.json`.
  *
- * Synchronous on purpose: this runs once per build, at module evaluation, the
- * same as the hand-written array it replaces. Returning a plain module-level
- * array keeps the two hub pages (`app/travel/page.tsx` and its zh mirror)
- * untouched — they still just import `tripCards`.
+ * Read at render time, not at module evaluation. Next's development process
+ * keeps modules alive across requests; a module-level snapshot would miss
+ * edits to card.json (including newly added cover photos) until restart.
+ * Production still reads these files during static export only.
  */
-function readTripCards(): TripCard[] {
+export function getTripCards(): TripCard[] {
   if (!fs.existsSync(TRAVEL_DIR)) return [];
 
   const cards: TripCard[] = [];
@@ -141,8 +140,6 @@ function readTripCards(): TripCard[] {
   cards.sort((a, b) => a.start.localeCompare(b.start) || a.id.localeCompare(b.id));
   return cards;
 }
-
-export const tripCards: TripCard[] = readTripCards();
 
 /**
  * The date a travel log is PUBLISHED — i.e. the date that card sorts and

@@ -27,7 +27,7 @@ import { copy, type Lang } from "@/lib/i18n";
 import { getBlogPosts, type BlogPostCard } from "@/lib/blog";
 import { toBlogCard } from "@/lib/lede-math";
 import { pick } from "@/lib/localized";
-import { tripCards, tripFacts, tripPostedAt, type TripCard } from "@/lib/travel/trips";
+import { getTripCards, tripFacts, tripPostedAt, type TripCard } from "@/lib/travel/trips";
 
 /** One trip → one index card. Plain-text parts: a trip title has no math. */
 function tripCardAsPost(trip: TripCard, lang: Lang): BlogPostCard {
@@ -55,7 +55,7 @@ function tripCardAsPost(trip: TripCard, lang: Lang): BlogPostCard {
 
 /** Every trip as an index card, in `card.json` order (oldest departure first). */
 export function tripCardsAsPosts(lang: Lang): BlogPostCard[] {
-  return tripCards.map((trip) => tripCardAsPost(trip, lang));
+  return getTripCards().map((trip) => tripCardAsPost(trip, lang));
 }
 
 /**

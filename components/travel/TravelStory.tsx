@@ -211,7 +211,7 @@ function TravelStory({
         ref={(el) => registerSection("__intro__", el)}
       >
         <div className="intro-inner">
-          <p className="kicker">Travel log</p>
+          <p className="kicker">Wanderlogue</p>
           <h1>{trip.title}</h1>
           <p className="intro-meta">
             {trip.start} → {trip.end}

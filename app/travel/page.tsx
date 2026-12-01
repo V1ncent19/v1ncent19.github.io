@@ -5,13 +5,14 @@ import { PlaygroundIntro } from "@/components/travel/playground-intro";
 import { GalleryView, type GalleryStoryTile } from "@/components/gallery/gallery-view";
 import { getGalleryItems, getTravel } from "@/lib/content";
 import { blogPostPath, getBlogPosts } from "@/lib/blog";
-import { tripCards, tripFacts, tripPostedAt } from "@/lib/travel/trips";
+import { getTripCards, tripFacts, tripPostedAt } from "@/lib/travel/trips";
 import { copy } from "@/lib/i18n";
+import { pick } from "@/lib/localized";
 
 export const metadata: Metadata = {
   title: "Travel",
   description:
-    "A draggable globe of every place visited, right beside the title — then a masonry flow where featured interactive trip logs and featured photos share one chronological collection.",
+    "A draggable globe of every place visited, right beside the title — then a masonry flow where featured Wanderlogues and photos share one chronological collection.",
 };
 
 /* The Paris cuisine blog post surfaced as a story tile (image-less, so no
@@ -30,7 +31,7 @@ export default function TravelPage() {
   const galleryItems = getGalleryItems();
   const travel = getTravel();
 
-  const storyTiles: GalleryStoryTile[] = tripCards.map((trip) => ({
+  const storyTiles: GalleryStoryTile[] = getTripCards().map((trip) => ({
     id: `story-trip-${trip.id}`,
     href: `/travel/${trip.id}`,
     travelLog: true,
@@ -41,15 +42,13 @@ export default function TravelPage() {
     title: trip.title.en,
     /* v2 (2026-09-26): basic metainfo only — the blurb excerpt is dropped
        (user request); hover circle-reveal cover mirrors the home gateway.
-       Oct 2026: a trip may override meta/CTA/facts when the trip-log defaults
-       would misdescribe it (the pilgrimage is one morning of composites, not
-       a multi-day GPS track). */
-    meta: trip.cardMeta?.en ?? "Interactive map log",
+       The descriptive line and facts vary by journey; the reading CTA is shared. */
+    meta: pick(trip.cardMeta, "en") || "Interactive map log",
     tags: trip.stops?.en,
     /* Stat line comes from lib/travel/trips so the Blog index card shows the
        exact same numbers (2026-10-17). */
     facts: tripFacts(trip, "en"),
-    cta: trip.cardCta?.en ?? "Read the log",
+    cta: copy.en.blog.readTravel,
     badge: trip.beta ? "Beta" : undefined,
     cover: trip.cover,
     coverPos: trip.coverPos,
@@ -72,7 +71,7 @@ export default function TravelPage() {
          the tile sits at 2024-03-20 in the timeline below. */
       facts: ["2024.03.20"],
       /* One CTA wording across every story tile (user 2026-10-17). */
-      cta: "Read the log",
+      cta: copy.en.blog.readTravel,
       /* Not featured: it rides the regular photo timeline at its own date. Louvre
          sunset thumb for the hover orb (2026-09-26). */
       cover: "/assets/photos/gallery/thumb/img-0462.webp",

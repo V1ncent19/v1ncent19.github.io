@@ -5,9 +5,10 @@ import { PlaygroundIntro } from "@/components/travel/playground-intro";
 import { GalleryView, type GalleryStoryTile } from "@/components/gallery/gallery-view";
 import { getGalleryItems, getTravel } from "@/lib/content";
 import { blogPostPath, getBlogPosts } from "@/lib/blog";
-import { tripCards, tripFacts, tripPostedAt } from "@/lib/travel/trips";
+import { getTripCards, tripFacts, tripPostedAt } from "@/lib/travel/trips";
 import { TranslationNotice } from "@/components/translation-notice";
 import { copy } from "@/lib/i18n";
+import { pick } from "@/lib/localized";
 
 export const metadata: Metadata = {
   title: "旅行志",
@@ -30,7 +31,7 @@ export default function TravelZhPage() {
   const galleryItems = getGalleryItems();
   const travel = getTravel();
 
-  const storyTiles: GalleryStoryTile[] = tripCards.map((trip) => ({
+  const storyTiles: GalleryStoryTile[] = getTripCards().map((trip) => ({
     id: `story-trip-${trip.id}`,
     href: `/travel/zh/${trip.id}`,
     travelLog: true,
@@ -40,13 +41,12 @@ export default function TravelZhPage() {
     title: trip.title.zh,
     /* v2（2026-09-26）：只保留基本 metainfo——摘要小字删除（用户要求）；
        hover 圆形 reveal 封面对齐首页 gateway 卡。
-       2026-10：游记可覆盖 meta/CTA/facts，避免用「N 天 · N 轨迹点」默认
-       文案描述一个上午的合成图巡礼。 */
-    meta: trip.cardMeta?.zh ?? "互动地图游记",
+       描述和统计按巡礼、徒步或多日行程分别配置，阅读 CTA 共用。 */
+    meta: pick(trip.cardMeta, "zh") || "互动地图游记",
     tags: trip.stops?.zh,
     /* 与 Blog 索引卡共用同一份统计行（lib/travel/trips，2026-10-17）。 */
     facts: tripFacts(trip, "zh"),
-    cta: trip.cardCta?.zh ?? "阅读旅行志",
+    cta: copy.zh.blog.readTravel,
     badge: trip.beta ? "Beta" : undefined,
     cover: trip.cover,
     coverPos: trip.coverPos,
@@ -69,7 +69,7 @@ export default function TravelZhPage() {
          就落在 2024-03-20 处。卢浮宫日落缩略图作 hover 封面（2026-09-26）。 */
       facts: ["2024.03.20"],
       /* 三张故事卡统一 CTA 文案（2026-10-17 用户要求）。 */
-      cta: "阅读旅行志",
+      cta: copy.zh.blog.readTravel,
       cover: "/assets/photos/gallery/thumb/img-0462.webp",
       /* 非精选：按日期并入普通照片时间线。 */
       date: "2024-03-20",
