@@ -7,8 +7,8 @@ Why: the upstream TTF is 28 MB (full HK inherited-glyph set). Shipping it raw
 would dominate first load on GitHub Pages. The subset keeps only glyphs the
 font actually provides among (a) every CJK char found in the repo's source of
 truth (content/, lib/i18n.ts, app/, components/) plus (b) a standing safety
-set — CJK punctuation, fullwidth forms and common units — so short edits
-rarely need a re-run. Chars outside the subset fall back to Noto Serif SC per
+set and (c) the character coverage of the checked-in subset.
+Chars outside the subset fall back to Noto Serif SC per
 the CSS stack; visitors with the font installed locally use their full copy
 first (src: local() precedes the url in @font-face).
 
@@ -75,12 +75,18 @@ def harvest_chars() -> str:
 
 
 def main() -> int:
+    from fontTools.ttLib import TTFont
+
     if not SRC_TTF.is_file():
         print(f"source TTF missing: {SRC_TTF}", file=sys.stderr)
         return 1
     OUT_WOFF2.parent.mkdir(parents=True, exist_ok=True)
 
-    text = harvest_chars()
+    chars = set(harvest_chars())
+    if OUT_WOFF2.is_file():
+        with TTFont(OUT_WOFF2, lazy=True) as font:
+            chars.update(map(chr, font.getBestCmap()))
+    text = "".join(sorted(chars))
     print(f"harvested {len(text)} unique chars (incl. safety set)")
 
     with NamedTemporaryFile("w", suffix=".txt", delete=False, encoding="utf-8") as tf:
@@ -110,8 +116,6 @@ def main() -> int:
     print(f"subset written: {OUT_WOFF2.relative_to(REPO)}  ({size_kb:.0f} KB)")
 
     # Coverage report: which harvested chars does the font actually have?
-    from fontTools.ttLib import TTFont
-
     font = TTFont(OUT_WOFF2)
     cmap = font.getBestCmap()
     have = [ch for ch in text if ord(ch) in cmap]
@@ -124,4 +128,6 @@ def main() -> int:
 
 
 if __name__ == "__main__":
+    # Windows terminals may not support all characters in the coverage report.
+    sys.stdout.reconfigure(errors="backslashreplace")
     raise SystemExit(main())

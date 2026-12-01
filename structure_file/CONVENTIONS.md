@@ -96,11 +96,12 @@
   （2026-10-25 换成 EB Garamond 后这条仍然适用且更明显：它的可变轴在 600 以上对比会掉，
   500 才是这一档标题的甜点。已实测页头视觉无变化。）
 - **深兜底是 Cactus Classical Serif（仙人掌明體）**：`scripts/subset-cactus.py` 从 28 MB 的完整 TTF
-  子集出 `public/fonts/cactus-subset.woff2`（324 KB，OFL 随附）。`@font-face` 里 `local()` 优先，
+  子集出 `public/fonts/cactus-subset.woff2`（约 449 KiB，OFL 随附）。`@font-face` 里 `local()` 优先，
   **完整 TTF 绝不进 `public/`**。它只在 GenWanMin2 缺字时接手，所以平时看不见它。
 - ⚠️ **子集扫描范围 = `scripts/subset-cjk-fonts.py` 的 `SCAN_DIRS` 与 `SCAN_FILES`**：目录扫 `content`、`app`、`components`、`public/data`，另逐个扫会显示文字的 `generated/travel/` 文件；不扫描仅供核对的地理编码和路线来源缓存。2026-10-09 前游记 JSON 的字曾遗漏，正文约 26% 的 CJK 掉进系统 sans（YaHei UI）。**凡是会渲染到屏幕的新内容都要确认在扫描范围内，然后重跑子集**（`fontTools.subset` + brotli，managed venv）。
   - 人工正文在 `content/travel/<trip>/`；派生地图数据显示文字的文件列在 `SCAN_FILES`；`public/data/travel/ptes-2025/track.json` 是运行时镜像。重复字符无副作用。
-  - ⚠️ **子集是「字符集快照」，不是「只增不减」**：每次重跑都从零重建，**只保留当时扫描得到的字**。2026-10-25 核对发现 `75edc94` 重新生成 m/r/sb 时把 挖 / 掘 / 灣 三个字弄丢了（2282 → 2398 字形，多 119 少 3），已用 `git checkout 9c122fc -- public/fonts/genwanmin2tc-{m,r,sb}.woff2` 字节级还原，并在脚本里加了 `PINNED_CHARS = "挖掘灣"` 兜底（并入 `harvest_chars()` 的初始集合）。
+  - **重建时保留已发布子集的字符**。两份脚本把现有 WOFF2 的字符映射并入本次扫描结果，GenWanMin2 五档字重使用相同的输入字符集。首次构建仍有 `PINNED_CHARS = "挖掘灣"` 补充扫描范围外的字。
+  - 新增大篇游记后，用 `fontTools.ttLib.TTFont.getBestCmap()` 核对正文汉字覆盖。埃及游记首发时子集未随正文更新，400 正文档有 150 个汉字同时缺于主字体和 Cactus，手机因此回退到系统字体。
   - **改字重映射 / 重跑子集之前先备份 woff2，跑完 diff cmap**：`set(new.getBestCmap()) - set(old.getBestCmap())` 的两个方向都要看，`old - new` 非空就是这次掉字。
 - ⚠️ **`.travel-layout` 是 sans 作用域**（`TravelLog.tsx`）。该布局里的正文元素必须**显式**声明衬线栈，否则继承 sans 违反 §44。现状：`.scene-body p` 与 `.excerpt` 显式 `var(--font-serif-latin), var(--font-serif-zh)`；chip/表头/控件保持 sans。
 - ⚠️ **页面根节点不要设 `font-family`**。巡礼页的 `.pj-page` 曾写 `var(--font-ui)`，整页正文/评论/概述全部静默变无衬线，而标题因为各自**又**声明了一遍衬线所以没坏 —— 表象是「标题衬线、正文无衬线」，扫一遍看不出来（2026-10-24 修）。现在 `.pj-page` 与 `body` 一致是衬线，UI 例外逐个元素显式声明（`.pj-kicker`、`.pj-overview-meta`、公共 `.travel-log-scroll-*` / `.travel-log-facts`、`.pj-time-plate`、`.pj-tool-btn`、`.pj-back`、`.pj-outro-hint`、`.pjr-tip`，以及两页共用、声明在基础规则里的 `.pj-attrib / .map-attrib`）。**新加巡礼页元素时直接在自己的规则里写清楚**，别去父级加一行。

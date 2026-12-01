@@ -7,8 +7,8 @@ subset-cactus.py (2026-09-07).
 Why: full CJK OTFs are ~22 MB each — never deployable raw. The subset keeps
 only glyphs present in the font among (a) every CJK char found in the repo's
 source of truth (content/, generated/, app/, components/, lib/) plus (b) a standing
-safety set — CJK punctuation, fullwidth forms, common units — so short edits
-rarely need a re-run. Chars outside a subset fall through the CSS stack to
+safety set and (c) the character coverage of the checked-in subsets.
+Chars outside a subset fall through the CSS stack to
 the next font; visitors with the font installed locally use their full copy
 first (src: local() precedes url in @font-face).
 
@@ -44,10 +44,8 @@ SCAN_FILES = [
     "generated/travel/guatemala-2026/data.json",
 ]
 
-# Pinned characters, harvested from sources the scan cannot see. Re-running the
-# script REBUILDS every subset from scratch, so anything that is only in a
-# reader-submitted or third-party feed would silently drop out and fall through
-# to the system font. Keep this list in sync with what renders on screen.
+# Pinned characters from sources the scan cannot see. These also seed a first
+# build when there are no webfont subsets to read.
 #   挖 掘 — used in the blog/guestbook prose (挖坑 / 挖掘), absent from the
 #            scanned sources at the time of the 2026-10-25 rollback.
 #   灣   — traditional 灣 (Taiwan / 海灣), same reason.
@@ -65,7 +63,7 @@ ALWAYS = (
 # Each entry: family key → source dir + weights (subset slug, filename infix).
 # The active family must match the `--font-serif-zh` stack + @font-face in
 # app/globals.css. Cactus Classical Serif keeps its own dedicated script
-# (scripts/subset-cactus.py); its 316 KB subset stays deployed as a deep
+# (scripts/subset-cactus.py); its subset stays deployed as a deep
 # fallback behind GenWanMin in the stack.
 FAMILIES = [
     {
@@ -116,7 +114,15 @@ def harvest_chars() -> str:
 def main() -> int:
     from fontTools.ttLib import TTFont
 
-    text = harvest_chars()
+    chars = set(harvest_chars())
+    # Keep previous coverage and align all weights on the same character set.
+    for fam in FAMILIES:
+        for slug, _ in fam["weights"]:
+            previous = REPO / fam["out"] / f"{fam['key']}-{slug}.woff2"
+            if previous.is_file():
+                with TTFont(previous, lazy=True) as font:
+                    chars.update(map(chr, font.getBestCmap()))
+    text = "".join(sorted(chars))
     print(f"harvested {len(text)} unique chars (incl. safety set)")
 
     with NamedTemporaryFile("w", suffix=".txt", delete=False, encoding="utf-8") as tf:
@@ -179,4 +185,6 @@ def main() -> int:
 
 
 if __name__ == "__main__":
+    # Windows terminals may not support all characters in the coverage report.
+    sys.stdout.reconfigure(errors="backslashreplace")
     raise SystemExit(main())
