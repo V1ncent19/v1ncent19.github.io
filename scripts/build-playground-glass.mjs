@@ -174,7 +174,7 @@ async function buildWindow(window) {
     transmission[out + 3] = Math.round(255 * (1 - shadow));
   }
 
-  console.log("%s: %d glass regions (largest %s%%).", window.title, areas.length,
+  console.log("%s: %d glass regions (largest %s%%).", window.id, areas.length,
     (100 * Math.max(...areas) / areas.reduce((sum, area) => sum + area)).toFixed(1));
   return { artwork, optics, transmission };
 }

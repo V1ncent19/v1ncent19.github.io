@@ -14,7 +14,7 @@
 | 相册照片地点/标题 | `content/travel/gallery/items.json` | 服务于 `/travel` 的「Stories & frames」；`place` / `placeLocal` / `title` 是 `{ en, zh }`；人工字段，`gallery:gen` 不会覆盖 |
 | 站点身份（名字/站训/邮箱/GitHub） | `content/site/profile.json` | `lib/site.ts` 只是它的类型化出口，勿再硬编码 |
 | 游记 trip 注册表（标题/日期/统计行） | `content/travel/<trip>/card.json` | 每 trip 一个，`lib/travel/trips.ts` 扫描目录，无中央注册表 |
-| 游记叙事（每站文字） | PTES：`trip.json` + `scenes.json` + `attractions.json`<br>巡礼、Guatemala、France：各自 `story.json` | 人工正文只在 `content/travel/<id>/`；地图派生数据在 `generated/travel/<id>/`，定义文件在构建时组合 |
+| 游记叙事（每站文字） | PTES：`trip.json` + `scenes.json` + `attractions.json`<br>巡礼、Guatemala、France、Egypt：各自 `story.json` | 人工正文只在 `content/travel/<id>/`；地图派生数据在 `generated/travel/<id>/`，定义文件在构建时组合 |
 | 界面文案（按钮/标题/图例/标签） | `lib/i18n.ts`（双语字典） | 全站 UI copy 唯一出处；发现组件内硬编码文案应收拢到这里 |
 | zh 首页文案 | `app/zh/page.tsx`（内嵌） | **有意保留**：手写翻译约定（zh 首页不走自动翻译，en/zh 是两个平行维护的页面） |
 | 照片/字体素材 | `public/assets/`（上网）＋ `assets-src/`（原始，勿放 public） | 内部**按页面归属**，见下方 § public/assets 布局 |
@@ -44,6 +44,8 @@ content/
 `content/travel/egypt2026/guide.md`，由 `lib/egypt2026.ts` 在构建时拆分，
 `components/travel/EgyptItinerary.tsx` 渲染。它没有 `card.json`，不进入
 Travel hub、Blog、首页 Recent Posts 或导航；页面设置 `noindex`，但并非访问控制。
+
+`/travel/egypt-2026/`、`/travel/zh/egypt-2026/` 是 11 月 18–27 日的实际旅行日志。它复用 journal 框架，`content/travel/egypt-2026/story.json → days[].sections[]` 保存原文与细分时段，服务端定义按时段截取公开快照的 GPS 范围；`gps.json` 保存提取配置与机场航段。`scripts/egypt-travel.mjs` 显式读取本地私有年度 GPS，生成 `generated/travel/egypt-2026/{trip,track,diagnostics}.json`。`npm run egypt:build` 用于重建，CI 直接使用入库快照；大轨迹经 `sync:data` 镜像到被忽略的 `public/data/travel/egypt-2026/track.json`。正文和时段改动无需年度私有输入。整理期为 Beta、noindex，Playground 通过 `travelogues` 启用 `ring-1-02` 的埃及花窗。编辑与核对说明见 [Egypt 2026](../content/travel/egypt-2026/README.md) 与 [时段疑问](../content/travel/egypt-2026/TIMING_REVIEW.md)。
 
 #### 单实例页 vs 集合页（为什么 about/cv 的 content 里有"页面骨架"）
 

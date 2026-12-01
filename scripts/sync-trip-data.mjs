@@ -55,10 +55,10 @@ const rel = (p) => path.relative(ROOT, p).replace(/\\/g, "/");
  * `<trip>/<file>` pairs to copy from generated/travel/<trip>/<file> to
  * public/data/travel/<trip>/<file>, byte for byte.
  *
- * PTES track.json is 1.6 MB and needs a runtime fetch; all other derived trip
- * JSON can be imported at build time from generated/.
+ * The large PTES and Egypt journal tracks use runtime fetches; smaller derived
+ * trip JSON can be imported at build time from generated/.
  */
-const MIRRORED = new Set(["ptes-2025/track.json"]);
+const MIRRORED = new Set(["ptes-2025/track.json", "egypt-2026/track.json"]);
 
 /** JSON files directly inside a directory (flat by design, not recursive). */
 function jsonFiles(dir) {

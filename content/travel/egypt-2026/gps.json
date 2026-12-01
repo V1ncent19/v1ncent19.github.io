@@ -1,0 +1,26 @@
+{
+  "source": "assets-src/travel-data/gps/2026.01.01-2026.12.31.csv",
+  "timezone": "Africa/Cairo",
+  "start": "2026-11-18T00:00:00+02:00",
+  "end": "2026-11-28T00:00:00+02:00",
+  "areas": [
+    { "id": "egypt", "bounds": [24, 21.7, 37, 32.2] },
+    { "id": "ord-airport", "bounds": [-87.94, 41.956, -87.86, 42.035] }
+  ],
+  "maxAccuracyM": 150,
+  "minIntervalS": 5,
+  "minDistanceM": 25,
+  "maxIntervalS": 120,
+  "airports": {
+    "ORD": { "lon": -87.9048, "lat": 41.9786, "source": "https://ourairports.com/airports/KORD/" },
+    "CAI": { "lon": 31.396694, "lat": 30.111534, "source": "https://ourairports.com/airports/HECA/" },
+    "ASW": { "lon": 32.820382, "lat": 23.961075, "source": "https://ourairports.com/airports/HESN/" }
+  },
+  "flights": [
+    { "id": "ord-cai", "from": "ORD", "to": "CAI", "departureDate": "2026-11-18", "arrivalDate": "2026-11-19" },
+    { "id": "cai-asw", "from": "CAI", "to": "ASW", "departureDate": "2026-11-20", "arrivalDate": "2026-11-20" },
+    { "id": "cai-ord", "from": "CAI", "to": "ORD", "departureDate": "2026-11-27", "arrivalDate": "2026-11-27" }
+  ],
+  "airportRadiusM": 6000,
+  "flightStepM": 20000
+}

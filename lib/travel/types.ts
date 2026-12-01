@@ -99,13 +99,17 @@ export interface TravelScene {
   startTime: string;
   endTime: string;
   confidence: string;
+  /** Narrative boundaries inferred from journal/GPS rather than exact visit times. */
+  approximateTime?: boolean;
+  /** One visible period may retain several finer GPS reading intervals. */
+  period?: { id: string; startTime: string; endTime: string; distanceM: number };
   city?: string | null;
   /** journal day number (Day0-based), when the journal numbers days */
   dayNo?: number;
   /** journal heading of the day (rendered under the day header) */
   dayTitle?: string;
-  /** structural unit (ptes-style day model): title | morning | afternoon | evening | transit */
-  unit?: "title" | "morning" | "afternoon" | "evening" | "transit";
+  /** A full-day chapter or a finer narrative time window. */
+  unit?: "day" | "title" | "morning" | "afternoon" | "evening" | "transit";
   /** day-level journal text that could not be confidently split */
   titleBody?: string | null;
   /** journal narrative, attached to the first scene of each day */

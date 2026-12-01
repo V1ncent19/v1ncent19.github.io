@@ -3,8 +3,11 @@
 ## 加入一篇游记
 
 1. 在 `content/travel/<tripId>/` 和双语 `app/travel/` 路由完成该篇游记。用公共旅行日志框架。相关字段与验收见 [旅行日志手册](../FEATURE_TRAVEL_LOG.md)。
+
+   文字或花窗仍在准备时，可先在 `travelogues.json → reservations` 登记 `id/tripId/slotId/label`。预留项与实窗共同检查 ID 和槽位，场景继续显示空框；绘稿完成后把该记录移至 `travelogues` 并补齐 `assetId`。Egypt 2026 已启用 `ring-1-02`；当前其余首圈空位为 `04`、`06`、`08`。
+
 2. 把绘稿放入 `assets-src/playground/`。取原图最可辨认的构图和主色，用能切割和拼接的玻璃片组织画面。明确主窗尖拱、裁切范围和铅条，少量线条即可交代结构。加入 `window-gallery.mjs`，为装饰格配色则更新 `tracery-palettes.json`。
-3. 在 `travelogues.json` 添加唯一 `id`，选择已有空位 `ring-1-02`、`04`、`06` 或 `08` 中的一处，设置 `assetId`、`tripId`、`label` 和可选摘要。读者的切换顺序跟随清单，环上位置跟随 `slotId`。
+3. 在 `travelogues.json` 添加唯一 `id`，选择已有空位，设置 `assetId`、`tripId`、`label` 和可选摘要。读者的切换顺序跟随清单，环上位置跟随 `slotId`。图集顺序独立于菜单顺序：新绘稿追加到图集，菜单可按窗位插入，以免重排既有贴图层。
 4. 重建玻璃图集与邻接数据，运行 `node scripts/check-playground-sundial.mjs`。浏览器对照正面、背面和低月视角，核对配准、装饰格、地面彩光和共享支路。再走一遍近景、进入游记、返回原窗的交互。
 
 ## 扩展外环

@@ -1,0 +1,46 @@
+{
+  "id": "egypt-2026",
+  "title": {
+    "en": "Egypt 2026 — Thanksgiving",
+    "zh": "2026 感恩节埃及游记"
+  },
+  "blurb": {
+    "en": "Cairo, Giza, Aswan, Luxor and Alexandria, November 18–27, 2026.",
+    "zh": "开罗、吉萨、阿斯旺、卢克索与亚历山大，2026 年 11 月 18–27 日。"
+  },
+  "start": "2026-11-18",
+  "end": "2026-11-27",
+  "days": 10,
+  "distanceKm": 22187.6,
+  "gpsPoints": 12177,
+  "beta": true,
+  "featured": true,
+  "pinned": false,
+  "showPinnedBadge": false,
+  "cover": "/assets/photos/travel/egypt-2026/cover.webp",
+  "coverPos": "center 66%",
+  "stops": {
+    "en": [
+      "Cairo",
+      "Giza",
+      "Aswan",
+      "Luxor",
+      "Alexandria"
+    ],
+    "zh": [
+      "开罗",
+      "吉萨",
+      "阿斯旺",
+      "卢克索",
+      "亚历山大"
+    ]
+  },
+  "cardMeta": {
+    "en": "Interactive map log",
+    "zh": "互动旅行志"
+  },
+  "cardCta": {
+    "en": "Read the travelogue",
+    "zh": "阅读旅行志"
+  }
+}

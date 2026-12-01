@@ -125,7 +125,8 @@ __pycache__/
 
 # ── public/data/travel/ — browser-fetched runtime mirror ──────────────────
 #
-# PTES track.json is a runtime mirror from generated/travel/ptes-2025/.
+# Journal track.json files are runtime mirrors from generated/travel/<trip>/.
 # sync:data recreates it before dev/build. Derived snapshots and caches stay
 # committed under generated/ because private/historical inputs may be absent.
 /public/data/travel/ptes-2025/
+/public/data/travel/egypt-2026/

@@ -1,6 +1,6 @@
 # FEATURE — 统一地图旅行日志框架
 
-2026-10-24，2026-10-28 增补 terrain 类型，2026-10-29 统一开场组件，2026-10-30 增补 reconstructed 类型。适用 `/travel/ptes-2025/`、`/travel/just-because/`、`/travel/guatemala-2026/`、`/travel/france-2024/` 及其 `/travel/zh/<id>/` 镜像。
+2026-10-24，2026-10-28 增补 terrain 类型，2026-10-29 统一开场组件，2026-10-30 增补 reconstructed 类型。适用 `/travel/ptes-2025/`、`/travel/just-because/`、`/travel/guatemala-2026/`、`/travel/france-2024/`、`/travel/egypt-2026/` 及其 `/travel/zh/<id>/` 镜像。
 
 ## 组织边界
 
@@ -75,6 +75,10 @@
 6. 检查数据引用、双语字段、类型、lint 和静态导出；再验证两种语言及断点两侧。新增已有类型不需要修改公共导航、布局、返回与幕布。
 
 新内容类型才需要扩展 `TravelLogDefinition`，提供自己的正文、旅行位置计算和地图组件；接入同一外壳、章节接口与工具栏。Guatemala 已按此方式加入 `terrain`。不要把新类型字段塞进旧类型的可选字段集合。
+
+Egypt 2026 复用 journal。人工 `story.json → days[].sections[].passages[]` 保存原文、定位时间和核对问题 ID；`sections[].unit` 合并相邻同类时段，当前为 30 个显示时段、38 个定位段。服务端生成小型 GPS 范围与 `TravelScene.period` 分组信息，正文每组只显示一次编号、时段胶囊和总时间范围，不自动补充时段标题；组内段落仍各自注册原 ID 和时间，地图跟随不因视觉合并而变粗。跨夜巴士、航班归出发日；`approximateTime` 用 `≈` 区分暂定时刻。journal 可选的 `ending` 由内容定义提供。轨迹提取显式运行 `npm run egypt:build`，CI 只镜像公开快照；改文字和时段无需私有年度 GPS。正文、时间核对与 Playground 接口见 [Egypt 项目说明](../content/travel/egypt-2026/README.md) 和 [时段疑问](../content/travel/egypt-2026/TIMING_REVIEW.md)。
+
+已确认的 Egypt 三段航班由 `gps.json → airports/flights` 配置，生成器用机场间大圆替换空中的不可靠 GPS；跨夜航段完整归出发日。`lib/travel/geodesic.mjs` 统一生成、球面位置插值和沿弧线前进的飞机朝向；航线不使用地面路径的折角平滑。机场附近记录只确定时间区间，不声称是准确起降时刻。
 
 France 的 reconstructed 页面只绘地点标点。`routes.json` 的 135 段核对账本仅在构建时提供每日地点顺序；路线和地铁几何文件是未导入页面的归档候选。景点为无编号蓝色圆点，餐饮为陶土色方点，交通为中性点；餐馆评论从既有博客原文构建，按到访顺序嵌入每日正文，以陶土色激活条与景点区分，原博客链接集中在文末。正文按同一地点或事件合章，中法双语原题进入章节标题；来源 ID 留在数据中供追溯，不显示于正文。详见 `content/travel/france-2024/README.md`。
 

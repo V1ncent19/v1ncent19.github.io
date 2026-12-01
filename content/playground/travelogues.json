@@ -2,6 +2,13 @@
   "version": 1,
   "travelogues": [
     { "id": "france-2024", "tripId": "france-2024", "assetId": "france", "slotId": "ring-1-01", "label": "France 2024" },
+    {
+      "id": "egypt-2026", "tripId": "egypt-2026", "assetId": "egypt", "slotId": "ring-1-02", "label": "Egypt 2026",
+      "summary": {
+        "en": "Ancient temples and a sunset sail on the Nile.",
+        "zh": "探访古老神庙，在尼罗河上看一场日落。"
+      }
+    },
     { "id": "ptes-2025", "tripId": "ptes-2025", "assetId": "ptes", "slotId": "ring-1-03", "label": "Iberia 2025" },
     {
       "id": "guatemala-2026", "tripId": "guatemala-2026", "assetId": "guatemala", "slotId": "ring-1-05", "label": "Guatemala 2026",
@@ -17,5 +24,6 @@
         "zh": "沿着最喜欢的动画之一『Just Because!』，到藤泽和深泽寻找故事里的场景。"
       }
     }
-  ]
+  ],
+  "reservations": []
 }

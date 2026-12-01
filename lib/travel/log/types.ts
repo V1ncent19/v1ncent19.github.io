@@ -20,6 +20,7 @@ export interface JournalDefinition extends LogBase {
   scenes: TravelScene[];
   attractions: Attraction[];
   trackUrl: string;
+  ending?: { title: string; body: string };
 }
 
 export interface PilgrimageDefinition extends LogBase {

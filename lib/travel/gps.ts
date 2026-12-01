@@ -1,4 +1,5 @@
 import type { Bounds, TrackPoint } from "./types";
+import { greatCirclePoint } from "./geodesic.mjs";
 
 /** Binary search: index i such that points[i].ts <= t < points[i+1].ts.
  *  Returns clamped indices at both ends. */
@@ -47,6 +48,7 @@ export function interpolatePosition(
   const b = points[Math.min(i + 1, points.length - 1)];
   if (b === a || b.ts === a.ts) return { lon: a.lon, lat: a.lat, idx: i };
   let f = Math.min(1, Math.max(0, (t - a.ts) / (b.ts - a.ts)));
+  if (a.k === "air") return { ...greatCirclePoint(a, b, f), idx: i };
   // overnight / meal stays: the phone records nothing, both fixes sit at the
   // same place — pin the marker instead of letting it linearly drift through
   // GPS noise while narrative time crosses the gap.

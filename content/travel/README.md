@@ -12,6 +12,7 @@ content/travel/
   just-because/            card.json, story.json
   guatemala-2026/          card.json, story.json
   france-2024/             card.json, story.json
+  egypt-2026/              card.json, story.json, gps.json
   egypt2026/               guide.md (direct URL only; no card.json)
 
 generated/travel/
@@ -19,9 +20,11 @@ generated/travel/
   just-because/            page.json, route.json, anitabi-212278.json
   guatemala-2026/          data.json
   france-2024/             places.json, routes.json, archived research data
+  egypt-2026/              trip.json, track.json, diagnostics.json
 
 public/data/travel/
   ptes-2025/track.json     ignored runtime copy of the generated track
+  egypt-2026/track.json    ignored runtime copy of the generated track
 ```
 
 `generated/` is checked in: some inputs are private GPS or historical snapshots,
@@ -40,6 +43,7 @@ into the initial page bundle. `npm run sync:data` mirrors it byte for byte from
 | Just Because! | `card.json`, `story.json` (title, overview, ending, per-stop notes) | `generated/travel/just-because/page.json` (stops, route, attribution) |
 | Guatemala | `card.json`, `story.json` (chapters, prose, captions, camera) | `generated/travel/guatemala-2026/data.json` (GPS and photo placement) |
 | France 2024 | `card.json`, `story.json` | `generated/travel/france-2024/places.json` and `routes.json` (marker positions and visit order) |
+| Egypt 2026 | `card.json`, `story.json`, `gps.json` | `generated/travel/egypt-2026/trip.json`, `track.json`, `diagnostics.json` |
 
 The definition in `lib/travel/log/definitions/<id>.ts` combines the authored
 and generated files at build time. The two route files for each trip select that

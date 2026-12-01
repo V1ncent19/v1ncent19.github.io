@@ -2,7 +2,7 @@ import * as THREE from "three";
 import { FullScreenQuad, Pass } from "three/addons/postprocessing/Pass.js";
 import type { RefObject } from "react";
 import type { sundialLayout } from "./sundial-layout";
-import { atlas, paneHoverLight, paneProjectionGeometry, windowTransmissionSampling, type SundialLighting } from "./sundial-optics";
+import { atlas, filteredShadowSampling, paneHoverLight, paneProjectionGeometry, windowTransmissionSampling, type SundialLighting } from "./sundial-optics";
 import { sundialPanePaths } from "./sundial-pane-paths";
 import { tracerySampling } from "./tracery-glass";
 
@@ -23,6 +23,8 @@ function scatterShader(count: number, emptyCount: number, tracery: SundialLighti
     uniform mat4 cameraWorld;
     uniform mat4 shadowMatrix;
     uniform float shadowBias;
+    uniform vec2 shadowMapSize;
+    uniform float shadowRadius;
     uniform vec3 keyRay;
     uniform vec3 keyColor;
     uniform vec4 sundialPlanes[${count}];
@@ -44,12 +46,13 @@ function scatterShader(count: number, emptyCount: number, tracery: SundialLighti
     ${tracery.enabled ? `uniform float traceryLayers[${count}];\n${tracerySampling(tracery.columns)}` : ""}
 
     ${windowTransmissionSampling(tracery.enabled)}
+    ${filteredShadowSampling}
 
     float sunlightVisibility(vec3 world) {
       vec4 projected = shadowMatrix * vec4(world, 1.0);
       vec3 coord = projected.xyz / projected.w;
       if (any(lessThan(coord, vec3(0.0))) || any(greaterThan(coord, vec3(1.0)))) return 1.0;
-      return texture(sunDepth, vec3(coord.xy, coord.z + shadowBias));
+      return filteredShadowVisibility(sunDepth, vec3(coord.xy, coord.z + shadowBias), shadowMapSize, shadowRadius);
     }
 
     // These coordinates preserve the window aperture along the directional sunlight.
@@ -67,13 +70,13 @@ function scatterShader(count: number, emptyCount: number, tracery: SundialLighti
       return vec2(max(0.0, max(lo.x, max(lo.y, lo.z))), min(limit, min(hi.x, min(hi.y, hi.z))));
     }
 
-    bool behindGlass(vec2 hit, int index) {
-      if (paneOpeningEdge(hit, paneHalfWidthAt(hit.y)) > -.012) return true;
+    float glassCoverage(vec2 hit, int index) {
+      float opening = smoothstep(-.018, .042, paneOpeningEdge(hit, paneHalfWidthAt(hit.y)));
       ${tracery.enabled ? /* glsl */ `
       if (traceryLayers[index] >= 0.0 && hit.y >= glassTop - .15) {
-        return tracerySample(traceryUV(hit), traceryLayers[index]).a > .001;
+        opening = max(opening, step(.5 / 255.0, tracerySample(traceryUV(hit), traceryLayers[index]).a));
       }` : ""}
-      return false;
+      return opening;
     }
 
     float underCanopy(vec3 world) {
@@ -90,7 +93,8 @@ function scatterShader(count: number, emptyCount: number, tracery: SundialLighti
       vec2 interval = rayInterval(eye, direction, vec3(-rim, .12, -rim), vec3(rim, 6.2, rim), limit);
       float span = interval.y - interval.x;
       if (span <= 0.0) return 0.0;
-      float stride = span / 14.0;
+      float stride = max(.28, span / 94.0);
+      float firstCell = floor(interval.x / stride - jitter);
       float transmitted = 0.0;
       float shafts = 0.0;
       float oblique = 1.0 - smoothstep(.55, .76, keyRay.y);
@@ -98,9 +102,11 @@ function scatterShader(count: number, emptyCount: number, tracery: SundialLighti
       vec2 emptyIntervals[${emptyCount}];
       vec3 emptyOrigins[${emptyCount}];
       vec3 emptySlopes[${emptyCount}];
-      if (oblique > 0.0) {
-        for (int index = 0; index < ${emptyCount}; index++) {
+      for (int index = 0; index < ${emptyCount}; index++) {
           emptyIntervals[index] = vec2(1.0, -1.0);
+          emptyOrigins[index] = vec3(0.0);
+          emptySlopes[index] = vec3(0.0);
+          if (oblique <= 0.0) continue;
           vec4 plane = emptyWindowPlanes[index];
           vec3 sun = paneAxes(keyRay, plane.zw);
           if (abs(sun.z) < .12) continue;
@@ -110,10 +116,15 @@ function scatterShader(count: number, emptyCount: number, tracery: SundialLighti
             vec3(-1.55, .22, .14), vec3(1.55, frameTop + .08, 6.4), limit);
           emptyOrigins[index] = origin;
           emptySlopes[index] = slope;
-        }
       }` : ""}
-      for (int stepIndex = 0; stepIndex < 14; stepIndex++) {
-        float travel = interval.x + (float(stepIndex) + .23 + .54 * jitter) * stride;
+      for (int stepIndex = 0; stepIndex < 96; stepIndex++) {
+        float cell = (firstCell + float(stepIndex) + jitter) * stride;
+        float begin = max(interval.x, cell);
+        float end = min(interval.y, cell + stride);
+        if (begin >= interval.y) break;
+        float width = end - begin;
+        if (width <= .0) continue;
+        float travel = (begin + end) * .5;
         vec3 world = eye + direction * travel;
         float edge = 1.0 - smoothstep(diskRadius - 1.1, rim, length(world.xz));
         float height = smoothstep(.12, .78, world.y) * (1.0 - smoothstep(4.25, 6.2, world.y));
@@ -122,17 +133,15 @@ function scatterShader(count: number, emptyCount: number, tracery: SundialLighti
         float visible = sunlightVisibility(world);
         if (visible < .005) continue;
         // Colored beams already integrate this transmitted light with their own pane samples.
-        bool colored = false;
+        float colored = 0.0;
         for (int index = 0; index < ${count}; index++) {
           vec2 window = windows[index];
           if (travel < window.x || travel > window.y) continue;
-          if (behindGlass((origins[index] + slopes[index] * travel).xy, index)) {
-            colored = true;
-            break;
-          }
+          colored = max(colored, glassCoverage((origins[index] + slopes[index] * travel).xy, index));
+          if (colored >= .999) break;
         }
-        if (colored) continue;
-        transmitted += density * visible * stride;
+        float uncolored = 1.0 - colored;
+        transmitted += density * visible * width * uncolored;
         if (oblique <= 0.0) continue;
 
         // Concentrate a little more mist in the two areas where the shadow detail reads.
@@ -147,7 +156,7 @@ function scatterShader(count: number, emptyCount: number, tracery: SundialLighti
           float falloff = smoothstep(.14, .94, through.z) * (1.0 - smoothstep(2.4, 6.4, through.z));
           stronger = max(stronger, width * height * falloff);
         }` : ""}
-        shafts += density * stronger * visible * visible * stride;
+        shafts += density * stronger * visible * visible * width * uncolored;
       }
       float scattering = transmitted * mix(.014, .022, lowSun) * mix(1.0, .57, clearNoon);
       float softMist = .099 * (1.0 - exp(-scattering / .099));
@@ -178,6 +187,8 @@ function scatterShader(count: number, emptyCount: number, tracery: SundialLighti
       vec3 windowSlopes[${count}];
       for (int index = 0; index < ${count}; index++) {
         windowIntervals[index] = vec2(1.0, -1.0);
+        windowOrigins[index] = vec3(0.0);
+        windowSlopes[index] = vec3(0.0);
         vec4 pane = sundialPlanes[index];
         vec3 localRay = paneAxes(keyRay, pane.zw);
         if (abs(localRay.z) < .065) continue;
@@ -196,13 +207,23 @@ function scatterShader(count: number, emptyCount: number, tracery: SundialLighti
         float emphasis = closeView * (index == preview ? 1.0 : .40);
         float density = mix(.065, .105, lowSun) + emphasis * mix(.175, .52, lowSun);
         float incidence = smoothstep(.065, .31, abs(localRay.z));
-        float stride = lengthInBeam / 10.0;
-        for (int stepIndex = 0; stepIndex < 10; stepIndex++) {
-          float travel = interval.x + (float(stepIndex) + .35 + .30 * jitter) * stride;
+        // Keep interior cells fixed along the view ray. Dividing the moving
+        // beam interval into a fixed number of slices makes every slice slide
+        // together when sunlight changes direction, producing visible bands.
+        float stride = max(mix(.24, .14, emphasis), lengthInBeam / 94.0);
+        float firstCell = floor(interval.x / stride - jitter);
+        for (int stepIndex = 0; stepIndex < 96; stepIndex++) {
+          float cell = (firstCell + float(stepIndex) + jitter) * stride;
+          float begin = max(interval.x, cell);
+          float end = min(interval.y, cell + stride);
+          if (begin >= interval.y) break;
+          float width = end - begin;
+          if (width <= .0) continue;
+          float travel = (begin + end) * .5;
           vec3 world = eye + direction * travel;
           if (world.y < .08) continue;
           vec3 pos = origin + slope * travel;
-          vec4 glass = windowTransmission(pos.xy, index);
+          vec4 glass = windowTransmissionInterval(pos.xy, slope.xy * width, index);
           if (glass.a < .002) continue;
           float visible = sunlightVisibility(world);
           float envelope = smoothstep(.045, .33, pos.z) * (1.0 - smoothstep(beamLength * .55, beamLength, pos.z));
@@ -211,7 +232,7 @@ function scatterShader(count: number, emptyCount: number, tracery: SundialLighti
           float brightness = paneHoverGain(glass.rgb, .73 * sundialHover[index], keyRay.y);
           float luma = dot(glass.rgb, glassLuma);
           vec3 color = mix(vec3(luma), glass.rgb, mix(.67, .93, emphasis));
-          scattered += color * glass.a * visible * envelope * fade * air * density * incidence * brightness * stride;
+          scattered += color * glass.a * visible * envelope * fade * air * density * incidence * brightness * width;
         }
       }
       if (useDiskAir) {
@@ -254,6 +275,7 @@ export class SundialScatterPass extends Pass {
         sceneDepth: { value: null }, sunDepth: { value: null },
         inverseProjection: { value: camera.projectionMatrixInverse }, cameraWorld: { value: camera.matrixWorld },
         shadowMatrix: { value: null }, shadowBias: { value: 0 },
+        shadowMapSize: { value: new THREE.Vector2() }, shadowRadius: { value: 0 },
         keyColor: { value: new THREE.Color() }, keyRay: optics.keyRay,
         sundialPlanes: optics.planes, sundialLayers: optics.layers, sundialHover: optics.activation.illumination,
         sundialTime: optics.time, sundialTrans: optics.transmission, paneIds: optics.paneIds,
@@ -288,6 +310,8 @@ export class SundialScatterPass extends Pass {
     uniforms.sunDepth.value = sunDepth;
     uniforms.shadowMatrix.value = light.shadow.matrix;
     uniforms.shadowBias.value = light.shadow.bias;
+    uniforms.shadowMapSize.value.copy(light.shadow.mapSize);
+    uniforms.shadowRadius.value = light.shadow.radius;
     uniforms.keyColor.value.copy(light.color);
     renderer.setRenderTarget(this.target);
     this.quad.render(renderer);

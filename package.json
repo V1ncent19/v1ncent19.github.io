@@ -17,6 +17,7 @@
     "pilgrimage:photos": "node scripts/pilgrimage-photos.mjs",
     "pilgrimage:derive": "node scripts/pilgrimage-derive.mjs",
     "guatemala:build": "node scripts/guatemala-travel.mjs",
+    "egypt:build": "node scripts/egypt-travel.mjs && npm run sync:data",
     "guatemala:terrain": "node scripts/guatemala-terrain.mjs && node scripts/guatemala-terrain-style.mjs && node scripts/guatemala-contours.mjs",
     "guatemala:contours": "node scripts/guatemala-contours.mjs",
     "prebuild": "npm run badges && npm run sync:data && npm run check:refs && npm run check:i18n",

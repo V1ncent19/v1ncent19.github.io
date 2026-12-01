@@ -24,6 +24,7 @@ import type {
   TravelScene,
 } from "@/lib/travel/types";
 import { padBounds, localClockAt } from "@/lib/travel/gps";
+import { greatCircleHeading, greatCirclePoint } from "@/lib/travel/geodesic.mjs";
 import type { StoryState } from "@/lib/travel/use-story-controller";
 import { applyTheme, readTheme } from "@/lib/theme";
 import type { Theme } from "@/lib/site";
@@ -207,7 +208,7 @@ const smoothCache = new Map<string, number[][]>();
 const SMOOTH_CACHE_MAX = 600;
 
 function smoothLine(key: string, line: number[][]): number[][] {
-  if (line.length < 3 || key.startsWith("gap")) return line;
+  if (line.length < 3 || key.startsWith("gap") || key.startsWith("air")) return line;
   let h = 0;
   for (const p of line) {
     h = Math.imul(h, 31) + Math.round(p[0] * 1e6);
@@ -437,7 +438,6 @@ function routeFeatureCollection(
   // R20b: time-stable segmentation key (see FADE_BUCKET_MS above)
   const keyOf = (i: number, k: Kind) =>
     full ? `${k}:full` : `${k}:${Math.floor(pts[i].ts / FADE_BUCKET_MS)}`;
-  let lastKey = "";
   for (let i = 0; i < end; i++) {
     const p = pts[i];
     const q = pts[i + 1];
@@ -450,14 +450,21 @@ function routeFeatureCollection(
       cur = { key, line: [[p.lon, p.lat]] };
       props[key] = { op: opQ(lastFade.op), w: wQ(lastFade.w), tRef: p.ts };
     }
-    lastKey = key;
     cur.line.push([q.lon, q.lat]);
   }
-  flush();
-  if (tip && end >= 0 && end < n - 1 && lastKey) {
-    const arr = lines[lastKey];
-    if (arr && arr.length > 0) arr[arr.length - 1].push([tip.lon, tip.lat]);
+  if (tip && end >= 0 && end < n - 1) {
+    // The moving tip belongs to its outgoing link, including the first flight
+    // sample; appending it to the previous run mislabels the airport handoff.
+    const key = keyOf(end, linkKindAt(pts, end));
+    if (!cur || cur.key !== key) {
+      flush();
+      cur = { key, line: [[pts[end].lon, pts[end].lat]] };
+      const fade = fadeOf(end);
+      props[key] = { op: opQ(fade.op), w: wQ(fade.w), tRef: pts[end].ts };
+    }
+    cur.line.push([tip.lon, tip.lat]);
   }
+  flush();
   const features = [];
   for (const key of Object.keys(lines)) {
     const k = key.split(":")[0] as Kind;
@@ -508,9 +515,12 @@ function markerStateAt(
   const raw = uptoIdx === null ? n - 1 : uptoIdx;
   const i = Number.isFinite(raw) ? Math.max(0, Math.min(raw, n - 1)) : 0;
   const kind = linkKindAt(pts, i);
+  const next = pts[i + 1];
+  const flightPosition = kind === "air" && next
+    ? greatCirclePoint(pts[i], next, (tMs - pts[i].ts) / (next.ts - pts[i].ts)) : null;
   return {
     kind,
-    bearing: headingAt(pts, i),
+    bearing: flightPosition && next ? greatCircleHeading(pts[i], next, flightPosition) : headingAt(pts, i),
     // the arc's own age fade, quantized identically so plane and dash step
     // together; finale renders everything at full style, hence 1
     op: full ? 1 : opQ(ageFade(tMs - pts[i].ts).op),
@@ -1321,6 +1331,9 @@ export default function TravelMap({
     () => scenes.find((s) => s.id === state.activeSceneId)?.day ?? null,
     [scenes, state.activeSceneId]
   );
+  const activePoint = track.points[state.pointIdx];
+  // Cross-midnight chapters keep their narrative day; the map clock follows GPS.
+  const timelineDay = activePoint?.t.slice(0, 10) ?? activeSceneDay ?? trip.start;
 
   return (
     <div className="map-pane" data-camera-mode={state.mode} ref={mountColumn}>
@@ -1348,7 +1361,7 @@ export default function TravelMap({
       </MapToolbar>
       <div className="map-overlay-top">
         <div className="timeline-indicator">
-          <div className="timeline-day">{finaleActive ? "Finale" : (activeSceneDay ?? trip.start)}</div>
+          <div className="timeline-day">{finaleActive ? "Finale" : timelineDay}</div>
           <div className="timeline-time">{localClockAt(track.points, state.currentTime)}</div>
           {finaleActive && <div className="timeline-scene">完结撒花 🎉</div>}
         </div>

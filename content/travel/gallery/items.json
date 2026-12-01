@@ -1,5 +1,23 @@
 [
   {
+    "id": "img-3673",
+    "source": "IMG_3673.jpeg",
+    "date": "2026-11-23",
+    "lat": 25.704058333333332,
+    "lon": 32.63516666666666,
+    "country_code": "EG",
+    "place": { "en": "Luxor, Egypt", "zh": "埃及 · 卢克索" },
+    "title": { "en": "Dusk on the Nile", "zh": "尼罗河暮色" },
+    "alt": "Felucca masts and moored boats in warm evening light on the Nile in Luxor.",
+    "featured": true,
+    "color": "#c8441f",
+    "badge": "",
+    "thumb": "/assets/photos/gallery/thumb/img-3673.webp",
+    "large": "/assets/photos/gallery/large/img-3673.webp",
+    "width": 1390,
+    "height": 1680
+  },
+  {
     "id": "img-2408",
     "source": "IMG_2408.jpeg",
     "date": "2026-08-17",
@@ -1200,7 +1218,7 @@
     "country_code": "",
     "alt": "",
     "featured": true,
-    "color": "",
+    "color": "#c8441f",
     "badge": "",
     "thumb": "/assets/photos/gallery/thumb/img-6308.webp",
     "large": "/assets/photos/gallery/large/img-6308.webp",

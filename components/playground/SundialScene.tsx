@@ -656,7 +656,8 @@ function SundialContents(props: SundialSceneProps) {
     optics.keyRay.value.copy(daylight > 0 ? optics.ray.value : optics.moonRay.value);
     if (light.current) {
       light.current.position.copy(optics.keyRay.value).multiplyScalar(layout.island * 3.8);
-      light.current.shadow.radius = THREE.MathUtils.lerp(2.4, 1.85, clearNoon);
+      // Preserve the world-space softness with the denser shadow map.
+      light.current.shadow.radius = THREE.MathUtils.lerp(4.8, 3.7, clearNoon);
       if (daylight <= 0) {
         // Keep the long shadows legible while the moon grazes the stone at the end of twilight.
         const highMoon = THREE.MathUtils.smoothstep(moonHeight, 18, 43);
@@ -680,10 +681,10 @@ function SundialContents(props: SundialSceneProps) {
       <SundialSky islandRadius={layout.island} optics={optics} />
       <ambientLight ref={ambient} color="#eee9e2" intensity={.16} />
       <hemisphereLight ref={hemisphere} color="#f4f1ef" groundColor="#8294ba" intensity={.64} />
-      <directionalLight ref={light} castShadow shadow-mapSize={[2048, 2048]}
+      <directionalLight ref={light} castShadow shadow-mapSize={[4096, 4096]}
         shadow-camera-left={-layout.island * 1.24} shadow-camera-right={layout.island * 1.24}
         shadow-camera-top={layout.island * 1.24} shadow-camera-bottom={-layout.island * 1.24}
-        shadow-camera-far={layout.island * 6.6} shadow-normalBias={.021} shadow-bias={-.00018} shadow-radius={2.4} />
+        shadow-camera-far={layout.island * 6.6} shadow-normalBias={.021} shadow-bias={-.00018} shadow-radius={4.8} />
       <SundialIsland layout={layout} optics={optics} floor={floor} inlay={inlay} />
       <CherryTree elapsed={elapsed} reduced={props.reduced} optics={optics} floor={floor} shake={shake} targets={cherryTargets} />
       {layout.windows.map((slot, index) => <SundialWindow key={props.entries[index].id} slot={slot} index={index} optics={optics}

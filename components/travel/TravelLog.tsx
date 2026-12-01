@@ -35,7 +35,7 @@ export default function TravelLog({ log, lang }: { log: JournalDefinition; lang:
     dataReady={!!track} mapPhase={mapPhase} failed={!!error}
     map={track && <TravelMap trip={trip} track={track} scenes={scenes} attractions={attractions}
       state={state} onUserInteract={enterExplore} onResume={resumeStory} onMapPrepared={reportMap} lang={lang} />}
-    story={track && <TravelStory trip={trip} scenes={scenes} registerSection={registerSection} activeSceneId={state.activeSceneId} lang={lang} readTime={readTime} />}>
+    story={track && <TravelStory trip={trip} scenes={scenes} ending={log.ending} registerSection={registerSection} activeSceneId={state.activeSceneId} lang={lang} readTime={readTime} />}>
     {(error || !track) && <TravelLogStatus error={error} />}
   </TravelLogShell>;
 }

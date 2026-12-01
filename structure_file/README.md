@@ -22,6 +22,7 @@
 | 改首页卡片 / 总导航 / 标签 / 卡片确认与返回 | `FEATURE_HOME_NAVIGATION.md` |
 | 改旅行日志公共框架 / 新增日志 | `FEATURE_TRAVEL_LOG.md` |
 | 改 Guatemala 三维地形日志 | `FEATURE_GUATEMALA_TERRAIN_LOG.md` |
+| 编辑 Egypt 2026 原文、更新 GPS 或接入花窗 | [Egypt 2026 项目说明](../content/travel/egypt-2026/README.md) |
 | 2024 春季手写游记数字化、路线重建与交互初版 | `PLAN_FRANCE_2024_LOG.md` |
 | 维护 Playground 的浮空日晷、花窗、站内入口及扩展 | [AtelierDuVitrail/README.md](AtelierDuVitrail/README.md) |
 | 改巡礼页（`/travel/just-because`） | `FEATURE_PILGRIMAGE.md` |

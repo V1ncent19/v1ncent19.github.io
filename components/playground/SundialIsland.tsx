@@ -5,7 +5,7 @@ import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.j
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { panel, panelHalfWidth } from "@/assets-src/playground/louvre-panel.mjs";
 import { SUNDIAL_PAVING_INSET, sundialLayout, TREE_SEAT_BASE_RADIUS, WINDOW_SCALE, type Slot } from "./sundial-layout";
-import { installTreeTransmission, paneMaterial, stoneProjection, type SundialLighting } from "./sundial-optics";
+import { installTreeTransmission, paneMaterial, PROJECTION_REVISION, stoneProjection, type SundialLighting } from "./sundial-optics";
 import { agedBrass, carvedStone, cherryCrownTexture, plantingSoil, windowLimestone } from "./sundial-materials";
 import { sundialFloorSurface } from "./sundial-floor";
 import type { SundialInlay } from "./sundial-inlay";
@@ -104,7 +104,7 @@ export function SundialIsland({ layout, optics, floor, inlay }: {
     <>
       <mesh geometry={parts.tray} receiveShadow><meshStandardMaterial color="#b5b1aa" roughness={.83} side={THREE.DoubleSide} onBeforeCompile={carvedStone} /></mesh>
       <mesh geometry={parts.upper} receiveShadow><meshStandardMaterial color="#b1a89a" roughness={.84} side={THREE.DoubleSide} onBeforeCompile={bevelProjection}
-        customProgramCacheKey={() => `sundial-bevel-${optics.layers.value.length}-${optics.tracery.columns}`} /></mesh>
+        customProgramCacheKey={() => `sundial-bevel-${PROJECTION_REVISION}-${optics.layers.value.length}-${optics.tracery.columns}`} /></mesh>
       <mesh name="Sundial rim inlay" geometry={parts.rim} receiveShadow>
         <meshStandardMaterial color="#b29563" metalness={.73} roughness={.49} onBeforeCompile={brassFinish}
           customProgramCacheKey={() => `sundial-lit-brass-${optics.layers.value.length}-${optics.tracery.columns}`} />
@@ -112,7 +112,7 @@ export function SundialIsland({ layout, optics, floor, inlay }: {
       <mesh geometry={parts.metal} receiveShadow><meshPhysicalMaterial color="#b5945d" metalness={.88} roughness={.33} clearcoat={.13} side={THREE.DoubleSide} onBeforeCompile={agedBrass} /></mesh>
       <mesh geometry={floor} receiveShadow>
         <meshStandardMaterial color="#afa89d" roughness={.84} onBeforeCompile={projection}
-          customProgramCacheKey={() => `sundial-stone-${optics.layers.value.length}-${optics.tracery.enabled ? optics.tracery.columns : 0}-${inlay.arcs.length}-${inlay.radials.length}-${inlay.elbows.length}-${inlay.junctions.length}`} />
+          customProgramCacheKey={() => `sundial-stone-${PROJECTION_REVISION}-${optics.layers.value.length}-${optics.tracery.enabled ? optics.tracery.columns : 0}-${inlay.arcs.length}-${inlay.radials.length}-${inlay.elbows.length}-${inlay.junctions.length}`} />
       </mesh>
     </>
   );
@@ -668,7 +668,7 @@ export function CherryTree({ elapsed, reduced, optics, floor, shake, targets }: 
     <group>
       <mesh name="Planter limestone rim" geometry={planter.rim} receiveShadow castShadow>
         <meshStandardMaterial color="#b0a699" roughness={.83} onBeforeCompile={planterStone}
-          customProgramCacheKey={() => `sundial-planter-stone-${optics.layers.value.length}-${optics.tracery.columns}`} />
+          customProgramCacheKey={() => `sundial-planter-stone-${PROJECTION_REVISION}-${optics.layers.value.length}-${optics.tracery.columns}`} />
       </mesh>
       <mesh geometry={planter.inlay} receiveShadow>
         <meshStandardMaterial color="#b29563" metalness={.73} roughness={.49} onBeforeCompile={brassFinish}

@@ -25,6 +25,13 @@ export default function PlaygroundPage() {
       title: pick(trip.title, "en"), summary: pick(entry.summary ?? trip.blurb, "en"), href: `/travel/zh/${trip.id}/`,
     };
   });
-  sundialLayout(entries);
+  const reservations: Array<{ id: string; tripId: string; slotId: string }> = manifest.reservations ?? [];
+  for (const reservation of reservations) {
+    if (!tripCards.some(({ id }) => id === reservation.tripId) || seen.has(reservation.id)) {
+      throw new Error("Invalid Playground reservation: " + reservation.id);
+    }
+    seen.add(reservation.id);
+  }
+  sundialLayout([...entries, ...reservations]);
   return <PlaygroundExperience entries={entries} />;
 }

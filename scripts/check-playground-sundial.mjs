@@ -1,8 +1,9 @@
 import assert from "node:assert/strict";
 import { access, readFile } from "node:fs/promises";
 import { createRequire } from "node:module";
-import { pathToFileURL } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import ts from "typescript";
+import sharp from "sharp";
 import { windows } from "../assets-src/playground/window-gallery.mjs";
 
 const fromRoot = (path) => new URL(`../${path}`, import.meta.url);
@@ -43,12 +44,33 @@ await access(fromRoot("public/assets/playground/sundial/uzumakinoharu-loop.mp3")
 await access(fromRoot("public/assets/home/nav/playground.webp"));
 const paneNetworks = JSON.parse(await read("generated/playground/pane-networks.json"));
 assert.deepEqual(paneNetworks.map(({ id }) => id), windows.map(({ id }) => id));
+const palettes = JSON.parse(await read("content/playground/tracery-palettes.json"));
+for (const { assetId } of entries) {
+  assert(palettes[assetId]?.length === 6, `Missing decorative glass palette: ${assetId}`);
+  assert(palettes[assetId].every(color => /^#[0-9a-f]{6}$/i.test(color)), `Invalid glass colors: ${assetId}`);
+}
+for (const file of ["gallery-window.webp", "gallery-window-optics.png", "gallery-window-light.webp", "gallery-window-pane-ids.png"]) {
+  const metadata = await sharp(fileURLToPath(fromRoot(`public/assets/playground/glass/${file}`))).metadata();
+  assert.equal(metadata.width, 887 * windows.length, `Atlas columns must match artwork IDs: ${file}`);
+  assert.equal(metadata.height, 1774, `Atlas UV height mismatch: ${file}`);
+}
 for (const { pieces } of paneNetworks) {
   assert(pieces.some((piece) => piece?.neighbors.length > 1));
   pieces.forEach((piece, id) => piece?.neighbors.forEach((neighbor) => assert(pieces[neighbor]?.neighbors.includes(id))));
 }
 
 const current = sundialLayout(entries);
+const reservations = manifest.reservations ?? [];
+assert.equal(new Set([...entries, ...reservations].map(({ id }) => id)).size, entries.length + reservations.length);
+sundialLayout([...entries, ...reservations]);
+for (const reservation of reservations) {
+  assert(current.spare.some(({ id }) => id === reservation.slotId), "Reservation must use an empty window");
+  await Promise.all([
+    access(fromRoot(`content/travel/${reservation.tripId}/card.json`)),
+    access(fromRoot(`app/travel/${reservation.tripId}/page.tsx`)),
+    access(fromRoot(`app/travel/zh/${reservation.tripId}/page.tsx`)),
+  ]);
+}
 const initialFour = sundialLayout([1, 3, 5, 7].map((number) => ({ slotId: `ring-1-0${number}` })));
 const eight = sundialLayout(Array.from({ length: 8 }, (_, i) => ({ slotId: `ring-1-0${i + 1}` })));
 const twelve = sundialLayout([...eight.windows.map(({ id }) => ({ slotId: id })), ...[1, 4, 7, 10].map((number) => ({ slotId: `ring-2-${String(number).padStart(2, "0")}` }))]);

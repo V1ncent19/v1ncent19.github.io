@@ -10,10 +10,13 @@ import { carvedStone, floorMarble } from "./sundial-materials";
 import { createTraceryAtlas, tracerySampling } from "./tracery-glass";
 
 export const PANE_Z = 0;
+// Bump when injected projection GLSL changes; hot refresh must not reuse the
+// previous Three.js program while other stone materials still reference it.
+export const PROJECTION_REVISION = "area-cone-2";
 export const PLANE_HEIGHT = panel.height * panel.heightScale * WINDOW_SCALE;
 const paneWidth = panel.width * WINDOW_SCALE;
 const windowTints: Record<string, string> = {
-  france: "#e19eb7", ptes: "#afcfca", guatemala: "#b8a8df", anitabi: "#9ac9e2",
+  france: "#e19eb7", ptes: "#afcfca", guatemala: "#b8a8df", anitabi: "#9ac9e2", egypt: "#d9c18c",
 };
 
 export const atlas = /* glsl */ `
@@ -57,6 +60,20 @@ export const paneHoverLight = /* glsl */ `
   }
 `;
 
+// Use the same stable footprint for ground transmission and airborne light.
+// A single comparison sample crosses shadow texels visibly as the sun moves.
+export const filteredShadowSampling = /* glsl */ `
+  float filteredShadowVisibility(sampler2DShadow depth, vec3 coord, vec2 size, float radius) {
+    vec2 spread = vec2(clamp(radius * .5, .65, 2.5)) / size;
+    return .25 * (
+      texture(depth, vec3(coord.xy + spread, coord.z)) +
+      texture(depth, vec3(coord.xy - spread, coord.z)) +
+      texture(depth, vec3(coord.xy + vec2(spread.x, -spread.y), coord.z)) +
+      texture(depth, vec3(coord.xy + vec2(-spread.x, spread.y), coord.z))
+    );
+  }
+`;
+
 const lampColor = /* glsl */ `
   vec3 warmLampGlass(vec3 color) { return color * vec3(1.17, 1.0, .78); }
 `;
@@ -78,6 +95,18 @@ export function windowTransmissionSampling(tracery: boolean) {
         if (id > 1) return vec4(panePathColor(glass.rgb, id, layer, true), 1.0);
       }` : ""}
       return vec4(0.0);
+    }
+
+    // Integrate the glass crossed by one view-ray cell, including its pane
+    // animation. A single pane-ID lookup aliases as the cell moves across lead.
+    vec4 windowTransmissionInterval(vec2 hit, vec2 width, int index) {
+      vec4 a = windowTransmission(hit - .375 * width, index);
+      vec4 b = windowTransmission(hit - .125 * width, index);
+      vec4 c = windowTransmission(hit + .125 * width, index);
+      vec4 d = windowTransmission(hit + .375 * width, index);
+      float coverage = a.a + b.a + c.a + d.a;
+      vec3 color = a.rgb * a.a + b.rgb * b.a + c.rgb * c.a + d.rgb * d.a;
+      return vec4(color / max(.0001, coverage), coverage * .25);
     }
   `;
 }
@@ -368,6 +397,7 @@ export function stoneProjection(optics: SundialLighting, inlay?: SundialInlay): 
       .replace("#include <shadowmap_pars_fragment>", `#include <shadowmap_pars_fragment>
         #if defined(USE_SHADOWMAP) && defined(SHADOWMAP_TYPE_PCF) && NUM_DIR_LIGHT_SHADOWS > 0
           uniform mat4 directionalShadowMatrix[NUM_DIR_LIGHT_SHADOWS];
+          ${filteredShadowSampling}
         #endif
 
         struct StoneProjection {
@@ -389,7 +419,8 @@ export function stoneProjection(optics: SundialLighting, inlay?: SundialInlay): 
               at.z += shadow.shadowBias;
             #endif
             if (at.z > 1.0 || any(lessThan(at.xy, vec2(0.0))) || any(greaterThan(at.xy, vec2(1.0)))) return 1.0;
-            return mix(1.0, texture(directionalShadowMap[0], at), shadow.shadowIntensity);
+            return mix(1.0, filteredShadowVisibility(directionalShadowMap[0], at,
+              shadow.shadowMapSize, shadow.shadowRadius), shadow.shadowIntensity);
           #else
             return 1.0;
           #endif
@@ -490,15 +521,21 @@ export function stoneProjection(optics: SundialLighting, inlay?: SundialInlay): 
           float crown = smoothstep(glassTop - .76, glassTop + .28, hit.y) * reach * feather;
           float lengthwise = 1.0 + 1.32 * crown * (1.0 - interior);
           radius *= mix(1.0, .82, clearNoon);
+          // Each cone sample covers an area, not a mathematical point. Filter
+          // that area as well as the camera pixel, especially along long dawn shadows.
+          vec2 coneDx = paneSlope(paneAxes(across * (radius * .50), basis), ray) / paneSize * atlasScale;
+          vec2 coneDy = paneSlope(paneAxes(along * (radius * .50 * lengthwise), basis), ray) / paneSize * atlasScale;
+          if (dot(coneDx, coneDx) > dot(dx, dx)) dx = coneDx;
+          if (dot(coneDy, coneDy) > dot(dy, dy)) dy = coneDy;
           float visible = 0.0;
           float colored = 0.0;
           float originalLight = 0.0;
           vec3 light = vec3(0.0);
-          for (int j = 0; j < 9; j++) {
+          for (int j = 0; j < 16; j++) {
             float angle = float(j) * 2.39996323;
-            float spread = radius * sqrt(float(j) / 8.0);
+            float spread = radius * sqrt(float(j) / 15.0);
             vec3 offset = (across * cos(angle) + along * (lengthwise * sin(angle))) * spread;
-            float weight = (j == 0 ? .36 : .08) * keyVisibility(offset);
+            float weight = (j == 0 ? .16 : .056) * keyVisibility(offset);
             visible += weight;
             if (weight < .0001) continue;
             vec2 lightAt = hit + paneSlope(paneAxes(offset, basis), ray);

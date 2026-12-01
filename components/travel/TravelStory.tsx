@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment, memo, useEffect, useMemo, useRef } from "react";
+import { Fragment, memo, useEffect, useMemo, useRef, type ReactNode } from "react";
 import type { TravelScene, TripInfo } from "@/lib/travel/types";
 import { navigateToChapter } from "@/lib/travel/log/navigation";
 import type { LogLang } from "@/lib/travel/log/types";
@@ -9,7 +9,8 @@ import TravelLogFacts from "./log/TravelLogFacts";
 import TravelLogScrollCue from "./log/TravelLogScrollCue";
 
 function timeRange(s: TravelScene): string {
-  return `${s.startTime.slice(11, 16)} – ${s.endTime.slice(11, 16)}`;
+  const { startTime, endTime } = s.period ?? s;
+  return `${s.approximateTime ? "≈ " : ""}${startTime.slice(11, 16)} – ${endTime.slice(11, 16)}`;
 }
 
 function SegmentChip({ segment }: { segment: string }) {
@@ -19,9 +20,25 @@ function SegmentChip({ segment }: { segment: string }) {
 
 const NIGHT_GAP_MS = 6 * 3_600_000; // >6h between scenes = an overnight stay
 
+function periodGroups(items: TravelScene[]) {
+  const groups: TravelScene[][] = [];
+  for (const scene of items) {
+    const previous = groups.at(-1);
+    if (scene.period && previous?.[0].period?.id === scene.period.id) previous.push(scene);
+    else groups.push([scene]);
+  }
+  return groups;
+}
+
+function StoryPeriod({ id, active, children }: { id?: string; active: boolean; children: ReactNode }) {
+  return id ? <div className={`period-block${active ? " active" : ""}`} data-period-block={id}>{children}</div>
+    : <>{children}</>;
+}
+
 function TravelStory({
   trip,
   scenes,
+  ending,
   registerSection,
   activeSceneId,
   lang,
@@ -29,6 +46,7 @@ function TravelStory({
 }: {
   trip: TripInfo;
   scenes: TravelScene[];
+  ending?: { title: string; body: string };
   registerSection: (id: string, el: HTMLElement | null) => void;
   activeSceneId: string;
   lang: LogLang;
@@ -40,12 +58,21 @@ function TravelStory({
     () => scenes.find(scene => scene.id === activeSceneId)?.dayNo ?? -1,
     [scenes, activeSceneId],
   );
+  const activePeriod = scenes.find(scene => scene.id === activeSceneId)?.period?.id;
 
   // Temporary review aid: number each visible narrative section in reading
   // order, skipping the non-rendered day-title anchors.
   const sceneNumbers = useMemo(() => {
     const visible = scenes.filter((scene) => scene.unit !== "title");
-    return new Map(visible.map((scene, index) => [scene.id, index + 1]));
+    const numbers = new Map<string, number>();
+    let number = 0, previous = "";
+    for (const scene of visible) {
+      const id = scene.period?.id ?? scene.id;
+      if (id !== previous) number++;
+      numbers.set(scene.id, number);
+      previous = id;
+    }
+    return numbers;
   }, [scenes]);
 
   // click a capsule to jump to its day, aligned like the nav drawer
@@ -155,6 +182,8 @@ function TravelStory({
         pe !== null &&
         pu !== "title" &&
         pu !== "transit" && // the journey itself covers the night
+        pu !== "day" && // a full-day chapter does not establish a bedtime
+        first.unit !== "day" &&
         (gapMs > NIGHT_GAP_MS || (first.unit && gapMs > 1.5 * 3_600_000));
       nightAfter.push(
         isNight ? { from: pe!.slice(11, 16), to: first.startTime.slice(11, 16) } : null
@@ -229,90 +258,99 @@ function TravelStory({
               )}
             </div>
             {g.items[0].dayTitle && <p className="day-heading">{g.items[0].dayTitle}</p>}
-            {g.items.map((s, i) => {
-              // mid-day night divider only (i > 0): a day-boundary night gap
-              // renders at the END of the previous block (v12); prevEnd/
-              // prevUnit carry across day blocks
-              const gapMs = prevEnd !== null ? Date.parse(s.startTime) - Date.parse(prevEnd) : 0;
-              const nightGap =
-                i > 0 &&
-                prevUnit !== "title" &&
-                prevUnit !== "transit" && // the journey itself covers the night
-                gapMs > NIGHT_GAP_MS;
-              const nightFrom = prevEnd ? prevEnd.slice(11, 16) : "";
-              const nightTo = s.startTime.slice(11, 16);
-              prevEnd = s.endTime;
-              prevUnit = s.unit ?? null;
-              const active = activeSceneId === s.id;
-              return (
-                <div key={s.id}>
-                  {nightGap && (
-                    <div className="night-divider" aria-hidden="true">
-                      <span className="night-moon">☾</span>
-                      <span className="night-text">
-                        Night · {nightFrom} → {nightTo} · asleep at the hotel
-                      </span>
-                    </div>
-                  )}
-                  <section
-                    className={`scene-section${s.unit === "title" ? " unit-title" : s.unit === "transit" ? " unit-transit" : ""}${active ? " active" : ""}`}
-                    data-scene-id={s.id} data-log-section={s.id}
-                    ref={(el) => registerSection(s.id, el)}
-                  >
-                    {s.unit !== "title" && (
-                      <div className="scene-head">
-                        <span className="scene-index" aria-hidden="true">
-                          {String(sceneNumbers.get(s.id) ?? 0).padStart(2, "0")}
-                        </span>
-                        <SegmentChip segment={s.segment} />
-                        {s.title && <h2>{s.title}</h2>}
-                        <div className="scene-meta">
-                          {timeRange(s)}
-                          {s.gps && <> · {(s.gps.distanceM / 1000).toFixed(1)} km traced</>}
-                          {s.confidence.startsWith("inferred") && <span className="confidence">· time estimated</span>}
+            {periodGroups(g.items).map(group => (
+              <StoryPeriod key={group[0].id} id={group[0].period?.id}
+                active={Boolean(group[0].period && group[0].period.id === activePeriod)}>
+                {group.map(s => {
+                  const i = g.items.indexOf(s);
+                  // mid-day night divider only (i > 0): a day-boundary night gap
+                  // renders at the END of the previous block (v12); prevEnd/
+                  // prevUnit carry across day blocks
+                  const gapMs = prevEnd !== null ? Date.parse(s.startTime) - Date.parse(prevEnd) : 0;
+                  const nightGap =
+                    i > 0 &&
+                    prevUnit !== "title" &&
+                    prevUnit !== "transit" && // the journey itself covers the night
+                    gapMs > NIGHT_GAP_MS;
+                  const nightFrom = prevEnd ? prevEnd.slice(11, 16) : "";
+                  const nightTo = s.startTime.slice(11, 16);
+                  prevEnd = s.endTime;
+                  prevUnit = s.unit ?? null;
+                  const continuation = Boolean(s.period && g.items[i - 1]?.period?.id === s.period.id);
+                  const continues = Boolean(s.period && g.items[i + 1]?.period?.id === s.period.id);
+                  const active = activeSceneId === s.id || Boolean(s.period && s.period.id === activePeriod);
+                  return (
+                    <div key={s.id}>
+                      {nightGap && (
+                        <div className="night-divider" aria-hidden="true">
+                          <span className="night-moon">☾</span>
+                          <span className="night-text">
+                            Night · {nightFrom} → {nightTo} · asleep at the hotel
+                          </span>
                         </div>
-                      </div>
-                    )}
-
-                    {s.titleBody && (
-                      <div className="scene-body day-body">
-                        {s.titleBody.split("\n\n").map((p, j) => (
-                          <p key={j}>{p}</p>
-                        ))}
-                      </div>
-                    )}
-                    {s.body ? (
-                      <div className="scene-body">
-                        {s.body.split("\n\n").map((p, j) => (
-                          <p key={j}>{p}</p>
-                        ))}
-                      </div>
-                    ) : s.unit ? null : s.segment === "transit" ? (
-                      <p className="scene-note">Transit — the route is moving; the journal picks up at the next stop.</p>
-                    ) : (
-                      <p className="scene-note">Continuing the day — the journal entry is shown at the first scene of the day.</p>
-                    )}
-
-                    {s.attractions.map((a) => (
-                      <article key={a.name} className="attraction">
-                        <h3>
-                          {a.name}
-                          {a.visited === false && <span className="not-visited">planned only</span>}
-                        </h3>
-                        {a.match === "unresolved" && (
-                          <p className="match-warning">place not matched to journal — needs manual mapping</p>
+                      )}
+                      <section
+                        className={`scene-section${s.unit === "title" ? " unit-title" : s.unit === "transit" ? " unit-transit" : ""}${continuation ? " period-continuation" : ""}${continues ? " period-continues" : ""}${active ? " active" : ""}`}
+                        data-scene-id={s.id} data-log-section={s.id}
+                        data-period-id={s.period?.id}
+                        ref={(el) => registerSection(s.id, el)}
+                      >
+                        {s.unit !== "title" && !continuation && (
+                          <div className="scene-head">
+                            <span className="scene-index" aria-hidden="true">
+                              {String(sceneNumbers.get(s.id) ?? 0).padStart(2, "0")}
+                            </span>
+                            <SegmentChip segment={s.segment} />
+                            {s.title && <h2>{s.title}</h2>}
+                            <div className="scene-meta">
+                              {timeRange(s)}
+                              {s.gps && <> · {((s.period?.distanceM ?? s.gps.distanceM) / 1000).toFixed(1)} km traced</>}
+                              {s.confidence.startsWith("inferred") && <span className="confidence">· time estimated</span>}
+                            </div>
+                          </div>
                         )}
-                        {a.excerpt && <p className="excerpt">{a.excerpt}</p>}
-                      </article>
-                    ))}
 
-                    {!s.gps && (
-                      <p className="match-warning">no GPS coverage in this time window</p>
-                    )}
-                  </section>
-                </div>
-              );
-            })}
+                        {s.titleBody && (
+                          <div className="scene-body day-body">
+                            {s.titleBody.split("\n\n").map((p, j) => (
+                              <p key={j}>{p}</p>
+                            ))}
+                          </div>
+                        )}
+                        {s.body ? (
+                          <div className="scene-body">
+                            {s.body.split("\n\n").map((p, j) => (
+                              <p key={j}>{p}</p>
+                            ))}
+                          </div>
+                        ) : s.unit ? null : s.segment === "transit" ? (
+                          <p className="scene-note">Transit — the route is moving; the journal picks up at the next stop.</p>
+                        ) : (
+                          <p className="scene-note">Continuing the day — the journal entry is shown at the first scene of the day.</p>
+                        )}
+
+                        {s.attractions.map((a) => (
+                          <article key={a.name} className="attraction">
+                            <h3>
+                              {a.name}
+                              {a.visited === false && <span className="not-visited">planned only</span>}
+                            </h3>
+                            {a.match === "unresolved" && (
+                              <p className="match-warning">place not matched to journal — needs manual mapping</p>
+                            )}
+                            {a.excerpt && <p className="excerpt">{a.excerpt}</p>}
+                          </article>
+                        ))}
+
+                        {!s.gps && (
+                          <p className="match-warning">no GPS coverage in this time window</p>
+                        )}
+                      </section>
+                    </div>
+                  );
+                })}
+              </StoryPeriod>
+            ))}
             {/* v12.1 (2026-09-28 user report — "衔接关系还是没有改好"): the
                 boundary divider must live INSIDE the .day-block, not after it.
                 The sticky capsule's constraint rectangle is the day-block, so
@@ -348,13 +386,13 @@ function TravelStory({
         ref={(el) => registerSection("__finale__", el)}
       >
         <p className="kicker">Finale</p>
-        <h2 className="finale-title">完结撒花 🎉</h2>
+        <h2 className="finale-title">{ending?.title ?? "完结撒花 🎉"}</h2>
         <p className="finale-line">
           {trip.days.length} days · {trip.stats.distanceKm.toLocaleString()} km ·{" "}
           {trip.stats.points.toLocaleString()} GPS points logged. </p>
-        <p className="finale-hint">
-          感谢阅读 ~ See you on the next trip!
-        </p>
+        {ending ? <div className="scene-body">
+          {ending.body.split("\n\n").map((paragraph, index) => <p key={index}>{paragraph}</p>)}
+        </div> : <p className="finale-hint">感谢阅读 ~ See you on the next trip!</p>}
 
       </section>
 

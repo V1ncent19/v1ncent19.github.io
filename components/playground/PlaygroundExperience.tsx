@@ -115,6 +115,11 @@ export default function PlaygroundExperience({ entries }: { entries: TravelWindo
         setOpening("done");
         return;
       }
+      // Keep the chosen dawn during loading; start the default clock as the
+      // entrance opens so loading time cannot skip the first light.
+      setLighting((current) => current && { ...current,
+        clock: { ...current.clock, runningSince: performance.now() },
+      });
       if (openingChoice === "sound" && musicState === "primed") {
         setMusicState(music.current?.startPrepared() ? "playing" : "failed");
       }
@@ -190,7 +195,7 @@ export default function PlaygroundExperience({ entries }: { entries: TravelWindo
 
   function selectLightLocation(location: MapLightLocation) {
     const now = performance.now();
-    setLighting((current) => current && { location, clock: { time: sundialTimeAt(current.clock, now), runningSince: null } });
+    setLighting((current) => current && { location, clock: { time: sundialTimeAt(current.clock, now), runningSince: now } });
   }
 
   function toggleLightPlayback() {
@@ -287,7 +292,14 @@ export default function PlaygroundExperience({ entries }: { entries: TravelWindo
   }
 
   const onHover = useCallback((index: number) => {
-    if (!flightLock.current) setHoverIndex(index);
+    if (flightLock.current) return;
+    // Canvas pointer-out can arrive after the HTML title's pointer-enter.
+    // While a live menu title owns the pointer, its window remains active.
+    const menu = mainActions.current;
+    const title = index < 0 && menu && !menu.inert
+      ? menu.querySelector<HTMLButtonElement>("button:hover[data-window-index]") : null;
+    const titleIndex = title && !title.disabled ? Number(title.dataset.windowIndex) : -1;
+    setHoverIndex(titleIndex >= 0 ? titleIndex : index);
   }, []);
 
   const onStep = useCallback((direction: number) => {
@@ -420,7 +432,7 @@ export default function PlaygroundExperience({ entries }: { entries: TravelWindo
           <nav ref={mainActions} className="playground-logs sundial-menu-logs" aria-label="Travelogues" tabIndex={-1} inert={Boolean(selected)}>
             {entries.map(({ id, label, href }, index) => status === "unavailable"
               ? <Link key={id} href={href} onNavigate={() => rememberTravelLogSource(href)}>{label} <span aria-hidden="true">↗</span></Link>
-              : <button key={id} type="button" aria-label={`Preview ${label}`} disabled={status !== "ready"} data-active={hoverIndex === index || undefined}
+              : <button key={id} type="button" aria-label={`Preview ${label}`} disabled={status !== "ready"} data-active={hoverIndex === index || undefined} data-window-index={index}
                   onPointerEnter={() => onHover(index)} onPointerLeave={(event) => { if (document.activeElement !== event.currentTarget) onHover(-1); }}
                   onFocus={() => onHover(index)} onBlur={() => onHover(-1)} onClick={() => onPreview(index)}>{label}</button>)}
           </nav>
