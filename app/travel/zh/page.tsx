@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { SectionMark } from "@/components/layout/section-mark";
 import { HubHoverLink } from "@/components/travel/hub-hover-link";
 import { PlaygroundIntro } from "@/components/travel/playground-intro";
+import { FlightlySection } from "@/components/travel/flightly-section";
+import { TravelSectionHeading } from "@/components/travel/travel-section-heading";
 import { GalleryView, type GalleryStoryTile } from "@/components/gallery/gallery-view";
 import { getGalleryItems, getTravel } from "@/lib/content";
 import { blogPostPath, getBlogPosts } from "@/lib/blog";
@@ -120,18 +122,14 @@ export default function TravelZhPage() {
         </header>
 
         <PlaygroundIntro lang="zh" />
+        <FlightlySection lang="zh" />
 
         {/* ---- 游记与照片：文字卡与照片共用精选/日期排序和画廊交互。 ---- */}
         <section className="mt-12" aria-label="游记与照片">
-          <div className="mb-6 border-b border-line pb-3">
-            <h2 className="flex scroll-mt-28 items-center gap-3.5 text-2xl font-semibold tracking-tight">
-              <SectionMark id="stories-and-frames" />
-              游记与照片
-            </h2>
-            <p className="mt-3 max-w-[62ch] leading-relaxed text-muted">
-              精选旅行志与精选照片按同一套日期规则排列；食记也按日期落进照片流。每一张照片都能点开背后的故事、坐标与原图下载。
-            </p>
-          </div>
+          <TravelSectionHeading id="stories-and-frames">游记与照片</TravelSectionHeading>
+          <p className="mb-6 max-w-[62ch] leading-relaxed text-muted">
+            精选旅行志与精选照片按同一套日期规则排列；食记也按日期落进照片流。每一张照片都能点开背后的故事、坐标与原图下载。
+          </p>
           <GalleryView
             lang="zh"
             items={galleryItems}

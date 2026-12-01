@@ -1,0 +1,595 @@
+{
+  "schemaVersion": 1,
+  "id": "united-activity-2025-2026",
+  "kind": "activity_import",
+  "label": {
+    "en": "Flights from United activity, 2025-2026",
+    "zh": "United 活动记录中的航班（2025-2026）"
+  },
+  "updatedOn": "2026-12-01",
+  "dateRange": {
+    "start": "2025-04-01",
+    "end": "2026-11-27",
+    "precision": "day"
+  },
+  "journeys": [
+    {
+      "id": "united-activity-2026-11-27-ms947-cai-ord",
+      "kind": "ungrouped_flight",
+      "status": "documented_activity",
+      "originIata": "CAI",
+      "destinationIata": "ORD",
+      "legs": [
+        {
+          "id": "united-activity-2026-11-27-ms947-cai-ord-leg-1",
+          "sequence": 1,
+          "originIata": "CAI",
+          "destinationIata": "ORD",
+          "flightCarrierIata": "MS",
+          "operatingCarrierIata": null,
+          "flightNumber": "MS947",
+          "localDepartureDate": "2026-11-27",
+          "localArrivalDate": null,
+          "scheduledDepartureLocal": null,
+          "scheduledArrivalLocal": null,
+          "actualDepartureLocal": null,
+          "actualArrivalLocal": null,
+          "aircraftType": null,
+          "aircraftRegistration": null,
+          "fieldStatus": {
+            "originIata": "documented_activity",
+            "destinationIata": "documented_activity",
+            "flightCarrierIata": "documented_activity",
+            "flightNumber": "documented_activity",
+            "localDepartureDate": "user_confirmed_source_date"
+          },
+          "sourceIds": [
+            "united-my-activity-csv",
+            "user-confirmed-united-flight-dates"
+          ],
+          "sourceRecord": {
+            "sourceId": "united-my-activity-csv",
+            "rowNumber": 2,
+            "transactionDate": "2026-11-27",
+            "activityType": "Airline",
+            "description": "MS 947 CAI - ORD"
+          }
+        }
+      ]
+    },
+    {
+      "id": "united-activity-2026-11-18-ms948-ord-cai",
+      "kind": "ungrouped_flight",
+      "status": "documented_activity",
+      "originIata": "ORD",
+      "destinationIata": "CAI",
+      "legs": [
+        {
+          "id": "united-activity-2026-11-18-ms948-ord-cai-leg-1",
+          "sequence": 1,
+          "originIata": "ORD",
+          "destinationIata": "CAI",
+          "flightCarrierIata": "MS",
+          "operatingCarrierIata": null,
+          "flightNumber": "MS948",
+          "localDepartureDate": "2026-11-18",
+          "localArrivalDate": null,
+          "scheduledDepartureLocal": null,
+          "scheduledArrivalLocal": null,
+          "actualDepartureLocal": null,
+          "actualArrivalLocal": null,
+          "aircraftType": null,
+          "aircraftRegistration": null,
+          "fieldStatus": {
+            "originIata": "documented_activity",
+            "destinationIata": "documented_activity",
+            "flightCarrierIata": "documented_activity",
+            "flightNumber": "documented_activity",
+            "localDepartureDate": "user_confirmed_source_date"
+          },
+          "sourceIds": [
+            "united-my-activity-csv",
+            "user-confirmed-united-flight-dates"
+          ],
+          "sourceRecord": {
+            "sourceId": "united-my-activity-csv",
+            "rowNumber": 3,
+            "transactionDate": "2026-11-18",
+            "activityType": "Airline",
+            "description": "MS 948 ORD - CAI"
+          }
+        }
+      ]
+    },
+    {
+      "id": "united-activity-2026-09-22-nh12-nrt-ord",
+      "kind": "ungrouped_flight",
+      "status": "documented_activity",
+      "originIata": "NRT",
+      "destinationIata": "ORD",
+      "legs": [
+        {
+          "id": "united-activity-2026-09-22-nh12-nrt-ord-leg-1",
+          "sequence": 1,
+          "originIata": "NRT",
+          "destinationIata": "ORD",
+          "flightCarrierIata": "NH",
+          "operatingCarrierIata": null,
+          "flightNumber": "NH12",
+          "localDepartureDate": "2026-09-22",
+          "localArrivalDate": null,
+          "scheduledDepartureLocal": null,
+          "scheduledArrivalLocal": null,
+          "actualDepartureLocal": null,
+          "actualArrivalLocal": null,
+          "aircraftType": null,
+          "aircraftRegistration": null,
+          "fieldStatus": {
+            "originIata": "documented_activity",
+            "destinationIata": "documented_activity",
+            "flightCarrierIata": "documented_activity",
+            "flightNumber": "documented_activity",
+            "localDepartureDate": "user_confirmed_source_date"
+          },
+          "sourceIds": [
+            "united-my-activity-csv",
+            "user-confirmed-united-flight-dates"
+          ],
+          "sourceRecord": {
+            "sourceId": "united-my-activity-csv",
+            "rowNumber": 4,
+            "transactionDate": "2026-09-22",
+            "activityType": "Airline",
+            "description": "NH 12 NRT - ORD"
+          }
+        }
+      ]
+    },
+    {
+      "id": "united-activity-2026-09-16-nh860-hkg-hnd",
+      "kind": "ungrouped_flight",
+      "status": "documented_activity",
+      "originIata": "HKG",
+      "destinationIata": "HND",
+      "legs": [
+        {
+          "id": "united-activity-2026-09-16-nh860-hkg-hnd-leg-1",
+          "sequence": 1,
+          "originIata": "HKG",
+          "destinationIata": "HND",
+          "flightCarrierIata": "NH",
+          "operatingCarrierIata": null,
+          "flightNumber": "NH860",
+          "localDepartureDate": "2026-09-16",
+          "localArrivalDate": null,
+          "scheduledDepartureLocal": null,
+          "scheduledArrivalLocal": null,
+          "actualDepartureLocal": null,
+          "actualArrivalLocal": null,
+          "aircraftType": null,
+          "aircraftRegistration": null,
+          "fieldStatus": {
+            "originIata": "documented_activity",
+            "destinationIata": "documented_activity",
+            "flightCarrierIata": "documented_activity",
+            "flightNumber": "documented_activity",
+            "localDepartureDate": "user_confirmed_source_date"
+          },
+          "sourceIds": [
+            "united-my-activity-csv",
+            "user-confirmed-united-flight-dates"
+          ],
+          "sourceRecord": {
+            "sourceId": "united-my-activity-csv",
+            "rowNumber": 5,
+            "transactionDate": "2026-09-16",
+            "activityType": "Airline",
+            "description": "NH 860 HKG - HND"
+          }
+        }
+      ]
+    },
+    {
+      "id": "united-activity-2026-03-16-lo351-waw-muc",
+      "kind": "ungrouped_flight",
+      "status": "documented_activity",
+      "originIata": "WAW",
+      "destinationIata": "MUC",
+      "legs": [
+        {
+          "id": "united-activity-2026-03-16-lo351-waw-muc-leg-1",
+          "sequence": 1,
+          "originIata": "WAW",
+          "destinationIata": "MUC",
+          "flightCarrierIata": "LO",
+          "operatingCarrierIata": null,
+          "flightNumber": "LO351",
+          "localDepartureDate": "2026-03-16",
+          "localArrivalDate": null,
+          "scheduledDepartureLocal": null,
+          "scheduledArrivalLocal": null,
+          "actualDepartureLocal": null,
+          "actualArrivalLocal": null,
+          "aircraftType": null,
+          "aircraftRegistration": null,
+          "fieldStatus": {
+            "originIata": "documented_activity",
+            "destinationIata": "documented_activity",
+            "flightCarrierIata": "documented_activity",
+            "flightNumber": "documented_activity",
+            "localDepartureDate": "user_confirmed_source_date"
+          },
+          "sourceIds": [
+            "united-my-activity-csv",
+            "user-confirmed-united-flight-dates"
+          ],
+          "sourceRecord": {
+            "sourceId": "united-my-activity-csv",
+            "rowNumber": 6,
+            "transactionDate": "2026-03-16",
+            "activityType": "Airline",
+            "description": "LO 351 WAW - MUC"
+          }
+        }
+      ]
+    },
+    {
+      "id": "united-activity-2026-03-14-lo4-ord-waw",
+      "kind": "ungrouped_flight",
+      "status": "documented_activity",
+      "originIata": "ORD",
+      "destinationIata": "WAW",
+      "legs": [
+        {
+          "id": "united-activity-2026-03-14-lo4-ord-waw-leg-1",
+          "sequence": 1,
+          "originIata": "ORD",
+          "destinationIata": "WAW",
+          "flightCarrierIata": "LO",
+          "operatingCarrierIata": null,
+          "flightNumber": "LO4",
+          "localDepartureDate": "2026-03-14",
+          "localArrivalDate": null,
+          "scheduledDepartureLocal": null,
+          "scheduledArrivalLocal": null,
+          "actualDepartureLocal": null,
+          "actualArrivalLocal": null,
+          "aircraftType": null,
+          "aircraftRegistration": null,
+          "fieldStatus": {
+            "originIata": "documented_activity",
+            "destinationIata": "documented_activity",
+            "flightCarrierIata": "documented_activity",
+            "flightNumber": "documented_activity",
+            "localDepartureDate": "user_confirmed_source_date"
+          },
+          "sourceIds": [
+            "united-my-activity-csv",
+            "user-confirmed-united-flight-dates"
+          ],
+          "sourceRecord": {
+            "sourceId": "united-my-activity-csv",
+            "rowNumber": 7,
+            "transactionDate": "2026-03-14",
+            "activityType": "Airline",
+            "description": "LO 4 ORD - WAW"
+          }
+        }
+      ]
+    },
+    {
+      "id": "united-activity-2025-12-31-lh1137-bcn-fra",
+      "kind": "ungrouped_flight",
+      "status": "documented_activity",
+      "originIata": "BCN",
+      "destinationIata": "FRA",
+      "legs": [
+        {
+          "id": "united-activity-2025-12-31-lh1137-bcn-fra-leg-1",
+          "sequence": 1,
+          "originIata": "BCN",
+          "destinationIata": "FRA",
+          "flightCarrierIata": "LH",
+          "operatingCarrierIata": null,
+          "flightNumber": "LH1137",
+          "localDepartureDate": "2025-12-31",
+          "localArrivalDate": null,
+          "scheduledDepartureLocal": null,
+          "scheduledArrivalLocal": null,
+          "actualDepartureLocal": null,
+          "actualArrivalLocal": null,
+          "aircraftType": null,
+          "aircraftRegistration": null,
+          "fieldStatus": {
+            "originIata": "documented_activity",
+            "destinationIata": "documented_activity",
+            "flightCarrierIata": "documented_activity",
+            "flightNumber": "documented_activity",
+            "localDepartureDate": "user_confirmed_source_date"
+          },
+          "sourceIds": [
+            "united-my-activity-csv",
+            "user-confirmed-united-flight-dates"
+          ],
+          "sourceRecord": {
+            "sourceId": "united-my-activity-csv",
+            "rowNumber": 8,
+            "transactionDate": "2025-12-31",
+            "activityType": "Airline",
+            "description": "LH 1137 BCN - FRA"
+          }
+        }
+      ]
+    },
+    {
+      "id": "united-activity-2025-12-31-lh432-fra-ord",
+      "kind": "ungrouped_flight",
+      "status": "documented_activity",
+      "originIata": "FRA",
+      "destinationIata": "ORD",
+      "legs": [
+        {
+          "id": "united-activity-2025-12-31-lh432-fra-ord-leg-1",
+          "sequence": 1,
+          "originIata": "FRA",
+          "destinationIata": "ORD",
+          "flightCarrierIata": "LH",
+          "operatingCarrierIata": null,
+          "flightNumber": "LH432",
+          "localDepartureDate": "2025-12-31",
+          "localArrivalDate": null,
+          "scheduledDepartureLocal": null,
+          "scheduledArrivalLocal": null,
+          "actualDepartureLocal": null,
+          "actualArrivalLocal": null,
+          "aircraftType": null,
+          "aircraftRegistration": null,
+          "fieldStatus": {
+            "originIata": "documented_activity",
+            "destinationIata": "documented_activity",
+            "flightCarrierIata": "documented_activity",
+            "flightNumber": "documented_activity",
+            "localDepartureDate": "user_confirmed_source_date"
+          },
+          "sourceIds": [
+            "united-my-activity-csv",
+            "user-confirmed-united-flight-dates"
+          ],
+          "sourceRecord": {
+            "sourceId": "united-my-activity-csv",
+            "rowNumber": 9,
+            "transactionDate": "2025-12-31",
+            "activityType": "Airline",
+            "description": "LH 432 FRA - ORD"
+          }
+        }
+      ]
+    },
+    {
+      "id": "united-activity-2025-12-15-ua64-ewr-lis",
+      "kind": "ungrouped_flight",
+      "status": "documented_activity",
+      "originIata": "EWR",
+      "destinationIata": "LIS",
+      "legs": [
+        {
+          "id": "united-activity-2025-12-15-ua64-ewr-lis-leg-1",
+          "sequence": 1,
+          "originIata": "EWR",
+          "destinationIata": "LIS",
+          "flightCarrierIata": "UA",
+          "operatingCarrierIata": null,
+          "flightNumber": "UA64",
+          "localDepartureDate": "2025-12-15",
+          "localArrivalDate": null,
+          "scheduledDepartureLocal": null,
+          "scheduledArrivalLocal": null,
+          "actualDepartureLocal": null,
+          "actualArrivalLocal": null,
+          "aircraftType": null,
+          "aircraftRegistration": null,
+          "fieldStatus": {
+            "originIata": "documented_activity",
+            "destinationIata": "documented_activity",
+            "flightCarrierIata": "documented_activity",
+            "flightNumber": "documented_activity",
+            "localDepartureDate": "user_confirmed_source_date"
+          },
+          "sourceIds": [
+            "united-my-activity-csv",
+            "user-confirmed-united-flight-dates"
+          ],
+          "sourceRecord": {
+            "sourceId": "united-my-activity-csv",
+            "rowNumber": 10,
+            "transactionDate": "2025-12-15",
+            "activityType": "Airline",
+            "description": "UA 64 EWR - LIS"
+          }
+        }
+      ]
+    },
+    {
+      "id": "united-activity-2025-12-15-ua2004-ord-ewr",
+      "kind": "ungrouped_flight",
+      "status": "documented_activity",
+      "originIata": "ORD",
+      "destinationIata": "EWR",
+      "legs": [
+        {
+          "id": "united-activity-2025-12-15-ua2004-ord-ewr-leg-1",
+          "sequence": 1,
+          "originIata": "ORD",
+          "destinationIata": "EWR",
+          "flightCarrierIata": "UA",
+          "operatingCarrierIata": null,
+          "flightNumber": "UA2004",
+          "localDepartureDate": "2025-12-15",
+          "localArrivalDate": null,
+          "scheduledDepartureLocal": null,
+          "scheduledArrivalLocal": null,
+          "actualDepartureLocal": null,
+          "actualArrivalLocal": null,
+          "aircraftType": null,
+          "aircraftRegistration": null,
+          "fieldStatus": {
+            "originIata": "documented_activity",
+            "destinationIata": "documented_activity",
+            "flightCarrierIata": "documented_activity",
+            "flightNumber": "documented_activity",
+            "localDepartureDate": "user_confirmed_source_date"
+          },
+          "sourceIds": [
+            "united-my-activity-csv",
+            "user-confirmed-united-flight-dates"
+          ],
+          "sourceRecord": {
+            "sourceId": "united-my-activity-csv",
+            "rowNumber": 11,
+            "transactionDate": "2025-12-15",
+            "activityType": "Airline",
+            "description": "UA 2004 ORD - EWR"
+          }
+        }
+      ]
+    },
+    {
+      "id": "united-activity-2025-10-31-ua2133-ord-ewr",
+      "kind": "ungrouped_flight",
+      "status": "documented_activity",
+      "originIata": "ORD",
+      "destinationIata": "EWR",
+      "legs": [
+        {
+          "id": "united-activity-2025-10-31-ua2133-ord-ewr-leg-1",
+          "sequence": 1,
+          "originIata": "ORD",
+          "destinationIata": "EWR",
+          "flightCarrierIata": "UA",
+          "operatingCarrierIata": null,
+          "flightNumber": "UA2133",
+          "localDepartureDate": "2025-10-31",
+          "localArrivalDate": null,
+          "scheduledDepartureLocal": null,
+          "scheduledArrivalLocal": null,
+          "actualDepartureLocal": null,
+          "actualArrivalLocal": null,
+          "aircraftType": null,
+          "aircraftRegistration": null,
+          "fieldStatus": {
+            "originIata": "documented_activity",
+            "destinationIata": "documented_activity",
+            "flightCarrierIata": "documented_activity",
+            "flightNumber": "documented_activity",
+            "localDepartureDate": "user_confirmed_source_date"
+          },
+          "sourceIds": [
+            "united-my-activity-csv",
+            "user-confirmed-united-flight-dates"
+          ],
+          "sourceRecord": {
+            "sourceId": "united-my-activity-csv",
+            "rowNumber": 12,
+            "transactionDate": "2025-10-31",
+            "activityType": "Airline",
+            "description": "UA 2133 ORD - EWR"
+          }
+        }
+      ]
+    },
+    {
+      "id": "united-activity-2025-04-01-ua123-anc-ord",
+      "kind": "ungrouped_flight",
+      "status": "documented_activity",
+      "originIata": "ANC",
+      "destinationIata": "ORD",
+      "legs": [
+        {
+          "id": "united-activity-2025-04-01-ua123-anc-ord-leg-1",
+          "sequence": 1,
+          "originIata": "ANC",
+          "destinationIata": "ORD",
+          "flightCarrierIata": "UA",
+          "operatingCarrierIata": null,
+          "flightNumber": "UA123",
+          "localDepartureDate": "2025-04-01",
+          "localArrivalDate": null,
+          "scheduledDepartureLocal": null,
+          "scheduledArrivalLocal": null,
+          "actualDepartureLocal": null,
+          "actualArrivalLocal": null,
+          "aircraftType": null,
+          "aircraftRegistration": null,
+          "fieldStatus": {
+            "originIata": "documented_activity",
+            "destinationIata": "documented_activity",
+            "flightCarrierIata": "documented_activity",
+            "flightNumber": "documented_activity",
+            "localDepartureDate": "user_confirmed_source_date"
+          },
+          "sourceIds": [
+            "united-my-activity-csv",
+            "user-confirmed-united-flight-dates"
+          ],
+          "sourceRecord": {
+            "sourceId": "united-my-activity-csv",
+            "rowNumber": 13,
+            "transactionDate": "2025-04-01",
+            "activityType": "Airline",
+            "description": "UA 123 ANC - ORD"
+          }
+        }
+      ]
+    }
+  ],
+  "research": {
+    "dateInterpretation": {
+      "sourceColumn": "Transaction Date",
+      "status": "user_confirmed_flight_date",
+      "sourceIds": [
+        "united-my-activity-csv",
+        "user-confirmed-united-flight-dates"
+      ],
+      "note": "CSV 没有独立的航班日期或起降时间列。用户比对后确认 Transaction Date 就是飞行日期，因此写入当地起飞日期；原始列名和值仍保留。"
+    },
+    "grouping": "这是一次活动批次导入，不代表一趟完整旅行。每条活动单独保存为 ungrouped_flight；CSV 行顺序不是实际起飞顺序，尚未把同日航班认定为已确认联程。",
+    "carrierInterpretation": "flightCarrierIata 来自 Description 中的航班号前缀。CSV 没有独立的实际承运航司列，因此 operatingCarrierIata 保持未知，不据前缀排除代码共享或区域航司执飞。",
+    "mileageInterpretation": "PQF、PQP、PQM、PQS、PQD、Miles 为活动积分字段，未作为距离或飞行次数使用，也未用 PQF 是否为零筛掉航段。",
+    "unresolved": [
+      "到达日期、当地起降时间、实际执飞航司、机型及注册号",
+      "各航段所属旅行及联程分组"
+    ]
+  },
+  "sources": [
+    {
+      "id": "united-my-activity-csv",
+      "type": "user_supplied_loyalty_activity_export",
+      "fileName": "United-My Activity.csv",
+      "sha256": "f4323db38d7e3e8e527629ef69c8d9038716371089febd8f7c92ecc9d8af5ba0",
+      "importedOn": "2026-12-01",
+      "recordCount": 12,
+      "retainedColumns": [
+        "Transaction Date",
+        "Activity Type",
+        "Description"
+      ],
+      "omittedColumns": [
+        "PQF",
+        "PQP",
+        "PQM",
+        "PQS",
+        "PQD",
+        "Miles"
+      ],
+      "locator": "CSV 第 1 行为表头，第 2-13 行为航班活动；每个航段的 sourceRecord 保留对应行号与原文。",
+      "limitation": "本批文件包含 12 条航空活动，不能据此断定这是本人完整的飞行历史；未提供时间、机型或独立的实际承运航司字段。"
+    },
+    {
+      "id": "user-confirmed-united-flight-dates",
+      "type": "user_confirmation",
+      "recordedOn": "2026-12-01",
+      "text": "我比对了一下，就是飞行日期",
+      "scope": "确认该份 CSV 的 Transaction Date 为各航段当地起飞日期；撤销先前对付款日期的猜测。"
+    }
+  ]
+}

@@ -1,0 +1,465 @@
+{
+  "schemaVersion": 1,
+  "id": "route-memories-2026-12-01",
+  "kind": "route_memory",
+  "updatedOn": "2026-12-01",
+  "label": {
+    "en": "Recalled routes, flight details pending",
+    "zh": "回忆航线，航班细节待恢复"
+  },
+  "note": "航线与具体航段分开：按用户指示核对主要机场，仁川及呼和浩特白塔由本人进一步确认；日期、航班号、航司、中转及次数留空。上海机场对的每段方向仍未确认。",
+  "routes": [
+    {
+      "id": "memory-rome-hong-kong",
+      "status": "self_reported",
+      "completionStatus": "user_confirmed_flown",
+      "originPlaceId": "FCO",
+      "destinationPlaceId": "HKG",
+      "originIata": "FCO",
+      "destinationIata": "HKG",
+      "journeyType": "one_way",
+      "localDepartureDate": null,
+      "localArrivalDate": null,
+      "flightNumber": null,
+      "flightCarrierIata": null,
+      "operatingCarrierIata": null,
+      "scheduledDepartureLocal": null,
+      "scheduledArrivalLocal": null,
+      "actualDepartureLocal": null,
+      "actualArrivalLocal": null,
+      "nonstop": null,
+      "sourceIds": [
+        "user-route-memories-2026-12-01",
+        "user-airport-mapping-2026-12-01",
+        "airport-check-fco"
+      ],
+      "sourceText": "罗马飞 hkg",
+      "relatedTripId": "europe-2014-summer",
+      "relatedJourneyId": "return",
+      "fieldStatus": {
+        "originIata": "mapped_from_city_to_primary_airport_by_user_instruction"
+      },
+      "previousAirportMapping": {
+        "originPlaceId": "city-rome"
+      }
+    },
+    {
+      "id": "memory-shenzhen-seoul",
+      "status": "self_reported",
+      "completionStatus": "user_confirmed_flown",
+      "originPlaceId": "SZX",
+      "destinationPlaceId": "ICN",
+      "originIata": "SZX",
+      "destinationIata": "ICN",
+      "journeyType": "round_trip",
+      "localDepartureDate": null,
+      "localArrivalDate": null,
+      "flightNumber": null,
+      "flightCarrierIata": null,
+      "operatingCarrierIata": null,
+      "scheduledDepartureLocal": null,
+      "scheduledArrivalLocal": null,
+      "actualDepartureLocal": null,
+      "actualArrivalLocal": null,
+      "nonstop": null,
+      "sourceIds": [
+        "user-route-memories-2026-12-01",
+        "user-airport-mapping-2026-12-01",
+        "airport-check-icn"
+      ],
+      "sourceText": "深圳往返首尔",
+      "fieldStatus": {
+        "destinationIata": "self_reported_airport"
+      },
+      "previousAirportMapping": {
+        "destinationPlaceId": "city-seoul"
+      }
+    },
+    {
+      "id": "memory-hong-kong-singapore",
+      "status": "self_reported",
+      "completionStatus": "user_confirmed_flown",
+      "originPlaceId": "HKG",
+      "destinationPlaceId": "SIN",
+      "originIata": "HKG",
+      "destinationIata": "SIN",
+      "journeyType": "one_way",
+      "localDepartureDate": null,
+      "localArrivalDate": null,
+      "flightNumber": null,
+      "flightCarrierIata": null,
+      "operatingCarrierIata": null,
+      "scheduledDepartureLocal": null,
+      "scheduledArrivalLocal": null,
+      "actualDepartureLocal": null,
+      "actualArrivalLocal": null,
+      "nonstop": null,
+      "sourceIds": [
+        "user-route-memories-2026-12-01",
+        "user-airport-mapping-2026-12-01",
+        "airport-check-sin"
+      ],
+      "sourceText": "香港去新加坡",
+      "fieldStatus": {
+        "destinationIata": "mapped_from_city_to_primary_airport_by_user_instruction"
+      },
+      "previousAirportMapping": {
+        "destinationPlaceId": "city-singapore"
+      }
+    },
+    {
+      "id": "memory-kuala-lumpur-hong-kong",
+      "status": "self_reported",
+      "completionStatus": "user_confirmed_flown",
+      "originPlaceId": "KUL",
+      "destinationPlaceId": "HKG",
+      "originIata": "KUL",
+      "destinationIata": "HKG",
+      "journeyType": "one_way",
+      "localDepartureDate": null,
+      "localArrivalDate": null,
+      "flightNumber": null,
+      "flightCarrierIata": null,
+      "operatingCarrierIata": null,
+      "scheduledDepartureLocal": null,
+      "scheduledArrivalLocal": null,
+      "actualDepartureLocal": null,
+      "actualArrivalLocal": null,
+      "nonstop": null,
+      "sourceIds": [
+        "user-route-memories-2026-12-01",
+        "user-airport-mapping-2026-12-01",
+        "airport-check-kul"
+      ],
+      "sourceText": "吉隆坡飞香港",
+      "fieldStatus": {
+        "originIata": "mapped_from_city_to_primary_airport_by_user_instruction"
+      },
+      "previousAirportMapping": {
+        "originPlaceId": "city-kuala-lumpur"
+      }
+    },
+    {
+      "id": "memory-shenzhen-shenyang",
+      "status": "self_reported",
+      "completionStatus": "user_confirmed_flown",
+      "originPlaceId": "SZX",
+      "destinationPlaceId": "SHE",
+      "originIata": "SZX",
+      "destinationIata": "SHE",
+      "journeyType": "round_trip",
+      "localDepartureDate": null,
+      "localArrivalDate": null,
+      "flightNumber": null,
+      "flightCarrierIata": null,
+      "operatingCarrierIata": null,
+      "scheduledDepartureLocal": null,
+      "scheduledArrivalLocal": null,
+      "actualDepartureLocal": null,
+      "actualArrivalLocal": null,
+      "nonstop": null,
+      "sourceIds": [
+        "user-route-memories-2026-12-01",
+        "user-airport-mapping-2026-12-01",
+        "airport-check-she"
+      ],
+      "sourceText": "深圳往返沈阳",
+      "fieldStatus": {
+        "destinationIata": "mapped_from_city_to_primary_airport_by_user_instruction"
+      },
+      "previousAirportMapping": {
+        "destinationPlaceId": "city-shenyang"
+      }
+    },
+    {
+      "id": "memory-shenzhen-guiyang",
+      "status": "self_reported",
+      "completionStatus": "user_confirmed_flown",
+      "originPlaceId": "SZX",
+      "destinationPlaceId": "KWE",
+      "originIata": "SZX",
+      "destinationIata": "KWE",
+      "journeyType": "round_trip",
+      "localDepartureDate": null,
+      "localArrivalDate": null,
+      "flightNumber": null,
+      "flightCarrierIata": null,
+      "operatingCarrierIata": null,
+      "scheduledDepartureLocal": null,
+      "scheduledArrivalLocal": null,
+      "actualDepartureLocal": null,
+      "actualArrivalLocal": null,
+      "nonstop": null,
+      "sourceIds": [
+        "user-route-memories-2026-12-01",
+        "user-airport-mapping-2026-12-01",
+        "airport-check-kwe"
+      ],
+      "sourceText": "深圳往返贵阳",
+      "fieldStatus": {
+        "destinationIata": "mapped_from_city_to_primary_airport_by_user_instruction"
+      },
+      "previousAirportMapping": {
+        "destinationPlaceId": "city-guiyang"
+      }
+    },
+    {
+      "id": "memory-shenzhen-shanghai-hongqiao",
+      "status": "self_reported",
+      "completionStatus": "user_confirmed_flown",
+      "originPlaceId": "SZX",
+      "destinationPlaceId": "SHA",
+      "originIata": null,
+      "destinationIata": null,
+      "journeyType": "airport_pair",
+      "localDepartureDate": null,
+      "localArrivalDate": null,
+      "flightNumber": null,
+      "flightCarrierIata": null,
+      "operatingCarrierIata": null,
+      "scheduledDepartureLocal": null,
+      "scheduledArrivalLocal": null,
+      "actualDepartureLocal": null,
+      "actualArrivalLocal": null,
+      "nonstop": null,
+      "sourceIds": [
+        "user-route-memories-2026-12-01"
+      ],
+      "sourceText": "深圳往返上海（两个机场都飞过）",
+      "note": "用户确认上海两个机场均飞过；按机场对保留回忆，不推定每个机场各有一次去程和回程。",
+      "tripGroupId": "memory-shenzhen-shanghai",
+      "groupJourneyType": "round_trip",
+      "airportPairDirection": null,
+      "airportIataPair": [
+        "SZX",
+        "SHA"
+      ]
+    },
+    {
+      "id": "memory-shenzhen-shanghai-pudong",
+      "status": "self_reported",
+      "completionStatus": "user_confirmed_flown",
+      "originPlaceId": "SZX",
+      "destinationPlaceId": "PVG",
+      "originIata": null,
+      "destinationIata": null,
+      "journeyType": "airport_pair",
+      "localDepartureDate": null,
+      "localArrivalDate": null,
+      "flightNumber": null,
+      "flightCarrierIata": null,
+      "operatingCarrierIata": null,
+      "scheduledDepartureLocal": null,
+      "scheduledArrivalLocal": null,
+      "actualDepartureLocal": null,
+      "actualArrivalLocal": null,
+      "nonstop": null,
+      "sourceIds": [
+        "user-route-memories-2026-12-01"
+      ],
+      "sourceText": "深圳往返上海（两个机场都飞过）",
+      "note": "用户确认上海两个机场均飞过；往返细节及每段方向待恢复，不生成具体航段。",
+      "tripGroupId": "memory-shenzhen-shanghai",
+      "groupJourneyType": "round_trip",
+      "airportPairDirection": null,
+      "airportIataPair": [
+        "SZX",
+        "PVG"
+      ]
+    },
+    {
+      "id": "memory-hong-kong-shanghai",
+      "status": "self_reported",
+      "completionStatus": "user_confirmed_flown",
+      "originPlaceId": "HKG",
+      "destinationPlaceId": "city-shanghai",
+      "originIata": "HKG",
+      "destinationIata": null,
+      "journeyType": "round_trip",
+      "localDepartureDate": null,
+      "localArrivalDate": null,
+      "flightNumber": null,
+      "flightCarrierIata": null,
+      "operatingCarrierIata": null,
+      "scheduledDepartureLocal": null,
+      "scheduledArrivalLocal": null,
+      "actualDepartureLocal": null,
+      "actualArrivalLocal": null,
+      "nonstop": null,
+      "sourceIds": [
+        "user-route-memories-2026-12-01"
+      ],
+      "sourceText": "香港往返上海",
+      "note": "未指定上海机场。已有 HKG-PVG 票据覆盖该城市对，地图可沿用该线；本条回忆不据此补成浦东航班。"
+    },
+    {
+      "id": "memory-shenzhen-hangzhou",
+      "status": "self_reported",
+      "completionStatus": "user_confirmed_flown",
+      "originPlaceId": "SZX",
+      "destinationPlaceId": "HGH",
+      "originIata": "SZX",
+      "destinationIata": "HGH",
+      "journeyType": "one_way",
+      "localDepartureDate": null,
+      "localArrivalDate": null,
+      "flightNumber": null,
+      "flightCarrierIata": null,
+      "operatingCarrierIata": null,
+      "scheduledDepartureLocal": null,
+      "scheduledArrivalLocal": null,
+      "actualDepartureLocal": null,
+      "actualArrivalLocal": null,
+      "nonstop": null,
+      "sourceIds": [
+        "user-route-memories-2026-12-01",
+        "user-airport-mapping-2026-12-01",
+        "airport-check-hgh"
+      ],
+      "sourceText": "深圳飞杭州",
+      "fieldStatus": {
+        "destinationIata": "mapped_from_city_to_primary_airport_by_user_instruction"
+      },
+      "previousAirportMapping": {
+        "destinationPlaceId": "city-hangzhou"
+      }
+    },
+    {
+      "id": "memory-shenzhen-hohhot",
+      "status": "self_reported",
+      "completionStatus": "user_confirmed_flown",
+      "originPlaceId": "SZX",
+      "destinationPlaceId": "hohhot-baita",
+      "originIata": "SZX",
+      "destinationIata": "HET",
+      "journeyType": "one_way",
+      "localDepartureDate": null,
+      "localArrivalDate": null,
+      "flightNumber": null,
+      "flightCarrierIata": null,
+      "operatingCarrierIata": null,
+      "scheduledDepartureLocal": null,
+      "scheduledArrivalLocal": null,
+      "actualDepartureLocal": null,
+      "actualArrivalLocal": null,
+      "nonstop": null,
+      "sourceIds": [
+        "user-route-memories-2026-12-01",
+        "user-airport-mapping-2026-12-01",
+        "user-hohhot-baita-confirmation-2026-12-01",
+        "hohhot-airport-transfer-notice",
+        "hohhot-baita-historical-code"
+      ],
+      "sourceText": "深圳飞呼和浩特",
+      "previousAirportMapping": {
+        "destinationPlaceId": "city-hohhot"
+      },
+      "destinationAirportIdentity": "hohhot-baita",
+      "fieldStatus": {
+        "destinationIata": "self_reported_airport_period_with_verified_airport_mapping",
+        "destinationAirportIdentity": "user_confirmed_pre_transfer_period"
+      },
+      "departureDateConstraint": {
+        "beforeLocalDate": "2026-11-26",
+        "status": "user_confirmed_period",
+        "exactDate": null
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "user-route-memories-2026-12-01",
+      "kind": "user_message",
+      "note": "用户明确要求先补齐航线图，具体航班信息留空。"
+    },
+    {
+      "id": "user-airport-mapping-2026-12-01",
+      "kind": "user_message",
+      "quote": "那几个航线未确定的城市都是只有一个主要机场的，你查一下就能搜到。首尔飞的是仁川。"
+    },
+    {
+      "id": "airport-check-icn",
+      "kind": "airport_reference",
+      "url": "https://www.airport.kr/ap_en/1421/subview.do",
+      "coordinateSource": "https://ourairports.com/airports/RKSI/",
+      "checkedOn": "2026-12-01",
+      "note": "机场名称与代码核对；不构成某日个人航班或直飞证明。"
+    },
+    {
+      "id": "airport-check-fco",
+      "kind": "airport_reference",
+      "url": "https://www.enac.gov.it/app/uploads/2024/04/Ordinanza_1_2019_RegolamentoScalo.pdf",
+      "coordinateSource": "https://ourairports.com/airports/LIRF/",
+      "checkedOn": "2026-12-01",
+      "note": "机场名称与代码核对；不构成某日个人航班或直飞证明。"
+    },
+    {
+      "id": "airport-check-sin",
+      "kind": "airport_reference",
+      "url": "https://www.changiairport.com/content/dam/cag/airport-guide/special-assistance/assistance-for-persons-with-hidden-disability/Changi%20Airport%20Social%20Story%20Sep%202023.pdf",
+      "coordinateSource": "https://ourairports.com/airports/WSSS/",
+      "checkedOn": "2026-12-01",
+      "note": "机场名称与代码核对；不构成某日个人航班或直飞证明。"
+    },
+    {
+      "id": "airport-check-kul",
+      "kind": "airport_reference",
+      "url": "https://www.malaysiaairports.com.my/",
+      "coordinateSource": "https://ourairports.com/airports/WMKK/",
+      "checkedOn": "2026-12-01",
+      "note": "机场名称与代码核对；不构成某日个人航班或直飞证明。"
+    },
+    {
+      "id": "airport-check-she",
+      "kind": "airport_reference",
+      "url": "https://m.airchina.com.cn/c/invoke/bdgl/she%40pgzhcn",
+      "coordinateSource": "https://ourairports.com/airports/ZYTX/",
+      "checkedOn": "2026-12-01",
+      "note": "机场名称与代码核对；不构成某日个人航班或直飞证明。"
+    },
+    {
+      "id": "airport-check-kwe",
+      "kind": "airport_reference",
+      "url": "https://m.airchina.com.cn/c/invoke/bdgl/kwe%40pgzhcn",
+      "coordinateSource": "https://ourairports.com/airports/ZUGY/",
+      "checkedOn": "2026-12-01",
+      "note": "机场名称与代码核对；不构成某日个人航班或直飞证明。"
+    },
+    {
+      "id": "airport-check-hgh",
+      "kind": "airport_reference",
+      "url": "https://www.hzairport.com/upload/file/2019-05/1558579449738296.pdf",
+      "coordinateSource": "https://ourairports.com/airports/ZSHC/",
+      "checkedOn": "2026-12-01",
+      "note": "机场名称与代码核对；不构成某日个人航班或直飞证明。"
+    },
+    {
+      "id": "user-hohhot-baita-confirmation-2026-12-01",
+      "kind": "user_message",
+      "quote": "是，之前（白塔机场）",
+      "note": "用户确认早于 2026-11-26 转场，仅约束先后范围，不推断具体出行日期。"
+    },
+    {
+      "id": "hohhot-airport-transfer-notice",
+      "kind": "airline_announcement",
+      "url": "https://global.ceair.com/global/static/Announcement/AnnouncementMessage/notices/202611/t20261119_30722.html",
+      "finding": "2026-11-26 00:00 起盛乐投运、白塔停止运行；历史坐标必须区分。"
+    },
+    {
+      "id": "hohhot-baita-historical-code",
+      "kind": "airline_reference",
+      "url": "https://webresource.airchina.com.cn/zh-CN/content/c/2026-03-17/28801.shtml",
+      "finding": "国航 2026-03-17 公告将呼和浩特白塔机场明确标为 HET。"
+    }
+  ],
+  "research": {
+    "airportMappingPolicy": "首尔仁川为本人确认；其他七城中的六城按本人要求采用主要机场，来源核实机场名称／代码但不证明个人航班信息。呼和浩特须区分 2026-11-26 转场前后，不按当前 HET 代码误套盛乐坐标。",
+    "hohhotTransfer": {
+      "effectiveLocalDate": "2026-11-26",
+      "oldAirportIdentity": "hohhot-baita",
+      "newAirportIdentity": "hohhot-shengle",
+      "sourceUrl": "https://global.ceair.com/global/static/Announcement/AnnouncementMessage/notices/202611/t20261119_30722.html",
+      "status": "user_confirmed_baita_pre_transfer"
+    }
+  }
+}

@@ -52,6 +52,10 @@ yarn-error.log*
 # scripts/pilgrimage-route.mjs) goes online.
 /assets-src/travel-data/
 
+# Original flight tickets/screenshots can contain booking references.
+# Local evidence only; structured route records are versioned separately.
+/assets-src/flight-evidence/
+
 # Guatemala travel-log photo masters — full-resolution phone originals with
 # EXIF capture coordinates and timestamps. Local input for
 # scripts/guatemala-travel.mjs only; the script publishes resized, metadata-free

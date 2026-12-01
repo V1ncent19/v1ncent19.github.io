@@ -21,6 +21,8 @@
 | 改相册印章图形 | `GALLERY_BADGES.md` |
 | 改首页卡片 / 总导航 / 标签 / 卡片确认与返回 | `FEATURE_HOME_NAVIGATION.md` |
 | 改旅行日志公共框架 / 新增日志 | `FEATURE_TRAVEL_LOG.md` |
+| 记录历史飞行航段、恢复缺失航班 | [FEATURE_FLIGHT_RECOVERY.md](FEATURE_FLIGHT_RECOVERY.md) 与 [航线档案录入说明](../content/travel/flights/README.md) |
+| Flightly 单张地图、太平洋投影及跨切口大圆算法 | [FEATURE_FLIGHT_MAP.md](FEATURE_FLIGHT_MAP.md) |
 | 改 Guatemala 三维地形日志 | `FEATURE_GUATEMALA_TERRAIN_LOG.md` |
 | 编辑 Egypt 2026 原文、更新 GPS 或接入花窗 | [Egypt 2026 项目说明](../content/travel/egypt-2026/README.md) |
 | 2024 春季手写游记数字化、路线重建与交互初版 | `PLAN_FRANCE_2024_LOG.md` |
@@ -40,6 +42,8 @@ GALLERY_ADDING_PHOTOS.md     相册 how-to
 GALLERY_BADGES.md            相册印章 SVG 源与生成方式
 FEATURE_HOME_NAVIGATION.md   首页、总导航、标签与卡片交互
 FEATURE_TRAVEL_LOG.md        旅行日志公共框架与新增流程
+FEATURE_FLIGHT_RECOVERY.md   航线档案、证据等级与恢复进度
+FEATURE_FLIGHT_MAP.md        Flightly 地图范围、投影、大圆拆线与验证
 FEATURE_GUATEMALA_TERRAIN_LOG.md  Guatemala 三维地形日志、数据边界与生成流程
 FEATURE_PILGRIMAGE.md        巡礼页
 AtelierDuVitrail/            花窗场景、素材、交互、扩展与验收

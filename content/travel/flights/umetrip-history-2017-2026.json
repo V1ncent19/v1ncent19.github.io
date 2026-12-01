@@ -1,0 +1,3065 @@
+{
+  "schemaVersion": 1,
+  "id": "umetrip-history-2017-2026",
+  "kind": "history_import",
+  "label": {
+    "en": "Umetrip flight history, 2017–2026",
+    "zh": "2017—2026 年航旅纵横历史行程"
+  },
+  "updatedOn": "2026-12-01",
+  "dateRange": {
+    "firstLocalDepartureDate": "2017-08-14",
+    "lastLocalDepartureDate": "2026-08-02"
+  },
+  "journeys": [
+    {
+      "id": "umetrip-2026-08-02-mu509-pvg-hkg-journey",
+      "kind": "ungrouped_flight",
+      "status": "documented_history",
+      "historyStatus": "ended",
+      "originIata": "PVG",
+      "destinationIata": "HKG",
+      "nonstop": null,
+      "legs": [
+        {
+          "id": "umetrip-2026-08-02-mu509-pvg-hkg",
+          "sequence": 1,
+          "originIata": "PVG",
+          "destinationIata": "HKG",
+          "originAirportNameAtTime": "上海浦东",
+          "destinationAirportNameAtTime": "香港国际",
+          "departureTerminal": "T1",
+          "arrivalTerminal": "T1",
+          "flightCarrierIata": "MU",
+          "operatingCarrierIata": null,
+          "flightNumber": "MU509",
+          "localDepartureDate": "2026-08-02",
+          "localArrivalDate": "2026-08-02",
+          "displayedDepartureLocal": "12:55",
+          "displayedArrivalLocal": "16:05",
+          "displayedArrivalDayOffset": 0,
+          "departureTimeZone": "Asia/Shanghai",
+          "arrivalTimeZone": "Asia/Hong_Kong",
+          "scheduledDepartureLocal": null,
+          "scheduledArrivalLocal": null,
+          "actualDepartureLocal": null,
+          "actualArrivalLocal": null,
+          "aircraftType": null,
+          "aircraftRegistration": null,
+          "fieldStatus": {
+            "originIata": "mapped_from_source_airport_name",
+            "destinationIata": "mapped_from_source_airport_name",
+            "flightCarrierIata": "documented_flight_designator_prefix",
+            "flightNumber": "documented_history",
+            "localDepartureDate": "documented_history",
+            "localArrivalDate": "interpreted_same_day_without_next_day_marker",
+            "displayedDepartureLocal": "documented_history_time_semantics_unspecified",
+            "displayedArrivalLocal": "documented_history_time_semantics_unspecified",
+            "departureTimeZone": "airport_airline_time_zone_mapping",
+            "arrivalTimeZone": "airport_airline_time_zone_mapping"
+          },
+          "sourceIds": [
+            "umetrip-screenshot-01"
+          ],
+          "sourceRecords": [
+            {
+              "sourceId": "umetrip-screenshot-01",
+              "cardFromTop": 1,
+              "partial": false,
+              "flightNumberText": "MU509",
+              "carrierText": "东方航空",
+              "dateText": "2026-08-02",
+              "datePlacement": "printed_beside_card",
+              "departureAirportText": "上海浦东 T1",
+              "arrivalAirportText": "香港国际 T1",
+              "departureTimeText": "12:55",
+              "arrivalTimeText": "16:05",
+              "appSectionText": "已结束",
+              "cardBadgeText": "去点评"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "umetrip-2026-07-29-mu510-hkg-pvg-journey",
+      "kind": "ungrouped_flight",
+      "status": "documented_history",
+      "historyStatus": "ended",
+      "originIata": "HKG",
+      "destinationIata": "PVG",
+      "nonstop": null,
+      "legs": [
+        {
+          "id": "umetrip-2026-07-29-mu510-hkg-pvg",
+          "sequence": 1,
+          "originIata": "HKG",
+          "destinationIata": "PVG",
+          "originAirportNameAtTime": "香港国际",
+          "destinationAirportNameAtTime": "上海浦东",
+          "departureTerminal": "T1",
+          "arrivalTerminal": "T1",
+          "flightCarrierIata": "MU",
+          "operatingCarrierIata": null,
+          "flightNumber": "MU510",
+          "localDepartureDate": "2026-07-29",
+          "localArrivalDate": "2026-07-29",
+          "displayedDepartureLocal": "17:05",
+          "displayedArrivalLocal": "19:40",
+          "displayedArrivalDayOffset": 0,
+          "departureTimeZone": "Asia/Hong_Kong",
+          "arrivalTimeZone": "Asia/Shanghai",
+          "scheduledDepartureLocal": null,
+          "scheduledArrivalLocal": null,
+          "actualDepartureLocal": null,
+          "actualArrivalLocal": null,
+          "aircraftType": null,
+          "aircraftRegistration": null,
+          "fieldStatus": {
+            "originIata": "mapped_from_source_airport_name",
+            "destinationIata": "mapped_from_source_airport_name",
+            "flightCarrierIata": "documented_flight_designator_prefix",
+            "flightNumber": "documented_history",
+            "localDepartureDate": "documented_history",
+            "localArrivalDate": "interpreted_same_day_without_next_day_marker",
+            "displayedDepartureLocal": "documented_history_time_semantics_unspecified",
+            "displayedArrivalLocal": "documented_history_time_semantics_unspecified",
+            "departureTimeZone": "airport_airline_time_zone_mapping",
+            "arrivalTimeZone": "airport_airline_time_zone_mapping"
+          },
+          "sourceIds": [
+            "umetrip-screenshot-01"
+          ],
+          "sourceRecords": [
+            {
+              "sourceId": "umetrip-screenshot-01",
+              "cardFromTop": 2,
+              "partial": false,
+              "flightNumberText": "MU510",
+              "carrierText": "东方航空",
+              "dateText": "2026-07-29",
+              "datePlacement": "printed_beside_card",
+              "departureAirportText": "香港国际 T1",
+              "arrivalAirportText": "上海浦东 T1",
+              "departureTimeText": "17:05",
+              "arrivalTimeText": "19:40",
+              "appSectionText": "已结束",
+              "cardBadgeText": "去点评"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "umetrip-2026-03-24-cz3329-can-zha-journey",
+      "kind": "ungrouped_flight",
+      "status": "documented_history",
+      "historyStatus": "ended",
+      "originIata": "CAN",
+      "destinationIata": "ZHA",
+      "nonstop": null,
+      "legs": [
+        {
+          "id": "umetrip-2026-03-24-cz3329-can-zha",
+          "sequence": 1,
+          "originIata": "CAN",
+          "destinationIata": "ZHA",
+          "originAirportNameAtTime": "广州白云",
+          "destinationAirportNameAtTime": "湛江吴川",
+          "departureTerminal": "T2",
+          "arrivalTerminal": null,
+          "flightCarrierIata": "CZ",
+          "operatingCarrierIata": null,
+          "flightNumber": "CZ3329",
+          "localDepartureDate": "2026-03-24",
+          "localArrivalDate": "2026-03-24",
+          "displayedDepartureLocal": "22:40",
+          "displayedArrivalLocal": "23:55",
+          "displayedArrivalDayOffset": 0,
+          "departureTimeZone": "Asia/Shanghai",
+          "arrivalTimeZone": "Asia/Shanghai",
+          "scheduledDepartureLocal": null,
+          "scheduledArrivalLocal": null,
+          "actualDepartureLocal": null,
+          "actualArrivalLocal": null,
+          "aircraftType": null,
+          "aircraftRegistration": null,
+          "fieldStatus": {
+            "originIata": "mapped_from_source_airport_name",
+            "destinationIata": "mapped_from_source_airport_name",
+            "flightCarrierIata": "documented_flight_designator_prefix",
+            "flightNumber": "documented_history",
+            "localDepartureDate": "documented_history",
+            "localArrivalDate": "interpreted_same_day_without_next_day_marker",
+            "displayedDepartureLocal": "documented_history_time_semantics_unspecified",
+            "displayedArrivalLocal": "documented_history_time_semantics_unspecified",
+            "departureTimeZone": "airport_airline_time_zone_mapping",
+            "arrivalTimeZone": "airport_airline_time_zone_mapping"
+          },
+          "sourceIds": [
+            "umetrip-screenshot-01",
+            "zhanjiang-airport-relocation-reference"
+          ],
+          "sourceRecords": [
+            {
+              "sourceId": "umetrip-screenshot-01",
+              "cardFromTop": 3,
+              "partial": false,
+              "flightNumberText": "CZ3329",
+              "carrierText": "南方航空",
+              "dateText": "2026-03-24",
+              "datePlacement": "printed_beside_card",
+              "departureAirportText": "广州白云 T2",
+              "arrivalAirportText": "湛江吴川",
+              "departureTimeText": "22:40",
+              "arrivalTimeText": "23:55",
+              "appSectionText": "已结束",
+              "cardBadgeText": "去点评"
+            }
+          ],
+          "destinationAirportIdentity": "zhanjiang-wuchuan"
+        }
+      ]
+    },
+    {
+      "id": "umetrip-2026-03-24-mu5237-ngb-can-journey",
+      "kind": "ungrouped_flight",
+      "status": "documented_history",
+      "historyStatus": "ended",
+      "originIata": "NGB",
+      "destinationIata": "CAN",
+      "nonstop": null,
+      "legs": [
+        {
+          "id": "umetrip-2026-03-24-mu5237-ngb-can",
+          "sequence": 1,
+          "originIata": "NGB",
+          "destinationIata": "CAN",
+          "originAirportNameAtTime": "宁波栎社",
+          "destinationAirportNameAtTime": "广州白云",
+          "departureTerminal": "T2",
+          "arrivalTerminal": "T3",
+          "flightCarrierIata": "MU",
+          "operatingCarrierIata": "MU",
+          "flightNumber": "MU5237",
+          "localDepartureDate": "2026-03-24",
+          "localArrivalDate": "2026-03-24",
+          "displayedDepartureLocal": "16:50",
+          "displayedArrivalLocal": "19:10",
+          "displayedArrivalDayOffset": 0,
+          "departureTimeZone": "Asia/Shanghai",
+          "arrivalTimeZone": "Asia/Shanghai",
+          "scheduledDepartureLocal": "16:50",
+          "scheduledArrivalLocal": "19:10",
+          "actualDepartureLocal": null,
+          "actualArrivalLocal": null,
+          "aircraftType": null,
+          "aircraftRegistration": null,
+          "fieldStatus": {
+            "originIata": "mapped_from_source_airport_name",
+            "destinationIata": "mapped_from_source_airport_name",
+            "flightCarrierIata": "documented_flight_designator_prefix",
+            "flightNumber": "documented_history",
+            "localDepartureDate": "inherited_same_day_group",
+            "localArrivalDate": "interpreted_same_day_without_next_day_marker",
+            "displayedDepartureLocal": "documented_history_time_semantics_unspecified",
+            "displayedArrivalLocal": "documented_history_time_semantics_unspecified",
+            "departureTimeZone": "airport_time_zone_mapping",
+            "arrivalTimeZone": "airport_time_zone_mapping",
+            "scheduledArrivalLocal": "documented_itinerary",
+            "completionStatus": "user_confirmation",
+            "operatingCarrierIata": "user_report_correlated_with_published_flight_plan",
+            "scheduledDepartureLocal": "history_time_corroborated_by_date_scoped_published_schedule_index",
+            "scheduledDurationMinutes": "date_scoped_published_schedule_index",
+            "scheduledAircraftType": "published_planned_equipment_not_actual"
+          },
+          "sourceIds": [
+            "umetrip-screenshot-01",
+            "pdf-bud-ngb-can-2026",
+            "user-confirmed-pdf-batch-flown",
+            "user-bud-ngb-can-operator-clarification",
+            "mu5237-march-2026-schedule-index"
+          ],
+          "sourceRecords": [
+            {
+              "sourceId": "umetrip-screenshot-01",
+              "cardFromTop": 4,
+              "partial": false,
+              "flightNumberText": "MU5237",
+              "carrierText": "东方航空",
+              "dateText": "2026-03-24",
+              "datePlacement": "inherited_same_day_group",
+              "departureAirportText": "宁波栎社 T2",
+              "arrivalAirportText": "广州白云 T3",
+              "departureTimeText": "16:50",
+              "arrivalTimeText": "19:10",
+              "appSectionText": "已结束",
+              "cardBadgeText": "去点评"
+            }
+          ],
+          "additionalSourceRecords": [
+            {
+              "sourceId": "pdf-bud-ngb-can-2026",
+              "page": 1,
+              "locator": "page 1 / MU5237",
+              "flightNumberText": "MU5237",
+              "dateText": "2026-03-24",
+              "departureTimeText": null,
+              "arrivalTimeText": "19:10",
+              "routeText": "Budapest (BUD) to Guangzhou (CAN); FM898, MU5237; Mon Mar 23 7:55 PM → Tue Mar 24 7:10 PM; 1 stop; 16h15m",
+              "scope": "partial_itinerary_summary"
+            },
+            {
+              "sourceId": "mu5237-march-2026-schedule-index",
+              "locator": "2026 winter schedule covering 2026-03-24",
+              "scheduledDepartureLocal": "16:50",
+              "scheduledArrivalLocal": "19:10",
+              "scope": "published_schedule_crosscheck_not_actual_flight_log"
+            }
+          ],
+          "completionStatus": "user_confirmed_flown",
+          "scheduledDurationMinutes": 140,
+          "scheduledAircraftType": "Airbus A320"
+        }
+      ]
+    },
+    {
+      "id": "umetrip-2026-03-23-fm898-bud-ngb-journey",
+      "kind": "ungrouped_flight",
+      "status": "documented_history",
+      "historyStatus": "ended",
+      "originIata": "BUD",
+      "destinationIata": "NGB",
+      "nonstop": null,
+      "legs": [
+        {
+          "id": "umetrip-2026-03-23-fm898-bud-ngb",
+          "sequence": 1,
+          "originIata": "BUD",
+          "destinationIata": "NGB",
+          "originAirportNameAtTime": "布达佩斯国际",
+          "destinationAirportNameAtTime": "宁波栎社",
+          "departureTerminal": "T2A",
+          "arrivalTerminal": "T2",
+          "flightCarrierIata": "FM",
+          "operatingCarrierIata": "FM",
+          "flightNumber": "FM898",
+          "localDepartureDate": "2026-03-23",
+          "localArrivalDate": "2026-03-24",
+          "displayedDepartureLocal": "19:55",
+          "displayedArrivalLocal": "13:55",
+          "displayedArrivalDayOffset": 1,
+          "departureTimeZone": "Europe/Budapest",
+          "arrivalTimeZone": "Asia/Shanghai",
+          "scheduledDepartureLocal": "19:55",
+          "scheduledArrivalLocal": "13:55",
+          "actualDepartureLocal": null,
+          "actualArrivalLocal": null,
+          "aircraftType": null,
+          "aircraftRegistration": null,
+          "fieldStatus": {
+            "originIata": "mapped_from_source_airport_name",
+            "destinationIata": "mapped_from_source_airport_name",
+            "flightCarrierIata": "documented_flight_designator_prefix",
+            "flightNumber": "documented_history",
+            "localDepartureDate": "documented_history",
+            "localArrivalDate": "derived_from_explicit_next_day_marker",
+            "displayedDepartureLocal": "documented_history_time_semantics_unspecified",
+            "displayedArrivalLocal": "documented_history_time_semantics_unspecified",
+            "departureTimeZone": "airport_time_zone_mapping",
+            "arrivalTimeZone": "airport_time_zone_mapping",
+            "scheduledDepartureLocal": "documented_itinerary",
+            "completionStatus": "user_confirmation",
+            "operatingCarrierIata": "user_report_correlated_with_published_flight_plan",
+            "scheduledArrivalLocal": "history_time_corroborated_by_date_scoped_published_schedule",
+            "scheduledDurationMinutes": "date_scoped_published_schedule",
+            "scheduledAircraftType": "published_planned_equipment_not_actual"
+          },
+          "sourceIds": [
+            "umetrip-screenshot-09",
+            "umetrip-screenshot-01",
+            "pdf-bud-ngb-can-2026",
+            "user-confirmed-pdf-batch-flown",
+            "user-bud-ngb-can-operator-clarification",
+            "fm898-winter-2026-schedule"
+          ],
+          "sourceRecords": [
+            {
+              "sourceId": "umetrip-screenshot-09",
+              "cardFromTop": 1,
+              "partial": false,
+              "flightNumberText": "FM898",
+              "carrierText": "上海航空",
+              "dateText": "2026-03-23",
+              "datePlacement": "printed_beside_card",
+              "departureAirportText": "布达佩斯国际 T2A",
+              "arrivalAirportText": "宁波栎社 T2",
+              "departureTimeText": "19:55",
+              "arrivalTimeText": "13:55+1",
+              "appSectionText": "已结束",
+              "cardBadgeText": "去点评"
+            },
+            {
+              "sourceId": "umetrip-screenshot-01",
+              "cardFromTop": 5,
+              "partial": true,
+              "scope": "同一日期与航班的重复可见卡片；部分截图底部被导航遮挡，不据此补充隐藏字段。"
+            }
+          ],
+          "additionalSourceRecords": [
+            {
+              "sourceId": "pdf-bud-ngb-can-2026",
+              "page": 1,
+              "locator": "page 1 / FM898",
+              "flightNumberText": "FM898",
+              "dateText": "2026-03-23",
+              "departureTimeText": "19:55",
+              "arrivalTimeText": null,
+              "routeText": "Budapest (BUD) to Guangzhou (CAN); FM898, MU5237; Mon Mar 23 7:55 PM → Tue Mar 24 7:10 PM; 1 stop; 16h15m",
+              "scope": "partial_itinerary_summary"
+            },
+            {
+              "sourceId": "fm898-winter-2026-schedule",
+              "locator": "2026 winter schedule covering 2026-03-23",
+              "scheduledDepartureLocal": "19:55",
+              "scheduledArrivalLocal": "13:55",
+              "scope": "published_schedule_crosscheck_not_actual_flight_log"
+            }
+          ],
+          "completionStatus": "user_confirmed_flown",
+          "scheduledDurationMinutes": 660,
+          "scheduledAircraftType": "Boeing 787-9"
+        }
+      ]
+    },
+    {
+      "id": "umetrip-2018-02-17-gs6562-swa-zha-journey",
+      "kind": "ungrouped_flight",
+      "status": "documented_history",
+      "historyStatus": "ended",
+      "originIata": "SWA",
+      "destinationIata": "ZHA",
+      "nonstop": null,
+      "legs": [
+        {
+          "id": "umetrip-2018-02-17-gs6562-swa-zha",
+          "sequence": 1,
+          "originIata": "SWA",
+          "destinationIata": "ZHA",
+          "originAirportNameAtTime": "揭阳潮汕",
+          "destinationAirportNameAtTime": "湛江",
+          "departureTerminal": null,
+          "arrivalTerminal": null,
+          "flightCarrierIata": "GS",
+          "operatingCarrierIata": null,
+          "flightNumber": "GS6562",
+          "localDepartureDate": "2018-02-17",
+          "localArrivalDate": "2018-02-17",
+          "displayedDepartureLocal": "12:15",
+          "displayedArrivalLocal": "13:40",
+          "displayedArrivalDayOffset": 0,
+          "departureTimeZone": "Asia/Shanghai",
+          "arrivalTimeZone": "Asia/Shanghai",
+          "scheduledDepartureLocal": null,
+          "scheduledArrivalLocal": null,
+          "actualDepartureLocal": null,
+          "actualArrivalLocal": null,
+          "aircraftType": null,
+          "aircraftRegistration": null,
+          "fieldStatus": {
+            "originIata": "mapped_from_source_airport_name",
+            "destinationIata": "mapped_from_source_airport_name",
+            "flightCarrierIata": "documented_flight_designator_prefix",
+            "flightNumber": "documented_history",
+            "localDepartureDate": "documented_history",
+            "localArrivalDate": "interpreted_same_day_without_next_day_marker",
+            "displayedDepartureLocal": "documented_history_time_semantics_unspecified",
+            "displayedArrivalLocal": "documented_history_time_semantics_unspecified",
+            "departureTimeZone": "airport_airline_time_zone_mapping",
+            "arrivalTimeZone": "airport_airline_time_zone_mapping"
+          },
+          "sourceIds": [
+            "umetrip-screenshot-02",
+            "umetrip-screenshot-03",
+            "zhanjiang-airport-relocation-reference"
+          ],
+          "sourceRecords": [
+            {
+              "sourceId": "umetrip-screenshot-02",
+              "cardFromTop": 1,
+              "partial": false,
+              "flightNumberText": "GS6562",
+              "carrierText": "天津航空",
+              "dateText": "2018-02-17",
+              "datePlacement": "printed_beside_card",
+              "departureAirportText": "揭阳潮汕",
+              "arrivalAirportText": "湛江",
+              "departureTimeText": "12:15",
+              "arrivalTimeText": "13:40",
+              "appSectionText": "已结束",
+              "cardBadgeText": "去点评"
+            },
+            {
+              "sourceId": "umetrip-screenshot-03",
+              "cardFromTop": 5,
+              "partial": true,
+              "scope": "同一日期与航班的重复可见卡片；部分截图底部被导航遮挡，不据此补充隐藏字段。"
+            }
+          ],
+          "destinationAirportIdentity": "zhanjiang-old"
+        }
+      ]
+    },
+    {
+      "id": "umetrip-2017-08-14-cz6490-zha-szx-journey",
+      "kind": "ungrouped_flight",
+      "status": "documented_history",
+      "historyStatus": "ended",
+      "originIata": "ZHA",
+      "destinationIata": "SZX",
+      "nonstop": null,
+      "legs": [
+        {
+          "id": "umetrip-2017-08-14-cz6490-zha-szx",
+          "sequence": 1,
+          "originIata": "ZHA",
+          "destinationIata": "SZX",
+          "originAirportNameAtTime": "湛江",
+          "destinationAirportNameAtTime": "深圳宝安",
+          "departureTerminal": null,
+          "arrivalTerminal": "T3",
+          "flightCarrierIata": "CZ",
+          "operatingCarrierIata": null,
+          "flightNumber": "CZ6490",
+          "localDepartureDate": "2017-08-14",
+          "localArrivalDate": "2017-08-14",
+          "displayedDepartureLocal": "09:55",
+          "displayedArrivalLocal": "11:00",
+          "displayedArrivalDayOffset": 0,
+          "departureTimeZone": "Asia/Shanghai",
+          "arrivalTimeZone": "Asia/Shanghai",
+          "scheduledDepartureLocal": null,
+          "scheduledArrivalLocal": null,
+          "actualDepartureLocal": null,
+          "actualArrivalLocal": null,
+          "aircraftType": null,
+          "aircraftRegistration": null,
+          "fieldStatus": {
+            "originIata": "mapped_from_source_airport_name",
+            "destinationIata": "mapped_from_source_airport_name",
+            "flightCarrierIata": "documented_flight_designator_prefix",
+            "flightNumber": "documented_history",
+            "localDepartureDate": "documented_history",
+            "localArrivalDate": "interpreted_same_day_without_next_day_marker",
+            "displayedDepartureLocal": "documented_history_time_semantics_unspecified",
+            "displayedArrivalLocal": "documented_history_time_semantics_unspecified",
+            "departureTimeZone": "airport_airline_time_zone_mapping",
+            "arrivalTimeZone": "airport_airline_time_zone_mapping"
+          },
+          "sourceIds": [
+            "umetrip-screenshot-02",
+            "zhanjiang-airport-relocation-reference"
+          ],
+          "sourceRecords": [
+            {
+              "sourceId": "umetrip-screenshot-02",
+              "cardFromTop": 2,
+              "partial": false,
+              "flightNumberText": "CZ6490",
+              "carrierText": "南方航空",
+              "dateText": "2017-08-14",
+              "datePlacement": "printed_beside_card",
+              "departureAirportText": "湛江",
+              "arrivalAirportText": "深圳宝安 T3",
+              "departureTimeText": "09:55",
+              "arrivalTimeText": "11:00",
+              "appSectionText": "已结束",
+              "cardBadgeText": "去点评"
+            }
+          ],
+          "originAirportIdentity": "zhanjiang-old"
+        }
+      ]
+    },
+    {
+      "id": "umetrip-2019-02-06-gs6478-swa-zha-journey",
+      "kind": "ungrouped_flight",
+      "status": "documented_history",
+      "historyStatus": "ended",
+      "originIata": "SWA",
+      "destinationIata": "ZHA",
+      "nonstop": null,
+      "legs": [
+        {
+          "id": "umetrip-2019-02-06-gs6478-swa-zha",
+          "sequence": 1,
+          "originIata": "SWA",
+          "destinationIata": "ZHA",
+          "originAirportNameAtTime": "揭阳潮汕",
+          "destinationAirportNameAtTime": "湛江",
+          "departureTerminal": null,
+          "arrivalTerminal": null,
+          "flightCarrierIata": "GS",
+          "operatingCarrierIata": null,
+          "flightNumber": "GS6478",
+          "localDepartureDate": "2019-02-06",
+          "localArrivalDate": "2019-02-06",
+          "displayedDepartureLocal": "17:00",
+          "displayedArrivalLocal": "18:30",
+          "displayedArrivalDayOffset": 0,
+          "departureTimeZone": "Asia/Shanghai",
+          "arrivalTimeZone": "Asia/Shanghai",
+          "scheduledDepartureLocal": null,
+          "scheduledArrivalLocal": null,
+          "actualDepartureLocal": null,
+          "actualArrivalLocal": null,
+          "aircraftType": null,
+          "aircraftRegistration": null,
+          "fieldStatus": {
+            "originIata": "mapped_from_source_airport_name",
+            "destinationIata": "mapped_from_source_airport_name",
+            "flightCarrierIata": "documented_flight_designator_prefix",
+            "flightNumber": "documented_history",
+            "localDepartureDate": "documented_history",
+            "localArrivalDate": "interpreted_same_day_without_next_day_marker",
+            "displayedDepartureLocal": "documented_history_time_semantics_unspecified",
+            "displayedArrivalLocal": "documented_history_time_semantics_unspecified",
+            "departureTimeZone": "airport_airline_time_zone_mapping",
+            "arrivalTimeZone": "airport_airline_time_zone_mapping"
+          },
+          "sourceIds": [
+            "umetrip-screenshot-03",
+            "umetrip-screenshot-04",
+            "zhanjiang-airport-relocation-reference"
+          ],
+          "sourceRecords": [
+            {
+              "sourceId": "umetrip-screenshot-03",
+              "cardFromTop": 1,
+              "partial": false,
+              "flightNumberText": "GS6478",
+              "carrierText": "天津航空",
+              "dateText": "2019-02-06",
+              "datePlacement": "printed_beside_card",
+              "departureAirportText": "揭阳潮汕",
+              "arrivalAirportText": "湛江",
+              "departureTimeText": "17:00",
+              "arrivalTimeText": "18:30",
+              "appSectionText": "已结束",
+              "cardBadgeText": "去点评"
+            },
+            {
+              "sourceId": "umetrip-screenshot-04",
+              "cardFromTop": 5,
+              "partial": true,
+              "scope": "同一日期与航班的重复可见卡片；部分截图底部被导航遮挡，不据此补充隐藏字段。"
+            }
+          ],
+          "destinationAirportIdentity": "zhanjiang-old"
+        }
+      ]
+    },
+    {
+      "id": "umetrip-2019-01-23-zh9108-pek-szx-journey",
+      "kind": "ungrouped_flight",
+      "status": "documented_history",
+      "historyStatus": "ended",
+      "originIata": "PEK",
+      "destinationIata": "SZX",
+      "nonstop": null,
+      "legs": [
+        {
+          "id": "umetrip-2019-01-23-zh9108-pek-szx",
+          "sequence": 1,
+          "originIata": "PEK",
+          "destinationIata": "SZX",
+          "originAirportNameAtTime": "北京首都",
+          "destinationAirportNameAtTime": "深圳宝安",
+          "departureTerminal": "T3",
+          "arrivalTerminal": "T3",
+          "flightCarrierIata": "ZH",
+          "operatingCarrierIata": null,
+          "flightNumber": "ZH9108",
+          "localDepartureDate": "2019-01-23",
+          "localArrivalDate": "2019-01-23",
+          "displayedDepartureLocal": "19:20",
+          "displayedArrivalLocal": "22:45",
+          "displayedArrivalDayOffset": 0,
+          "departureTimeZone": "Asia/Shanghai",
+          "arrivalTimeZone": "Asia/Shanghai",
+          "scheduledDepartureLocal": null,
+          "scheduledArrivalLocal": null,
+          "actualDepartureLocal": null,
+          "actualArrivalLocal": null,
+          "aircraftType": null,
+          "aircraftRegistration": null,
+          "fieldStatus": {
+            "originIata": "mapped_from_source_airport_name",
+            "destinationIata": "mapped_from_source_airport_name",
+            "flightCarrierIata": "documented_flight_designator_prefix",
+            "flightNumber": "documented_history",
+            "localDepartureDate": "documented_history",
+            "localArrivalDate": "interpreted_same_day_without_next_day_marker",
+            "displayedDepartureLocal": "documented_history_time_semantics_unspecified",
+            "displayedArrivalLocal": "documented_history_time_semantics_unspecified",
+            "departureTimeZone": "airport_airline_time_zone_mapping",
+            "arrivalTimeZone": "airport_airline_time_zone_mapping"
+          },
+          "sourceIds": [
+            "umetrip-screenshot-03"
+          ],
+          "sourceRecords": [
+            {
+              "sourceId": "umetrip-screenshot-03",
+              "cardFromTop": 2,
+              "partial": false,
+              "flightNumberText": "ZH9108",
+              "carrierText": "深圳航空",
+              "dateText": "2019-01-23",
+              "datePlacement": "printed_beside_card",
+              "departureAirportText": "北京首都 T3",
+              "arrivalAirportText": "深圳宝安 T3",
+              "departureTimeText": "19:20",
+              "arrivalTimeText": "22:45",
+              "appSectionText": "已结束",
+              "cardBadgeText": "去点评"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "umetrip-2019-01-18-cz3159-szx-pek-journey",
+      "kind": "ungrouped_flight",
+      "status": "documented_history",
+      "historyStatus": "ended",
+      "originIata": "SZX",
+      "destinationIata": "PEK",
+      "nonstop": null,
+      "legs": [
+        {
+          "id": "umetrip-2019-01-18-cz3159-szx-pek",
+          "sequence": 1,
+          "originIata": "SZX",
+          "destinationIata": "PEK",
+          "originAirportNameAtTime": "深圳宝安",
+          "destinationAirportNameAtTime": "北京首都",
+          "departureTerminal": "T3",
+          "arrivalTerminal": "T2",
+          "flightCarrierIata": "CZ",
+          "operatingCarrierIata": null,
+          "flightNumber": "CZ3159",
+          "localDepartureDate": "2019-01-18",
+          "localArrivalDate": "2019-01-18",
+          "displayedDepartureLocal": "10:30",
+          "displayedArrivalLocal": "13:40",
+          "displayedArrivalDayOffset": 0,
+          "departureTimeZone": "Asia/Shanghai",
+          "arrivalTimeZone": "Asia/Shanghai",
+          "scheduledDepartureLocal": null,
+          "scheduledArrivalLocal": null,
+          "actualDepartureLocal": null,
+          "actualArrivalLocal": null,
+          "aircraftType": null,
+          "aircraftRegistration": null,
+          "fieldStatus": {
+            "originIata": "mapped_from_source_airport_name",
+            "destinationIata": "mapped_from_source_airport_name",
+            "flightCarrierIata": "documented_flight_designator_prefix",
+            "flightNumber": "documented_history",
+            "localDepartureDate": "documented_history",
+            "localArrivalDate": "interpreted_same_day_without_next_day_marker",
+            "displayedDepartureLocal": "documented_history_time_semantics_unspecified",
+            "displayedArrivalLocal": "documented_history_time_semantics_unspecified",
+            "departureTimeZone": "airport_airline_time_zone_mapping",
+            "arrivalTimeZone": "airport_airline_time_zone_mapping"
+          },
+          "sourceIds": [
+            "umetrip-screenshot-03"
+          ],
+          "sourceRecords": [
+            {
+              "sourceId": "umetrip-screenshot-03",
+              "cardFromTop": 3,
+              "partial": false,
+              "flightNumberText": "CZ3159",
+              "carrierText": "南方航空",
+              "dateText": "2019-01-18",
+              "datePlacement": "printed_beside_card",
+              "departureAirportText": "深圳宝安 T3",
+              "arrivalAirportText": "北京首都 T2",
+              "departureTimeText": "10:30",
+              "arrivalTimeText": "13:40",
+              "appSectionText": "已结束",
+              "cardBadgeText": "去点评"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "umetrip-2018-07-19-zh9329-szx-zha-journey",
+      "kind": "ungrouped_flight",
+      "status": "documented_history",
+      "historyStatus": "ended",
+      "originIata": "SZX",
+      "destinationIata": "ZHA",
+      "nonstop": null,
+      "legs": [
+        {
+          "id": "umetrip-2018-07-19-zh9329-szx-zha",
+          "sequence": 1,
+          "originIata": "SZX",
+          "destinationIata": "ZHA",
+          "originAirportNameAtTime": "深圳宝安",
+          "destinationAirportNameAtTime": "湛江",
+          "departureTerminal": "T3",
+          "arrivalTerminal": null,
+          "flightCarrierIata": "ZH",
+          "operatingCarrierIata": null,
+          "flightNumber": "ZH9329",
+          "localDepartureDate": "2018-07-19",
+          "localArrivalDate": "2018-07-19",
+          "displayedDepartureLocal": "21:55",
+          "displayedArrivalLocal": "23:00",
+          "displayedArrivalDayOffset": 0,
+          "departureTimeZone": "Asia/Shanghai",
+          "arrivalTimeZone": "Asia/Shanghai",
+          "scheduledDepartureLocal": null,
+          "scheduledArrivalLocal": null,
+          "actualDepartureLocal": null,
+          "actualArrivalLocal": null,
+          "aircraftType": null,
+          "aircraftRegistration": null,
+          "fieldStatus": {
+            "originIata": "mapped_from_source_airport_name",
+            "destinationIata": "mapped_from_source_airport_name",
+            "flightCarrierIata": "documented_flight_designator_prefix",
+            "flightNumber": "documented_history",
+            "localDepartureDate": "documented_history",
+            "localArrivalDate": "interpreted_same_day_without_next_day_marker",
+            "displayedDepartureLocal": "documented_history_time_semantics_unspecified",
+            "displayedArrivalLocal": "documented_history_time_semantics_unspecified",
+            "departureTimeZone": "airport_airline_time_zone_mapping",
+            "arrivalTimeZone": "airport_airline_time_zone_mapping"
+          },
+          "sourceIds": [
+            "umetrip-screenshot-03",
+            "zhanjiang-airport-relocation-reference"
+          ],
+          "sourceRecords": [
+            {
+              "sourceId": "umetrip-screenshot-03",
+              "cardFromTop": 4,
+              "partial": false,
+              "flightNumberText": "ZH9329",
+              "carrierText": "深圳航空",
+              "dateText": "2018-07-19",
+              "datePlacement": "printed_beside_card",
+              "departureAirportText": "深圳宝安 T3",
+              "arrivalAirportText": "湛江",
+              "departureTimeText": "21:55",
+              "arrivalTimeText": "23:00",
+              "appSectionText": "已结束",
+              "cardBadgeText": "去点评"
+            }
+          ],
+          "destinationAirportIdentity": "zhanjiang-old"
+        }
+      ]
+    },
+    {
+      "id": "umetrip-2019-07-14-zh9240-urc-szx-journey",
+      "kind": "ungrouped_flight",
+      "status": "documented_history",
+      "historyStatus": "ended",
+      "originIata": "URC",
+      "destinationIata": "SZX",
+      "nonstop": null,
+      "legs": [
+        {
+          "id": "umetrip-2019-07-14-zh9240-urc-szx",
+          "sequence": 1,
+          "originIata": "URC",
+          "destinationIata": "SZX",
+          "originAirportNameAtTime": "乌鲁木齐地窝堡",
+          "destinationAirportNameAtTime": "深圳宝安",
+          "departureTerminal": "T2",
+          "arrivalTerminal": "T3",
+          "flightCarrierIata": "ZH",
+          "operatingCarrierIata": null,
+          "flightNumber": "ZH9240",
+          "localDepartureDate": "2019-07-14",
+          "localArrivalDate": "2019-07-14",
+          "displayedDepartureLocal": "17:25",
+          "displayedArrivalLocal": "22:40",
+          "displayedArrivalDayOffset": 0,
+          "departureTimeZone": "Asia/Shanghai",
+          "arrivalTimeZone": "Asia/Shanghai",
+          "scheduledDepartureLocal": null,
+          "scheduledArrivalLocal": null,
+          "actualDepartureLocal": null,
+          "actualArrivalLocal": null,
+          "aircraftType": null,
+          "aircraftRegistration": null,
+          "fieldStatus": {
+            "originIata": "mapped_from_source_airport_name",
+            "destinationIata": "mapped_from_source_airport_name",
+            "flightCarrierIata": "documented_flight_designator_prefix",
+            "flightNumber": "documented_history",
+            "localDepartureDate": "documented_history",
+            "localArrivalDate": "interpreted_same_day_without_next_day_marker",
+            "displayedDepartureLocal": "documented_history_time_semantics_unspecified",
+            "displayedArrivalLocal": "documented_history_time_semantics_unspecified",
+            "departureTimeZone": "airport_airline_time_zone_mapping",
+            "arrivalTimeZone": "airport_airline_time_zone_mapping"
+          },
+          "sourceIds": [
+            "umetrip-screenshot-04",
+            "umetrip-screenshot-05"
+          ],
+          "sourceRecords": [
+            {
+              "sourceId": "umetrip-screenshot-04",
+              "cardFromTop": 1,
+              "partial": false,
+              "flightNumberText": "ZH9240",
+              "carrierText": "深圳航空",
+              "dateText": "2019-07-14",
+              "datePlacement": "printed_beside_card",
+              "departureAirportText": "乌鲁木齐地窝堡 T2",
+              "arrivalAirportText": "深圳宝安 T3",
+              "departureTimeText": "17:25",
+              "arrivalTimeText": "22:40",
+              "appSectionText": "已结束",
+              "cardBadgeText": "去点评"
+            },
+            {
+              "sourceId": "umetrip-screenshot-05",
+              "cardFromTop": 5,
+              "partial": true,
+              "scope": "同一日期与航班的重复可见卡片；部分截图底部被导航遮挡，不据此补充隐藏字段。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "umetrip-2019-07-06-zh9239-szx-urc-journey",
+      "kind": "ungrouped_flight",
+      "status": "documented_history",
+      "historyStatus": "ended",
+      "originIata": "SZX",
+      "destinationIata": "URC",
+      "nonstop": null,
+      "legs": [
+        {
+          "id": "umetrip-2019-07-06-zh9239-szx-urc",
+          "sequence": 1,
+          "originIata": "SZX",
+          "destinationIata": "URC",
+          "originAirportNameAtTime": "深圳宝安",
+          "destinationAirportNameAtTime": "乌鲁木齐地窝堡",
+          "departureTerminal": "T3",
+          "arrivalTerminal": "T2",
+          "flightCarrierIata": "ZH",
+          "operatingCarrierIata": null,
+          "flightNumber": "ZH9239",
+          "localDepartureDate": "2019-07-06",
+          "localArrivalDate": "2019-07-06",
+          "displayedDepartureLocal": "10:45",
+          "displayedArrivalLocal": "16:25",
+          "displayedArrivalDayOffset": 0,
+          "departureTimeZone": "Asia/Shanghai",
+          "arrivalTimeZone": "Asia/Shanghai",
+          "scheduledDepartureLocal": null,
+          "scheduledArrivalLocal": null,
+          "actualDepartureLocal": null,
+          "actualArrivalLocal": null,
+          "aircraftType": null,
+          "aircraftRegistration": null,
+          "fieldStatus": {
+            "originIata": "mapped_from_source_airport_name",
+            "destinationIata": "mapped_from_source_airport_name",
+            "flightCarrierIata": "documented_flight_designator_prefix",
+            "flightNumber": "documented_history",
+            "localDepartureDate": "documented_history",
+            "localArrivalDate": "interpreted_same_day_without_next_day_marker",
+            "displayedDepartureLocal": "documented_history_time_semantics_unspecified",
+            "displayedArrivalLocal": "documented_history_time_semantics_unspecified",
+            "departureTimeZone": "airport_airline_time_zone_mapping",
+            "arrivalTimeZone": "airport_airline_time_zone_mapping"
+          },
+          "sourceIds": [
+            "umetrip-screenshot-04"
+          ],
+          "sourceRecords": [
+            {
+              "sourceId": "umetrip-screenshot-04",
+              "cardFromTop": 2,
+              "partial": false,
+              "flightNumberText": "ZH9239",
+              "carrierText": "深圳航空",
+              "dateText": "2019-07-06",
+              "datePlacement": "printed_beside_card",
+              "departureAirportText": "深圳宝安 T3",
+              "arrivalAirportText": "乌鲁木齐地窝堡 T2",
+              "departureTimeText": "10:45",
+              "arrivalTimeText": "16:25",
+              "appSectionText": "已结束",
+              "cardBadgeText": "去点评"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "umetrip-2019-06-18-cz3961-pek-szx-journey",
+      "kind": "ungrouped_flight",
+      "status": "documented_history",
+      "historyStatus": "ended",
+      "originIata": "PEK",
+      "destinationIata": "SZX",
+      "nonstop": null,
+      "legs": [
+        {
+          "id": "umetrip-2019-06-18-cz3961-pek-szx",
+          "sequence": 1,
+          "originIata": "PEK",
+          "destinationIata": "SZX",
+          "originAirportNameAtTime": "北京首都",
+          "destinationAirportNameAtTime": "深圳宝安",
+          "departureTerminal": "T2",
+          "arrivalTerminal": "T3",
+          "flightCarrierIata": "CZ",
+          "operatingCarrierIata": null,
+          "flightNumber": "CZ3961",
+          "localDepartureDate": "2019-06-18",
+          "localArrivalDate": "2019-06-18",
+          "displayedDepartureLocal": "17:00",
+          "displayedArrivalLocal": "20:35",
+          "displayedArrivalDayOffset": 0,
+          "departureTimeZone": "Asia/Shanghai",
+          "arrivalTimeZone": "Asia/Shanghai",
+          "scheduledDepartureLocal": null,
+          "scheduledArrivalLocal": null,
+          "actualDepartureLocal": null,
+          "actualArrivalLocal": null,
+          "aircraftType": null,
+          "aircraftRegistration": null,
+          "fieldStatus": {
+            "originIata": "mapped_from_source_airport_name",
+            "destinationIata": "mapped_from_source_airport_name",
+            "flightCarrierIata": "documented_flight_designator_prefix",
+            "flightNumber": "documented_history",
+            "localDepartureDate": "documented_history",
+            "localArrivalDate": "interpreted_same_day_without_next_day_marker",
+            "displayedDepartureLocal": "documented_history_time_semantics_unspecified",
+            "displayedArrivalLocal": "documented_history_time_semantics_unspecified",
+            "departureTimeZone": "airport_airline_time_zone_mapping",
+            "arrivalTimeZone": "airport_airline_time_zone_mapping"
+          },
+          "sourceIds": [
+            "umetrip-screenshot-04"
+          ],
+          "sourceRecords": [
+            {
+              "sourceId": "umetrip-screenshot-04",
+              "cardFromTop": 3,
+              "partial": false,
+              "flightNumberText": "CZ3961",
+              "carrierText": "南方航空",
+              "dateText": "2019-06-18",
+              "datePlacement": "printed_beside_card",
+              "departureAirportText": "北京首都 T2",
+              "arrivalAirportText": "深圳宝安 T3",
+              "departureTimeText": "17:00",
+              "arrivalTimeText": "20:35",
+              "appSectionText": "已结束",
+              "cardBadgeText": "去点评"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "umetrip-2019-02-09-zh9330-zha-szx-journey",
+      "kind": "ungrouped_flight",
+      "status": "documented_history",
+      "historyStatus": "ended",
+      "originIata": "ZHA",
+      "destinationIata": "SZX",
+      "nonstop": null,
+      "legs": [
+        {
+          "id": "umetrip-2019-02-09-zh9330-zha-szx",
+          "sequence": 1,
+          "originIata": "ZHA",
+          "destinationIata": "SZX",
+          "originAirportNameAtTime": "湛江",
+          "destinationAirportNameAtTime": "深圳宝安",
+          "departureTerminal": null,
+          "arrivalTerminal": "T3",
+          "flightCarrierIata": "ZH",
+          "operatingCarrierIata": null,
+          "flightNumber": "ZH9330",
+          "localDepartureDate": "2019-02-09",
+          "localArrivalDate": "2019-02-09",
+          "displayedDepartureLocal": "07:50",
+          "displayedArrivalLocal": "08:50",
+          "displayedArrivalDayOffset": 0,
+          "departureTimeZone": "Asia/Shanghai",
+          "arrivalTimeZone": "Asia/Shanghai",
+          "scheduledDepartureLocal": null,
+          "scheduledArrivalLocal": null,
+          "actualDepartureLocal": null,
+          "actualArrivalLocal": null,
+          "aircraftType": null,
+          "aircraftRegistration": null,
+          "fieldStatus": {
+            "originIata": "mapped_from_source_airport_name",
+            "destinationIata": "mapped_from_source_airport_name",
+            "flightCarrierIata": "documented_flight_designator_prefix",
+            "flightNumber": "documented_history",
+            "localDepartureDate": "documented_history",
+            "localArrivalDate": "interpreted_same_day_without_next_day_marker",
+            "displayedDepartureLocal": "documented_history_time_semantics_unspecified",
+            "displayedArrivalLocal": "documented_history_time_semantics_unspecified",
+            "departureTimeZone": "airport_airline_time_zone_mapping",
+            "arrivalTimeZone": "airport_airline_time_zone_mapping"
+          },
+          "sourceIds": [
+            "umetrip-screenshot-04",
+            "zhanjiang-airport-relocation-reference"
+          ],
+          "sourceRecords": [
+            {
+              "sourceId": "umetrip-screenshot-04",
+              "cardFromTop": 4,
+              "partial": false,
+              "flightNumberText": "ZH9330",
+              "carrierText": "深圳航空",
+              "dateText": "2019-02-09",
+              "datePlacement": "printed_beside_card",
+              "departureAirportText": "湛江",
+              "arrivalAirportText": "深圳宝安 T3",
+              "departureTimeText": "07:50",
+              "arrivalTimeText": "08:50",
+              "appSectionText": "已结束",
+              "cardBadgeText": "去点评"
+            }
+          ],
+          "originAirportIdentity": "zhanjiang-old"
+        }
+      ]
+    },
+    {
+      "id": "umetrip-2021-01-10-ca1397-pek-szx-journey",
+      "kind": "ungrouped_flight",
+      "status": "documented_history",
+      "historyStatus": "ended",
+      "originIata": "PEK",
+      "destinationIata": "SZX",
+      "nonstop": null,
+      "legs": [
+        {
+          "id": "umetrip-2021-01-10-ca1397-pek-szx",
+          "sequence": 1,
+          "originIata": "PEK",
+          "destinationIata": "SZX",
+          "originAirportNameAtTime": "北京首都",
+          "destinationAirportNameAtTime": "深圳宝安",
+          "departureTerminal": "T3",
+          "arrivalTerminal": "T3",
+          "flightCarrierIata": "CA",
+          "operatingCarrierIata": null,
+          "flightNumber": "CA1397",
+          "localDepartureDate": "2021-01-10",
+          "localArrivalDate": "2021-01-10",
+          "displayedDepartureLocal": "14:15",
+          "displayedArrivalLocal": "17:45",
+          "displayedArrivalDayOffset": 0,
+          "departureTimeZone": "Asia/Shanghai",
+          "arrivalTimeZone": "Asia/Shanghai",
+          "scheduledDepartureLocal": null,
+          "scheduledArrivalLocal": null,
+          "actualDepartureLocal": null,
+          "actualArrivalLocal": null,
+          "aircraftType": null,
+          "aircraftRegistration": null,
+          "fieldStatus": {
+            "originIata": "mapped_from_source_airport_name",
+            "destinationIata": "mapped_from_source_airport_name",
+            "flightCarrierIata": "documented_flight_designator_prefix",
+            "flightNumber": "documented_history",
+            "localDepartureDate": "documented_history",
+            "localArrivalDate": "interpreted_same_day_without_next_day_marker",
+            "displayedDepartureLocal": "documented_history_time_semantics_unspecified",
+            "displayedArrivalLocal": "documented_history_time_semantics_unspecified",
+            "departureTimeZone": "airport_airline_time_zone_mapping",
+            "arrivalTimeZone": "airport_airline_time_zone_mapping"
+          },
+          "sourceIds": [
+            "umetrip-screenshot-05"
+          ],
+          "sourceRecords": [
+            {
+              "sourceId": "umetrip-screenshot-05",
+              "cardFromTop": 1,
+              "partial": false,
+              "flightNumberText": "CA1397",
+              "carrierText": "中国国航",
+              "dateText": "2021-01-10",
+              "datePlacement": "printed_beside_card",
+              "departureAirportText": "北京首都 T3",
+              "arrivalAirportText": "深圳宝安 T3",
+              "departureTimeText": "14:15",
+              "arrivalTimeText": "17:45",
+              "appSectionText": "已结束",
+              "cardBadgeText": "去点评"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "umetrip-2020-09-05-zh9105-szx-pek-journey",
+      "kind": "ungrouped_flight",
+      "status": "documented_history",
+      "historyStatus": "ended",
+      "originIata": "SZX",
+      "destinationIata": "PEK",
+      "nonstop": null,
+      "legs": [
+        {
+          "id": "umetrip-2020-09-05-zh9105-szx-pek",
+          "sequence": 1,
+          "originIata": "SZX",
+          "destinationIata": "PEK",
+          "originAirportNameAtTime": "深圳宝安",
+          "destinationAirportNameAtTime": "北京首都",
+          "departureTerminal": "T3",
+          "arrivalTerminal": "T3",
+          "flightCarrierIata": "ZH",
+          "operatingCarrierIata": null,
+          "flightNumber": "ZH9105",
+          "localDepartureDate": "2020-09-05",
+          "localArrivalDate": "2020-09-05",
+          "displayedDepartureLocal": "12:20",
+          "displayedArrivalLocal": "15:30",
+          "displayedArrivalDayOffset": 0,
+          "departureTimeZone": "Asia/Shanghai",
+          "arrivalTimeZone": "Asia/Shanghai",
+          "scheduledDepartureLocal": null,
+          "scheduledArrivalLocal": null,
+          "actualDepartureLocal": null,
+          "actualArrivalLocal": null,
+          "aircraftType": null,
+          "aircraftRegistration": null,
+          "fieldStatus": {
+            "originIata": "mapped_from_source_airport_name",
+            "destinationIata": "mapped_from_source_airport_name",
+            "flightCarrierIata": "documented_flight_designator_prefix",
+            "flightNumber": "documented_history",
+            "localDepartureDate": "documented_history",
+            "localArrivalDate": "interpreted_same_day_without_next_day_marker",
+            "displayedDepartureLocal": "documented_history_time_semantics_unspecified",
+            "displayedArrivalLocal": "documented_history_time_semantics_unspecified",
+            "departureTimeZone": "airport_airline_time_zone_mapping",
+            "arrivalTimeZone": "airport_airline_time_zone_mapping"
+          },
+          "sourceIds": [
+            "umetrip-screenshot-05"
+          ],
+          "sourceRecords": [
+            {
+              "sourceId": "umetrip-screenshot-05",
+              "cardFromTop": 2,
+              "partial": false,
+              "flightNumberText": "ZH9105",
+              "carrierText": "深圳航空",
+              "dateText": "2020-09-05",
+              "datePlacement": "printed_beside_card",
+              "departureAirportText": "深圳宝安 T3",
+              "arrivalAirportText": "北京首都 T3",
+              "departureTimeText": "12:20",
+              "arrivalTimeText": "15:30",
+              "appSectionText": "已结束",
+              "cardBadgeText": "去点评"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "umetrip-2020-01-07-zh9114-pek-szx-journey",
+      "kind": "ungrouped_flight",
+      "status": "documented_history",
+      "historyStatus": "ended",
+      "originIata": "PEK",
+      "destinationIata": "SZX",
+      "nonstop": null,
+      "legs": [
+        {
+          "id": "umetrip-2020-01-07-zh9114-pek-szx",
+          "sequence": 1,
+          "originIata": "PEK",
+          "destinationIata": "SZX",
+          "originAirportNameAtTime": "北京首都",
+          "destinationAirportNameAtTime": "深圳宝安",
+          "departureTerminal": "T3",
+          "arrivalTerminal": "T3",
+          "flightCarrierIata": "ZH",
+          "operatingCarrierIata": null,
+          "flightNumber": "ZH9114",
+          "localDepartureDate": "2020-01-07",
+          "localArrivalDate": "2020-01-07",
+          "displayedDepartureLocal": "07:30",
+          "displayedArrivalLocal": "11:15",
+          "displayedArrivalDayOffset": 0,
+          "departureTimeZone": "Asia/Shanghai",
+          "arrivalTimeZone": "Asia/Shanghai",
+          "scheduledDepartureLocal": null,
+          "scheduledArrivalLocal": null,
+          "actualDepartureLocal": null,
+          "actualArrivalLocal": null,
+          "aircraftType": null,
+          "aircraftRegistration": null,
+          "fieldStatus": {
+            "originIata": "mapped_from_source_airport_name",
+            "destinationIata": "mapped_from_source_airport_name",
+            "flightCarrierIata": "documented_flight_designator_prefix",
+            "flightNumber": "documented_history",
+            "localDepartureDate": "documented_history",
+            "localArrivalDate": "interpreted_same_day_without_next_day_marker",
+            "displayedDepartureLocal": "documented_history_time_semantics_unspecified",
+            "displayedArrivalLocal": "documented_history_time_semantics_unspecified",
+            "departureTimeZone": "airport_airline_time_zone_mapping",
+            "arrivalTimeZone": "airport_airline_time_zone_mapping"
+          },
+          "sourceIds": [
+            "umetrip-screenshot-05"
+          ],
+          "sourceRecords": [
+            {
+              "sourceId": "umetrip-screenshot-05",
+              "cardFromTop": 3,
+              "partial": false,
+              "flightNumberText": "ZH9114",
+              "carrierText": "深圳航空",
+              "dateText": "2020-01-07",
+              "datePlacement": "printed_beside_card",
+              "departureAirportText": "北京首都 T3",
+              "arrivalAirportText": "深圳宝安 T3",
+              "departureTimeText": "07:30",
+              "arrivalTimeText": "11:15",
+              "appSectionText": "已结束",
+              "cardBadgeText": "去点评"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "umetrip-2019-08-13-cz3155-szx-pek-journey",
+      "kind": "ungrouped_flight",
+      "status": "documented_history",
+      "historyStatus": "ended",
+      "originIata": "SZX",
+      "destinationIata": "PEK",
+      "nonstop": null,
+      "legs": [
+        {
+          "id": "umetrip-2019-08-13-cz3155-szx-pek",
+          "sequence": 1,
+          "originIata": "SZX",
+          "destinationIata": "PEK",
+          "originAirportNameAtTime": "深圳宝安",
+          "destinationAirportNameAtTime": "北京首都",
+          "departureTerminal": "T3",
+          "arrivalTerminal": "T2",
+          "flightCarrierIata": "CZ",
+          "operatingCarrierIata": null,
+          "flightNumber": "CZ3155",
+          "localDepartureDate": "2019-08-13",
+          "localArrivalDate": "2019-08-13",
+          "displayedDepartureLocal": "19:45",
+          "displayedArrivalLocal": "23:00",
+          "displayedArrivalDayOffset": 0,
+          "departureTimeZone": "Asia/Shanghai",
+          "arrivalTimeZone": "Asia/Shanghai",
+          "scheduledDepartureLocal": null,
+          "scheduledArrivalLocal": null,
+          "actualDepartureLocal": null,
+          "actualArrivalLocal": null,
+          "aircraftType": null,
+          "aircraftRegistration": null,
+          "fieldStatus": {
+            "originIata": "mapped_from_source_airport_name",
+            "destinationIata": "mapped_from_source_airport_name",
+            "flightCarrierIata": "documented_flight_designator_prefix",
+            "flightNumber": "documented_history",
+            "localDepartureDate": "documented_history",
+            "localArrivalDate": "interpreted_same_day_without_next_day_marker",
+            "displayedDepartureLocal": "documented_history_time_semantics_unspecified",
+            "displayedArrivalLocal": "documented_history_time_semantics_unspecified",
+            "departureTimeZone": "airport_airline_time_zone_mapping",
+            "arrivalTimeZone": "airport_airline_time_zone_mapping"
+          },
+          "sourceIds": [
+            "umetrip-screenshot-05"
+          ],
+          "sourceRecords": [
+            {
+              "sourceId": "umetrip-screenshot-05",
+              "cardFromTop": 4,
+              "partial": false,
+              "flightNumberText": "CZ3155",
+              "carrierText": "南方航空",
+              "dateText": "2019-08-13",
+              "datePlacement": "printed_beside_card",
+              "departureAirportText": "深圳宝安 T3",
+              "arrivalAirportText": "北京首都 T2",
+              "departureTimeText": "19:45",
+              "arrivalTimeText": "23:00",
+              "appSectionText": "已结束",
+              "cardBadgeText": "去点评"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "umetrip-2022-01-13-mf8335-pkx-szx-journey",
+      "kind": "ungrouped_flight",
+      "status": "documented_history",
+      "historyStatus": "ended",
+      "originIata": "PKX",
+      "destinationIata": "SZX",
+      "nonstop": null,
+      "legs": [
+        {
+          "id": "umetrip-2022-01-13-mf8335-pkx-szx",
+          "sequence": 1,
+          "originIata": "PKX",
+          "destinationIata": "SZX",
+          "originAirportNameAtTime": "北京大兴",
+          "destinationAirportNameAtTime": "深圳宝安",
+          "departureTerminal": null,
+          "arrivalTerminal": "T3",
+          "flightCarrierIata": "MF",
+          "operatingCarrierIata": null,
+          "flightNumber": "MF8335",
+          "localDepartureDate": "2022-01-13",
+          "localArrivalDate": "2022-01-13",
+          "displayedDepartureLocal": "15:25",
+          "displayedArrivalLocal": "18:45",
+          "displayedArrivalDayOffset": 0,
+          "departureTimeZone": "Asia/Shanghai",
+          "arrivalTimeZone": "Asia/Shanghai",
+          "scheduledDepartureLocal": null,
+          "scheduledArrivalLocal": null,
+          "actualDepartureLocal": null,
+          "actualArrivalLocal": null,
+          "aircraftType": null,
+          "aircraftRegistration": null,
+          "fieldStatus": {
+            "originIata": "mapped_from_source_airport_name",
+            "destinationIata": "mapped_from_source_airport_name",
+            "flightCarrierIata": "documented_flight_designator_prefix",
+            "flightNumber": "documented_history",
+            "localDepartureDate": "documented_history",
+            "localArrivalDate": "interpreted_same_day_without_next_day_marker",
+            "displayedDepartureLocal": "documented_history_time_semantics_unspecified",
+            "displayedArrivalLocal": "documented_history_time_semantics_unspecified",
+            "departureTimeZone": "airport_airline_time_zone_mapping",
+            "arrivalTimeZone": "airport_airline_time_zone_mapping"
+          },
+          "sourceIds": [
+            "umetrip-screenshot-06"
+          ],
+          "sourceRecords": [
+            {
+              "sourceId": "umetrip-screenshot-06",
+              "cardFromTop": 1,
+              "partial": false,
+              "flightNumberText": "MF8335",
+              "carrierText": "厦门航空",
+              "dateText": "2022-01-13",
+              "datePlacement": "printed_beside_card",
+              "departureAirportText": "北京大兴",
+              "arrivalAirportText": "深圳宝安 T3",
+              "departureTimeText": "15:25",
+              "arrivalTimeText": "18:45",
+              "appSectionText": "已结束",
+              "cardBadgeText": "去点评"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "umetrip-2021-08-07-ca1308-szx-pek-journey",
+      "kind": "ungrouped_flight",
+      "status": "documented_history",
+      "historyStatus": "ended",
+      "originIata": "SZX",
+      "destinationIata": "PEK",
+      "nonstop": null,
+      "legs": [
+        {
+          "id": "umetrip-2021-08-07-ca1308-szx-pek",
+          "sequence": 1,
+          "originIata": "SZX",
+          "destinationIata": "PEK",
+          "originAirportNameAtTime": "深圳宝安",
+          "destinationAirportNameAtTime": "北京首都",
+          "departureTerminal": "T3",
+          "arrivalTerminal": "T3",
+          "flightCarrierIata": "CA",
+          "operatingCarrierIata": null,
+          "flightNumber": "CA1308",
+          "localDepartureDate": "2021-08-07",
+          "localArrivalDate": "2021-08-07",
+          "displayedDepartureLocal": "10:30",
+          "displayedArrivalLocal": "13:45",
+          "displayedArrivalDayOffset": 0,
+          "departureTimeZone": "Asia/Shanghai",
+          "arrivalTimeZone": "Asia/Shanghai",
+          "scheduledDepartureLocal": null,
+          "scheduledArrivalLocal": null,
+          "actualDepartureLocal": null,
+          "actualArrivalLocal": null,
+          "aircraftType": null,
+          "aircraftRegistration": null,
+          "fieldStatus": {
+            "originIata": "mapped_from_source_airport_name",
+            "destinationIata": "mapped_from_source_airport_name",
+            "flightCarrierIata": "documented_flight_designator_prefix",
+            "flightNumber": "documented_history",
+            "localDepartureDate": "documented_history",
+            "localArrivalDate": "interpreted_same_day_without_next_day_marker",
+            "displayedDepartureLocal": "documented_history_time_semantics_unspecified",
+            "displayedArrivalLocal": "documented_history_time_semantics_unspecified",
+            "departureTimeZone": "airport_airline_time_zone_mapping",
+            "arrivalTimeZone": "airport_airline_time_zone_mapping"
+          },
+          "sourceIds": [
+            "umetrip-screenshot-06"
+          ],
+          "sourceRecords": [
+            {
+              "sourceId": "umetrip-screenshot-06",
+              "cardFromTop": 2,
+              "partial": false,
+              "flightNumberText": "CA1308",
+              "carrierText": "中国国航",
+              "dateText": "2021-08-07",
+              "datePlacement": "printed_beside_card",
+              "departureAirportText": "深圳宝安 T3",
+              "arrivalAirportText": "北京首都 T3",
+              "departureTimeText": "10:30",
+              "arrivalTimeText": "13:45",
+              "appSectionText": "已结束",
+              "cardBadgeText": "去点评"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "umetrip-2021-07-09-mu2689-wuh-zha-journey",
+      "kind": "ungrouped_flight",
+      "status": "documented_history",
+      "historyStatus": "ended",
+      "originIata": "WUH",
+      "destinationIata": "ZHA",
+      "nonstop": null,
+      "legs": [
+        {
+          "id": "umetrip-2021-07-09-mu2689-wuh-zha",
+          "sequence": 1,
+          "originIata": "WUH",
+          "destinationIata": "ZHA",
+          "originAirportNameAtTime": "武汉天河",
+          "destinationAirportNameAtTime": "湛江",
+          "departureTerminal": "T3",
+          "arrivalTerminal": null,
+          "flightCarrierIata": "MU",
+          "operatingCarrierIata": null,
+          "flightNumber": "MU2689",
+          "localDepartureDate": "2021-07-09",
+          "localArrivalDate": "2021-07-09",
+          "displayedDepartureLocal": "16:55",
+          "displayedArrivalLocal": "19:10",
+          "displayedArrivalDayOffset": 0,
+          "departureTimeZone": "Asia/Shanghai",
+          "arrivalTimeZone": "Asia/Shanghai",
+          "scheduledDepartureLocal": null,
+          "scheduledArrivalLocal": null,
+          "actualDepartureLocal": null,
+          "actualArrivalLocal": null,
+          "aircraftType": null,
+          "aircraftRegistration": null,
+          "fieldStatus": {
+            "originIata": "mapped_from_source_airport_name",
+            "destinationIata": "mapped_from_source_airport_name",
+            "flightCarrierIata": "documented_flight_designator_prefix",
+            "flightNumber": "documented_history",
+            "localDepartureDate": "documented_history",
+            "localArrivalDate": "interpreted_same_day_without_next_day_marker",
+            "displayedDepartureLocal": "documented_history_time_semantics_unspecified",
+            "displayedArrivalLocal": "documented_history_time_semantics_unspecified",
+            "departureTimeZone": "airport_airline_time_zone_mapping",
+            "arrivalTimeZone": "airport_airline_time_zone_mapping"
+          },
+          "sourceIds": [
+            "umetrip-screenshot-06",
+            "zhanjiang-airport-relocation-reference"
+          ],
+          "sourceRecords": [
+            {
+              "sourceId": "umetrip-screenshot-06",
+              "cardFromTop": 3,
+              "partial": false,
+              "flightNumberText": "MU2689",
+              "carrierText": "东方航空",
+              "dateText": "2021-07-09",
+              "datePlacement": "printed_beside_card",
+              "departureAirportText": "武汉天河 T3",
+              "arrivalAirportText": "湛江",
+              "departureTimeText": "16:55",
+              "arrivalTimeText": "19:10",
+              "appSectionText": "已结束",
+              "cardBadgeText": "去点评"
+            }
+          ],
+          "destinationAirportIdentity": "zhanjiang-old"
+        }
+      ]
+    },
+    {
+      "id": "umetrip-2021-07-09-mu2452-pkx-wuh-journey",
+      "kind": "ungrouped_flight",
+      "status": "documented_history",
+      "historyStatus": "ended",
+      "originIata": "PKX",
+      "destinationIata": "WUH",
+      "nonstop": null,
+      "legs": [
+        {
+          "id": "umetrip-2021-07-09-mu2452-pkx-wuh",
+          "sequence": 1,
+          "originIata": "PKX",
+          "destinationIata": "WUH",
+          "originAirportNameAtTime": "北京大兴",
+          "destinationAirportNameAtTime": "武汉天河",
+          "departureTerminal": null,
+          "arrivalTerminal": "T3",
+          "flightCarrierIata": "MU",
+          "operatingCarrierIata": null,
+          "flightNumber": "MU2452",
+          "localDepartureDate": "2021-07-09",
+          "localArrivalDate": "2021-07-09",
+          "displayedDepartureLocal": "12:35",
+          "displayedArrivalLocal": "15:05",
+          "displayedArrivalDayOffset": 0,
+          "departureTimeZone": "Asia/Shanghai",
+          "arrivalTimeZone": "Asia/Shanghai",
+          "scheduledDepartureLocal": null,
+          "scheduledArrivalLocal": null,
+          "actualDepartureLocal": null,
+          "actualArrivalLocal": null,
+          "aircraftType": null,
+          "aircraftRegistration": null,
+          "fieldStatus": {
+            "originIata": "mapped_from_source_airport_name",
+            "destinationIata": "mapped_from_source_airport_name",
+            "flightCarrierIata": "documented_flight_designator_prefix",
+            "flightNumber": "documented_history",
+            "localDepartureDate": "inherited_same_day_group",
+            "localArrivalDate": "interpreted_same_day_without_next_day_marker",
+            "displayedDepartureLocal": "documented_history_time_semantics_unspecified",
+            "displayedArrivalLocal": "documented_history_time_semantics_unspecified",
+            "departureTimeZone": "airport_airline_time_zone_mapping",
+            "arrivalTimeZone": "airport_airline_time_zone_mapping"
+          },
+          "sourceIds": [
+            "umetrip-screenshot-06"
+          ],
+          "sourceRecords": [
+            {
+              "sourceId": "umetrip-screenshot-06",
+              "cardFromTop": 4,
+              "partial": false,
+              "flightNumberText": "MU2452",
+              "carrierText": "东方航空",
+              "dateText": "2021-07-09",
+              "datePlacement": "inherited_same_day_group",
+              "departureAirportText": "北京大兴",
+              "arrivalAirportText": "武汉天河 T3",
+              "departureTimeText": "12:35",
+              "arrivalTimeText": "15:05",
+              "appSectionText": "已结束",
+              "cardBadgeText": "去点评"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "umetrip-2021-02-20-ca1308-szx-pek-journey",
+      "kind": "ungrouped_flight",
+      "status": "documented_history",
+      "historyStatus": "ended",
+      "originIata": "SZX",
+      "destinationIata": "PEK",
+      "nonstop": null,
+      "legs": [
+        {
+          "id": "umetrip-2021-02-20-ca1308-szx-pek",
+          "sequence": 1,
+          "originIata": "SZX",
+          "destinationIata": "PEK",
+          "originAirportNameAtTime": "深圳宝安",
+          "destinationAirportNameAtTime": "北京首都",
+          "departureTerminal": "T3",
+          "arrivalTerminal": "T3",
+          "flightCarrierIata": "CA",
+          "operatingCarrierIata": null,
+          "flightNumber": "CA1308",
+          "localDepartureDate": "2021-02-20",
+          "localArrivalDate": "2021-02-20",
+          "displayedDepartureLocal": "10:00",
+          "displayedArrivalLocal": "13:00",
+          "displayedArrivalDayOffset": 0,
+          "departureTimeZone": "Asia/Shanghai",
+          "arrivalTimeZone": "Asia/Shanghai",
+          "scheduledDepartureLocal": null,
+          "scheduledArrivalLocal": null,
+          "actualDepartureLocal": null,
+          "actualArrivalLocal": null,
+          "aircraftType": null,
+          "aircraftRegistration": null,
+          "fieldStatus": {
+            "originIata": "mapped_from_source_airport_name",
+            "destinationIata": "mapped_from_source_airport_name",
+            "flightCarrierIata": "documented_flight_designator_prefix",
+            "flightNumber": "documented_history",
+            "localDepartureDate": "documented_history",
+            "localArrivalDate": "interpreted_same_day_without_next_day_marker",
+            "displayedDepartureLocal": "documented_history_time_semantics_unspecified",
+            "displayedArrivalLocal": "documented_history_time_semantics_unspecified",
+            "departureTimeZone": "airport_airline_time_zone_mapping",
+            "arrivalTimeZone": "airport_airline_time_zone_mapping"
+          },
+          "sourceIds": [
+            "umetrip-screenshot-06"
+          ],
+          "sourceRecords": [
+            {
+              "sourceId": "umetrip-screenshot-06",
+              "cardFromTop": 5,
+              "partial": false,
+              "flightNumberText": "CA1308",
+              "carrierText": "中国国航",
+              "dateText": "2021-02-20",
+              "datePlacement": "printed_beside_card",
+              "departureAirportText": "深圳宝安 T3",
+              "arrivalAirportText": "北京首都 T3",
+              "departureTimeText": "10:00",
+              "arrivalTimeText": "13:00",
+              "appSectionText": "已结束",
+              "cardBadgeText": "去点评"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "umetrip-2022-09-22-mu2455-wuh-pkx-journey",
+      "kind": "ungrouped_flight",
+      "status": "documented_history",
+      "historyStatus": "ended",
+      "originIata": "WUH",
+      "destinationIata": "PKX",
+      "nonstop": null,
+      "legs": [
+        {
+          "id": "umetrip-2022-09-22-mu2455-wuh-pkx",
+          "sequence": 1,
+          "originIata": "WUH",
+          "destinationIata": "PKX",
+          "originAirportNameAtTime": "武汉天河",
+          "destinationAirportNameAtTime": "北京大兴",
+          "departureTerminal": "T3",
+          "arrivalTerminal": null,
+          "flightCarrierIata": "MU",
+          "operatingCarrierIata": null,
+          "flightNumber": "MU2455",
+          "localDepartureDate": "2022-09-22",
+          "localArrivalDate": "2022-09-22",
+          "displayedDepartureLocal": "17:55",
+          "displayedArrivalLocal": "19:50",
+          "displayedArrivalDayOffset": 0,
+          "departureTimeZone": "Asia/Shanghai",
+          "arrivalTimeZone": "Asia/Shanghai",
+          "scheduledDepartureLocal": null,
+          "scheduledArrivalLocal": null,
+          "actualDepartureLocal": null,
+          "actualArrivalLocal": null,
+          "aircraftType": null,
+          "aircraftRegistration": null,
+          "fieldStatus": {
+            "originIata": "mapped_from_source_airport_name",
+            "destinationIata": "mapped_from_source_airport_name",
+            "flightCarrierIata": "documented_flight_designator_prefix",
+            "flightNumber": "documented_history",
+            "localDepartureDate": "documented_history",
+            "localArrivalDate": "interpreted_same_day_without_next_day_marker",
+            "displayedDepartureLocal": "documented_history_time_semantics_unspecified",
+            "displayedArrivalLocal": "documented_history_time_semantics_unspecified",
+            "departureTimeZone": "airport_airline_time_zone_mapping",
+            "arrivalTimeZone": "airport_airline_time_zone_mapping"
+          },
+          "sourceIds": [
+            "umetrip-screenshot-07",
+            "umetrip-screenshot-08"
+          ],
+          "sourceRecords": [
+            {
+              "sourceId": "umetrip-screenshot-07",
+              "cardFromTop": 1,
+              "partial": false,
+              "flightNumberText": "MU2455",
+              "carrierText": "东方航空",
+              "dateText": "2022-09-22",
+              "datePlacement": "printed_beside_card",
+              "departureAirportText": "武汉天河 T3",
+              "arrivalAirportText": "北京大兴",
+              "departureTimeText": "17:55",
+              "arrivalTimeText": "19:50",
+              "appSectionText": "已结束",
+              "cardBadgeText": "去点评"
+            },
+            {
+              "sourceId": "umetrip-screenshot-08",
+              "cardFromTop": 5,
+              "partial": true,
+              "scope": "同一日期与航班的重复可见卡片；部分截图底部被导航遮挡，不据此补充隐藏字段。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "umetrip-2022-09-22-ca8254-zha-wuh-journey",
+      "kind": "ungrouped_flight",
+      "status": "documented_history",
+      "historyStatus": "ended",
+      "originIata": "ZHA",
+      "destinationIata": "WUH",
+      "nonstop": null,
+      "legs": [
+        {
+          "id": "umetrip-2022-09-22-ca8254-zha-wuh",
+          "sequence": 1,
+          "originIata": "ZHA",
+          "destinationIata": "WUH",
+          "originAirportNameAtTime": "湛江吴川",
+          "destinationAirportNameAtTime": "武汉天河",
+          "departureTerminal": null,
+          "arrivalTerminal": "T3",
+          "flightCarrierIata": "CA",
+          "operatingCarrierIata": null,
+          "flightNumber": "CA8254",
+          "localDepartureDate": "2022-09-22",
+          "localArrivalDate": "2022-09-22",
+          "displayedDepartureLocal": "12:35",
+          "displayedArrivalLocal": "15:00",
+          "displayedArrivalDayOffset": 0,
+          "departureTimeZone": "Asia/Shanghai",
+          "arrivalTimeZone": "Asia/Shanghai",
+          "scheduledDepartureLocal": null,
+          "scheduledArrivalLocal": null,
+          "actualDepartureLocal": null,
+          "actualArrivalLocal": null,
+          "aircraftType": null,
+          "aircraftRegistration": null,
+          "fieldStatus": {
+            "originIata": "mapped_from_source_airport_name",
+            "destinationIata": "mapped_from_source_airport_name",
+            "flightCarrierIata": "documented_flight_designator_prefix",
+            "flightNumber": "documented_history",
+            "localDepartureDate": "inherited_same_day_group",
+            "localArrivalDate": "interpreted_same_day_without_next_day_marker",
+            "displayedDepartureLocal": "documented_history_time_semantics_unspecified",
+            "displayedArrivalLocal": "documented_history_time_semantics_unspecified",
+            "departureTimeZone": "airport_airline_time_zone_mapping",
+            "arrivalTimeZone": "airport_airline_time_zone_mapping"
+          },
+          "sourceIds": [
+            "umetrip-screenshot-07",
+            "zhanjiang-airport-relocation-reference"
+          ],
+          "sourceRecords": [
+            {
+              "sourceId": "umetrip-screenshot-07",
+              "cardFromTop": 2,
+              "partial": false,
+              "flightNumberText": "CA8254",
+              "carrierText": "中国国航",
+              "dateText": "2022-09-22",
+              "datePlacement": "inherited_same_day_group",
+              "departureAirportText": "湛江吴川",
+              "arrivalAirportText": "武汉天河 T3",
+              "departureTimeText": "12:35",
+              "arrivalTimeText": "15:00",
+              "appSectionText": "已结束",
+              "cardBadgeText": "去点评"
+            }
+          ],
+          "originAirportIdentity": "zhanjiang-wuchuan"
+        }
+      ]
+    },
+    {
+      "id": "umetrip-2022-06-18-ca1313-pek-szx-journey",
+      "kind": "ungrouped_flight",
+      "status": "documented_history",
+      "historyStatus": "ended",
+      "originIata": "PEK",
+      "destinationIata": "SZX",
+      "nonstop": null,
+      "legs": [
+        {
+          "id": "umetrip-2022-06-18-ca1313-pek-szx",
+          "sequence": 1,
+          "originIata": "PEK",
+          "destinationIata": "SZX",
+          "originAirportNameAtTime": "北京首都",
+          "destinationAirportNameAtTime": "深圳宝安",
+          "departureTerminal": "T3",
+          "arrivalTerminal": "T3",
+          "flightCarrierIata": "CA",
+          "operatingCarrierIata": null,
+          "flightNumber": "CA1313",
+          "localDepartureDate": "2022-06-18",
+          "localArrivalDate": "2022-06-18",
+          "displayedDepartureLocal": "11:00",
+          "displayedArrivalLocal": "14:25",
+          "displayedArrivalDayOffset": 0,
+          "departureTimeZone": "Asia/Shanghai",
+          "arrivalTimeZone": "Asia/Shanghai",
+          "scheduledDepartureLocal": null,
+          "scheduledArrivalLocal": null,
+          "actualDepartureLocal": null,
+          "actualArrivalLocal": null,
+          "aircraftType": null,
+          "aircraftRegistration": null,
+          "fieldStatus": {
+            "originIata": "mapped_from_source_airport_name",
+            "destinationIata": "mapped_from_source_airport_name",
+            "flightCarrierIata": "documented_flight_designator_prefix",
+            "flightNumber": "documented_history",
+            "localDepartureDate": "documented_history",
+            "localArrivalDate": "interpreted_same_day_without_next_day_marker",
+            "displayedDepartureLocal": "documented_history_time_semantics_unspecified",
+            "displayedArrivalLocal": "documented_history_time_semantics_unspecified",
+            "departureTimeZone": "airport_airline_time_zone_mapping",
+            "arrivalTimeZone": "airport_airline_time_zone_mapping"
+          },
+          "sourceIds": [
+            "umetrip-screenshot-07"
+          ],
+          "sourceRecords": [
+            {
+              "sourceId": "umetrip-screenshot-07",
+              "cardFromTop": 3,
+              "partial": false,
+              "flightNumberText": "CA1313",
+              "carrierText": "中国国航",
+              "dateText": "2022-06-18",
+              "datePlacement": "printed_beside_card",
+              "departureAirportText": "北京首都 T3",
+              "arrivalAirportText": "深圳宝安 T3",
+              "departureTimeText": "11:00",
+              "arrivalTimeText": "14:25",
+              "appSectionText": "已结束",
+              "cardBadgeText": "去点评"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "umetrip-2022-02-16-mu5123-sha-pek-journey",
+      "kind": "ungrouped_flight",
+      "status": "documented_history",
+      "historyStatus": "ended",
+      "originIata": "SHA",
+      "destinationIata": "PEK",
+      "nonstop": null,
+      "legs": [
+        {
+          "id": "umetrip-2022-02-16-mu5123-sha-pek",
+          "sequence": 1,
+          "originIata": "SHA",
+          "destinationIata": "PEK",
+          "originAirportNameAtTime": "上海虹桥",
+          "destinationAirportNameAtTime": "北京首都",
+          "departureTerminal": "T2",
+          "arrivalTerminal": "T2",
+          "flightCarrierIata": "MU",
+          "operatingCarrierIata": null,
+          "flightNumber": "MU5123",
+          "localDepartureDate": "2022-02-16",
+          "localArrivalDate": "2022-02-16",
+          "displayedDepartureLocal": "19:00",
+          "displayedArrivalLocal": "21:20",
+          "displayedArrivalDayOffset": 0,
+          "departureTimeZone": "Asia/Shanghai",
+          "arrivalTimeZone": "Asia/Shanghai",
+          "scheduledDepartureLocal": null,
+          "scheduledArrivalLocal": null,
+          "actualDepartureLocal": null,
+          "actualArrivalLocal": null,
+          "aircraftType": null,
+          "aircraftRegistration": null,
+          "fieldStatus": {
+            "originIata": "mapped_from_source_airport_name",
+            "destinationIata": "mapped_from_source_airport_name",
+            "flightCarrierIata": "documented_flight_designator_prefix",
+            "flightNumber": "documented_history",
+            "localDepartureDate": "documented_history",
+            "localArrivalDate": "interpreted_same_day_without_next_day_marker",
+            "displayedDepartureLocal": "documented_history_time_semantics_unspecified",
+            "displayedArrivalLocal": "documented_history_time_semantics_unspecified",
+            "departureTimeZone": "airport_airline_time_zone_mapping",
+            "arrivalTimeZone": "airport_airline_time_zone_mapping"
+          },
+          "sourceIds": [
+            "umetrip-screenshot-07"
+          ],
+          "sourceRecords": [
+            {
+              "sourceId": "umetrip-screenshot-07",
+              "cardFromTop": 4,
+              "partial": false,
+              "flightNumberText": "MU5123",
+              "carrierText": "东方航空",
+              "dateText": "2022-02-16",
+              "datePlacement": "printed_beside_card",
+              "departureAirportText": "上海虹桥 T2",
+              "arrivalAirportText": "北京首都 T2",
+              "departureTimeText": "19:00",
+              "arrivalTimeText": "21:20",
+              "appSectionText": "已结束",
+              "cardBadgeText": "去点评"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "umetrip-2022-02-16-mu5344-szx-sha-journey",
+      "kind": "ungrouped_flight",
+      "status": "documented_history",
+      "historyStatus": "ended",
+      "originIata": "SZX",
+      "destinationIata": "SHA",
+      "nonstop": null,
+      "legs": [
+        {
+          "id": "umetrip-2022-02-16-mu5344-szx-sha",
+          "sequence": 1,
+          "originIata": "SZX",
+          "destinationIata": "SHA",
+          "originAirportNameAtTime": "深圳宝安",
+          "destinationAirportNameAtTime": "上海虹桥",
+          "departureTerminal": "T3",
+          "arrivalTerminal": "T2",
+          "flightCarrierIata": "MU",
+          "operatingCarrierIata": null,
+          "flightNumber": "MU5344",
+          "localDepartureDate": "2022-02-16",
+          "localArrivalDate": "2022-02-16",
+          "displayedDepartureLocal": "14:30",
+          "displayedArrivalLocal": "16:45",
+          "displayedArrivalDayOffset": 0,
+          "departureTimeZone": "Asia/Shanghai",
+          "arrivalTimeZone": "Asia/Shanghai",
+          "scheduledDepartureLocal": null,
+          "scheduledArrivalLocal": null,
+          "actualDepartureLocal": null,
+          "actualArrivalLocal": null,
+          "aircraftType": null,
+          "aircraftRegistration": null,
+          "fieldStatus": {
+            "originIata": "mapped_from_source_airport_name",
+            "destinationIata": "mapped_from_source_airport_name",
+            "flightCarrierIata": "documented_flight_designator_prefix",
+            "flightNumber": "documented_history",
+            "localDepartureDate": "inherited_same_day_group",
+            "localArrivalDate": "interpreted_same_day_without_next_day_marker",
+            "displayedDepartureLocal": "documented_history_time_semantics_unspecified",
+            "displayedArrivalLocal": "documented_history_time_semantics_unspecified",
+            "departureTimeZone": "airport_airline_time_zone_mapping",
+            "arrivalTimeZone": "airport_airline_time_zone_mapping"
+          },
+          "sourceIds": [
+            "umetrip-screenshot-07"
+          ],
+          "sourceRecords": [
+            {
+              "sourceId": "umetrip-screenshot-07",
+              "cardFromTop": 5,
+              "partial": false,
+              "flightNumberText": "MU5344",
+              "carrierText": "东方航空",
+              "dateText": "2022-02-16",
+              "datePlacement": "inherited_same_day_group",
+              "departureAirportText": "深圳宝安 T3",
+              "arrivalAirportText": "上海虹桥 T2",
+              "departureTimeText": "14:30",
+              "arrivalTimeText": "16:45",
+              "appSectionText": "已结束",
+              "cardBadgeText": "去点评"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "umetrip-2023-02-18-mu515-sha-pek-journey",
+      "kind": "ungrouped_flight",
+      "status": "documented_history",
+      "historyStatus": "ended",
+      "originIata": "SHA",
+      "destinationIata": "PEK",
+      "nonstop": null,
+      "legs": [
+        {
+          "id": "umetrip-2023-02-18-mu515-sha-pek",
+          "sequence": 1,
+          "originIata": "SHA",
+          "destinationIata": "PEK",
+          "originAirportNameAtTime": "上海虹桥",
+          "destinationAirportNameAtTime": "北京首都",
+          "departureTerminal": "T2",
+          "arrivalTerminal": "T2",
+          "flightCarrierIata": "MU",
+          "operatingCarrierIata": null,
+          "flightNumber": "MU515",
+          "localDepartureDate": "2023-02-18",
+          "localArrivalDate": "2023-02-18",
+          "displayedDepartureLocal": "15:00",
+          "displayedArrivalLocal": "17:15",
+          "displayedArrivalDayOffset": 0,
+          "departureTimeZone": "Asia/Shanghai",
+          "arrivalTimeZone": "Asia/Shanghai",
+          "scheduledDepartureLocal": null,
+          "scheduledArrivalLocal": null,
+          "actualDepartureLocal": null,
+          "actualArrivalLocal": null,
+          "aircraftType": null,
+          "aircraftRegistration": null,
+          "fieldStatus": {
+            "originIata": "mapped_from_source_airport_name",
+            "destinationIata": "mapped_from_source_airport_name",
+            "flightCarrierIata": "documented_flight_designator_prefix",
+            "flightNumber": "documented_history",
+            "localDepartureDate": "documented_history",
+            "localArrivalDate": "interpreted_same_day_without_next_day_marker",
+            "displayedDepartureLocal": "documented_history_time_semantics_unspecified",
+            "displayedArrivalLocal": "documented_history_time_semantics_unspecified",
+            "departureTimeZone": "airport_airline_time_zone_mapping",
+            "arrivalTimeZone": "airport_airline_time_zone_mapping"
+          },
+          "sourceIds": [
+            "umetrip-screenshot-08"
+          ],
+          "sourceRecords": [
+            {
+              "sourceId": "umetrip-screenshot-08",
+              "cardFromTop": 1,
+              "partial": false,
+              "flightNumberText": "MU515",
+              "carrierText": "东方航空",
+              "dateText": "2023-02-18",
+              "datePlacement": "printed_beside_card",
+              "departureAirportText": "上海虹桥 T2",
+              "arrivalAirportText": "北京首都 T2",
+              "departureTimeText": "15:00",
+              "arrivalTimeText": "17:15",
+              "appSectionText": "已结束",
+              "cardBadgeText": "去点评"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "umetrip-2023-02-18-mu5336-szx-sha-journey",
+      "kind": "ungrouped_flight",
+      "status": "documented_history",
+      "historyStatus": "ended",
+      "originIata": "SZX",
+      "destinationIata": "SHA",
+      "nonstop": null,
+      "legs": [
+        {
+          "id": "umetrip-2023-02-18-mu5336-szx-sha",
+          "sequence": 1,
+          "originIata": "SZX",
+          "destinationIata": "SHA",
+          "originAirportNameAtTime": "深圳宝安",
+          "destinationAirportNameAtTime": "上海虹桥",
+          "departureTerminal": "T3",
+          "arrivalTerminal": "T2",
+          "flightCarrierIata": "MU",
+          "operatingCarrierIata": null,
+          "flightNumber": "MU5336",
+          "localDepartureDate": "2023-02-18",
+          "localArrivalDate": "2023-02-18",
+          "displayedDepartureLocal": "10:35",
+          "displayedArrivalLocal": "12:50",
+          "displayedArrivalDayOffset": 0,
+          "departureTimeZone": "Asia/Shanghai",
+          "arrivalTimeZone": "Asia/Shanghai",
+          "scheduledDepartureLocal": null,
+          "scheduledArrivalLocal": null,
+          "actualDepartureLocal": null,
+          "actualArrivalLocal": null,
+          "aircraftType": null,
+          "aircraftRegistration": null,
+          "fieldStatus": {
+            "originIata": "mapped_from_source_airport_name",
+            "destinationIata": "mapped_from_source_airport_name",
+            "flightCarrierIata": "documented_flight_designator_prefix",
+            "flightNumber": "documented_history",
+            "localDepartureDate": "inherited_same_day_group",
+            "localArrivalDate": "interpreted_same_day_without_next_day_marker",
+            "displayedDepartureLocal": "documented_history_time_semantics_unspecified",
+            "displayedArrivalLocal": "documented_history_time_semantics_unspecified",
+            "departureTimeZone": "airport_airline_time_zone_mapping",
+            "arrivalTimeZone": "airport_airline_time_zone_mapping"
+          },
+          "sourceIds": [
+            "umetrip-screenshot-08"
+          ],
+          "sourceRecords": [
+            {
+              "sourceId": "umetrip-screenshot-08",
+              "cardFromTop": 2,
+              "partial": false,
+              "flightNumberText": "MU5336",
+              "carrierText": "东方航空",
+              "dateText": "2023-02-18",
+              "datePlacement": "inherited_same_day_group",
+              "departureAirportText": "深圳宝安 T3",
+              "arrivalAirportText": "上海虹桥 T2",
+              "departureTimeText": "10:35",
+              "arrivalTimeText": "12:50",
+              "appSectionText": "已结束",
+              "cardBadgeText": "去点评"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "umetrip-2023-02-12-cz6562-ckg-szx-journey",
+      "kind": "ungrouped_flight",
+      "status": "documented_history",
+      "historyStatus": "ended",
+      "originIata": "CKG",
+      "destinationIata": "SZX",
+      "nonstop": null,
+      "legs": [
+        {
+          "id": "umetrip-2023-02-12-cz6562-ckg-szx",
+          "sequence": 1,
+          "originIata": "CKG",
+          "destinationIata": "SZX",
+          "originAirportNameAtTime": "重庆江北",
+          "destinationAirportNameAtTime": "深圳宝安",
+          "departureTerminal": "T3",
+          "arrivalTerminal": "T3",
+          "flightCarrierIata": "CZ",
+          "operatingCarrierIata": null,
+          "flightNumber": "CZ6562",
+          "localDepartureDate": "2023-02-12",
+          "localArrivalDate": "2023-02-12",
+          "displayedDepartureLocal": "19:00",
+          "displayedArrivalLocal": "20:55",
+          "displayedArrivalDayOffset": 0,
+          "departureTimeZone": "Asia/Shanghai",
+          "arrivalTimeZone": "Asia/Shanghai",
+          "scheduledDepartureLocal": null,
+          "scheduledArrivalLocal": null,
+          "actualDepartureLocal": null,
+          "actualArrivalLocal": null,
+          "aircraftType": null,
+          "aircraftRegistration": null,
+          "fieldStatus": {
+            "originIata": "mapped_from_source_airport_name",
+            "destinationIata": "mapped_from_source_airport_name",
+            "flightCarrierIata": "documented_flight_designator_prefix",
+            "flightNumber": "documented_history",
+            "localDepartureDate": "documented_history",
+            "localArrivalDate": "interpreted_same_day_without_next_day_marker",
+            "displayedDepartureLocal": "documented_history_time_semantics_unspecified",
+            "displayedArrivalLocal": "documented_history_time_semantics_unspecified",
+            "departureTimeZone": "airport_airline_time_zone_mapping",
+            "arrivalTimeZone": "airport_airline_time_zone_mapping"
+          },
+          "sourceIds": [
+            "umetrip-screenshot-08"
+          ],
+          "sourceRecords": [
+            {
+              "sourceId": "umetrip-screenshot-08",
+              "cardFromTop": 3,
+              "partial": false,
+              "flightNumberText": "CZ6562",
+              "carrierText": "南方航空",
+              "dateText": "2023-02-12",
+              "datePlacement": "printed_beside_card",
+              "departureAirportText": "重庆江北 T3",
+              "arrivalAirportText": "深圳宝安 T3",
+              "departureTimeText": "19:00",
+              "arrivalTimeText": "20:55",
+              "appSectionText": "已结束",
+              "cardBadgeText": "去点评"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "umetrip-2023-02-10-hu7357-szx-ckg-journey",
+      "kind": "ungrouped_flight",
+      "status": "documented_history",
+      "historyStatus": "ended",
+      "originIata": "SZX",
+      "destinationIata": "CKG",
+      "nonstop": null,
+      "legs": [
+        {
+          "id": "umetrip-2023-02-10-hu7357-szx-ckg",
+          "sequence": 1,
+          "originIata": "SZX",
+          "destinationIata": "CKG",
+          "originAirportNameAtTime": "深圳宝安",
+          "destinationAirportNameAtTime": "重庆江北",
+          "departureTerminal": "T3",
+          "arrivalTerminal": "T3",
+          "flightCarrierIata": "HU",
+          "operatingCarrierIata": null,
+          "flightNumber": "HU7357",
+          "localDepartureDate": "2023-02-10",
+          "localArrivalDate": "2023-02-10",
+          "displayedDepartureLocal": "20:05",
+          "displayedArrivalLocal": "22:25",
+          "displayedArrivalDayOffset": 0,
+          "departureTimeZone": "Asia/Shanghai",
+          "arrivalTimeZone": "Asia/Shanghai",
+          "scheduledDepartureLocal": null,
+          "scheduledArrivalLocal": null,
+          "actualDepartureLocal": null,
+          "actualArrivalLocal": null,
+          "aircraftType": null,
+          "aircraftRegistration": null,
+          "fieldStatus": {
+            "originIata": "mapped_from_source_airport_name",
+            "destinationIata": "mapped_from_source_airport_name",
+            "flightCarrierIata": "documented_flight_designator_prefix",
+            "flightNumber": "documented_history",
+            "localDepartureDate": "documented_history",
+            "localArrivalDate": "interpreted_same_day_without_next_day_marker",
+            "displayedDepartureLocal": "documented_history_time_semantics_unspecified",
+            "displayedArrivalLocal": "documented_history_time_semantics_unspecified",
+            "departureTimeZone": "airport_airline_time_zone_mapping",
+            "arrivalTimeZone": "airport_airline_time_zone_mapping"
+          },
+          "sourceIds": [
+            "umetrip-screenshot-08"
+          ],
+          "sourceRecords": [
+            {
+              "sourceId": "umetrip-screenshot-08",
+              "cardFromTop": 4,
+              "partial": false,
+              "flightNumberText": "HU7357",
+              "carrierText": "海南航空",
+              "dateText": "2023-02-10",
+              "datePlacement": "printed_beside_card",
+              "departureAirportText": "深圳宝安 T3",
+              "arrivalAirportText": "重庆江北 T3",
+              "departureTimeText": "20:05",
+              "arrivalTimeText": "22:25",
+              "appSectionText": "已结束",
+              "cardBadgeText": "去点评"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "umetrip-2025-08-15-k6929-szx-sai-journey",
+      "kind": "ungrouped_flight",
+      "status": "documented_history",
+      "historyStatus": "ended",
+      "originIata": "SZX",
+      "destinationIata": "SAI",
+      "nonstop": null,
+      "legs": [
+        {
+          "id": "umetrip-2025-08-15-k6929-szx-sai",
+          "sequence": 1,
+          "originIata": "SZX",
+          "destinationIata": "SAI",
+          "originAirportNameAtTime": "深圳宝安",
+          "destinationAirportNameAtTime": "暹粒吴哥国际",
+          "departureTerminal": null,
+          "arrivalTerminal": "I",
+          "flightCarrierIata": "K6",
+          "operatingCarrierIata": null,
+          "flightNumber": "K6929",
+          "localDepartureDate": "2025-08-15",
+          "localArrivalDate": "2025-08-15",
+          "displayedDepartureLocal": "06:20",
+          "displayedArrivalLocal": "07:50",
+          "displayedArrivalDayOffset": 0,
+          "departureTimeZone": "Asia/Shanghai",
+          "arrivalTimeZone": "Asia/Phnom_Penh",
+          "scheduledDepartureLocal": "06:20",
+          "scheduledArrivalLocal": "07:50",
+          "actualDepartureLocal": null,
+          "actualArrivalLocal": null,
+          "aircraftType": null,
+          "aircraftRegistration": null,
+          "fieldStatus": {
+            "originIata": "mapped_from_source_airport_name",
+            "destinationIata": "mapped_from_source_airport_name",
+            "flightCarrierIata": "documented_flight_designator_prefix",
+            "flightNumber": "documented_history",
+            "localDepartureDate": "documented_history",
+            "localArrivalDate": "documented_itinerary",
+            "displayedDepartureLocal": "documented_history_time_semantics_unspecified",
+            "displayedArrivalLocal": "documented_history_time_semantics_unspecified",
+            "departureTimeZone": "airport_time_zone_mapping",
+            "arrivalTimeZone": "airport_time_zone_mapping",
+            "scheduledDepartureLocal": "documented_itinerary",
+            "scheduledArrivalLocal": "documented_itinerary",
+            "scheduledDurationMinutes": "documented_itinerary",
+            "scheduledAircraftType": "documented_planned_equipment",
+            "completionStatus": "user_confirmation"
+          },
+          "sourceIds": [
+            "umetrip-screenshot-09",
+            "sai-official-airport-overview",
+            "pdf-cambodia-2025",
+            "user-confirmed-pdf-batch-flown"
+          ],
+          "sourceRecords": [
+            {
+              "sourceId": "umetrip-screenshot-09",
+              "cardFromTop": 2,
+              "partial": false,
+              "flightNumberText": "K6929",
+              "carrierText": "柬埔寨国家航空",
+              "dateText": "2025-08-15",
+              "datePlacement": "printed_beside_card",
+              "departureAirportText": "深圳宝安",
+              "arrivalAirportText": "暹粒吴哥国际 I",
+              "departureTimeText": "06:20",
+              "arrivalTimeText": "07:50",
+              "appSectionText": "已结束",
+              "cardBadgeText": "去点评"
+            }
+          ],
+          "additionalSourceRecords": [
+            {
+              "sourceId": "pdf-cambodia-2025",
+              "page": 2,
+              "locator": "page 2 / K6929",
+              "flightNumberText": "K6929",
+              "dateText": "2025-08-15",
+              "departureTimeText": "06:20",
+              "arrivalTimeText": "07:50",
+              "routeText": "SZX → SAI",
+              "scope": "flight_row",
+              "durationMinutesFromSource": 150,
+              "plannedAircraftText": "Airbus A321-100/200"
+            }
+          ],
+          "scheduledDurationMinutes": 150,
+          "scheduledAircraftType": "Airbus A321-100/200",
+          "completionStatus": "user_confirmed_flown"
+        }
+      ]
+    },
+    {
+      "id": "umetrip-2025-06-27-hb341-kix-hkg-journey",
+      "kind": "ungrouped_flight",
+      "status": "documented_history",
+      "historyStatus": "ended",
+      "originIata": "KIX",
+      "destinationIata": "HKG",
+      "nonstop": null,
+      "legs": [
+        {
+          "id": "umetrip-2025-06-27-hb341-kix-hkg",
+          "sequence": 1,
+          "originIata": "KIX",
+          "destinationIata": "HKG",
+          "originAirportNameAtTime": "大阪关西",
+          "destinationAirportNameAtTime": "香港国际",
+          "departureTerminal": "T1",
+          "arrivalTerminal": "T1",
+          "flightCarrierIata": "HB",
+          "operatingCarrierIata": null,
+          "flightNumber": "HB341",
+          "localDepartureDate": "2025-06-27",
+          "localArrivalDate": "2025-06-27",
+          "displayedDepartureLocal": "14:30",
+          "displayedArrivalLocal": "17:35",
+          "displayedArrivalDayOffset": 0,
+          "departureTimeZone": "Asia/Tokyo",
+          "arrivalTimeZone": "Asia/Hong_Kong",
+          "scheduledDepartureLocal": "14:30",
+          "scheduledArrivalLocal": "17:35",
+          "actualDepartureLocal": null,
+          "actualArrivalLocal": null,
+          "aircraftType": null,
+          "aircraftRegistration": null,
+          "fieldStatus": {
+            "originIata": "mapped_from_source_airport_name",
+            "destinationIata": "mapped_from_source_airport_name",
+            "flightCarrierIata": "documented_flight_designator_prefix",
+            "flightNumber": "documented_history",
+            "localDepartureDate": "documented_history",
+            "localArrivalDate": "corroborated_existing_history_date",
+            "displayedDepartureLocal": "documented_history_time_semantics_unspecified",
+            "displayedArrivalLocal": "documented_history_time_semantics_unspecified",
+            "departureTimeZone": "airport_time_zone_mapping",
+            "arrivalTimeZone": "airport_time_zone_mapping",
+            "scheduledDepartureLocal": "documented_itinerary",
+            "scheduledArrivalLocal": "documented_itinerary",
+            "bookingClass": "documented_itinerary",
+            "completionStatus": "user_confirmation"
+          },
+          "sourceIds": [
+            "umetrip-screenshot-09",
+            "pdf-itinerary-japan-2025",
+            "user-confirmed-pdf-batch-flown"
+          ],
+          "sourceRecords": [
+            {
+              "sourceId": "umetrip-screenshot-09",
+              "cardFromTop": 3,
+              "partial": false,
+              "flightNumberText": "HB341",
+              "carrierText": "大湾区航空",
+              "dateText": "2025-06-27",
+              "datePlacement": "printed_beside_card",
+              "departureAirportText": "大阪关西 T1",
+              "arrivalAirportText": "香港国际 T1",
+              "departureTimeText": "14:30",
+              "arrivalTimeText": "17:35",
+              "appSectionText": "已结束",
+              "cardBadgeText": "去点评"
+            }
+          ],
+          "additionalSourceRecords": [
+            {
+              "sourceId": "pdf-itinerary-japan-2025",
+              "page": 2,
+              "locator": "page 2 / HB341",
+              "flightNumberText": "HB341",
+              "dateText": "06-27",
+              "departureTimeText": "14:30",
+              "arrivalTimeText": "17:35",
+              "routeText": "Osaka - Hong Kong SAR",
+              "scope": "flight_row",
+              "bookingClassText": "T"
+            }
+          ],
+          "bookingClass": "T",
+          "completionStatus": "user_confirmed_flown"
+        }
+      ]
+    },
+    {
+      "id": "umetrip-2025-06-18-hb322-hkg-nrt-journey",
+      "kind": "ungrouped_flight",
+      "status": "documented_history",
+      "historyStatus": "ended",
+      "originIata": "HKG",
+      "destinationIata": "NRT",
+      "nonstop": null,
+      "legs": [
+        {
+          "id": "umetrip-2025-06-18-hb322-hkg-nrt",
+          "sequence": 1,
+          "originIata": "HKG",
+          "destinationIata": "NRT",
+          "originAirportNameAtTime": "香港国际",
+          "destinationAirportNameAtTime": "东京成田",
+          "departureTerminal": "T1",
+          "arrivalTerminal": "T2",
+          "flightCarrierIata": "HB",
+          "operatingCarrierIata": null,
+          "flightNumber": "HB322",
+          "localDepartureDate": "2025-06-18",
+          "localArrivalDate": "2025-06-18",
+          "displayedDepartureLocal": "11:00",
+          "displayedArrivalLocal": "16:45",
+          "displayedArrivalDayOffset": 0,
+          "departureTimeZone": "Asia/Hong_Kong",
+          "arrivalTimeZone": "Asia/Tokyo",
+          "scheduledDepartureLocal": "11:00",
+          "scheduledArrivalLocal": "16:45",
+          "actualDepartureLocal": null,
+          "actualArrivalLocal": null,
+          "aircraftType": null,
+          "aircraftRegistration": null,
+          "fieldStatus": {
+            "originIata": "mapped_from_source_airport_name",
+            "destinationIata": "mapped_from_source_airport_name",
+            "flightCarrierIata": "documented_flight_designator_prefix",
+            "flightNumber": "documented_history",
+            "localDepartureDate": "documented_history",
+            "localArrivalDate": "corroborated_existing_history_date",
+            "displayedDepartureLocal": "documented_history_time_semantics_unspecified",
+            "displayedArrivalLocal": "documented_history_time_semantics_unspecified",
+            "departureTimeZone": "airport_time_zone_mapping",
+            "arrivalTimeZone": "airport_time_zone_mapping",
+            "scheduledDepartureLocal": "documented_itinerary",
+            "scheduledArrivalLocal": "documented_itinerary",
+            "bookingClass": "documented_itinerary",
+            "completionStatus": "user_confirmation"
+          },
+          "sourceIds": [
+            "umetrip-screenshot-09",
+            "pdf-itinerary-japan-2025",
+            "user-confirmed-pdf-batch-flown"
+          ],
+          "sourceRecords": [
+            {
+              "sourceId": "umetrip-screenshot-09",
+              "cardFromTop": 4,
+              "partial": false,
+              "flightNumberText": "HB322",
+              "carrierText": "大湾区航空",
+              "dateText": "2025-06-18",
+              "datePlacement": "printed_beside_card",
+              "departureAirportText": "香港国际 T1",
+              "arrivalAirportText": "东京成田 T2",
+              "departureTimeText": "11:00",
+              "arrivalTimeText": "16:45",
+              "appSectionText": "已结束",
+              "cardBadgeText": "去点评"
+            }
+          ],
+          "additionalSourceRecords": [
+            {
+              "sourceId": "pdf-itinerary-japan-2025",
+              "page": 2,
+              "locator": "page 2 / HB322",
+              "flightNumberText": "HB322",
+              "dateText": "06-18",
+              "departureTimeText": "11:00",
+              "arrivalTimeText": "16:45",
+              "routeText": "Hong Kong SAR - Tokyo",
+              "scope": "flight_row",
+              "bookingClassText": "T"
+            }
+          ],
+          "bookingClass": "T",
+          "completionStatus": "user_confirmed_flown"
+        }
+      ]
+    },
+    {
+      "id": "umetrip-2023-06-25-hu7713-pek-szx-journey",
+      "kind": "ungrouped_flight",
+      "status": "documented_history",
+      "historyStatus": "ended",
+      "originIata": "PEK",
+      "destinationIata": "SZX",
+      "nonstop": null,
+      "legs": [
+        {
+          "id": "umetrip-2023-06-25-hu7713-pek-szx",
+          "sequence": 1,
+          "originIata": "PEK",
+          "destinationIata": "SZX",
+          "originAirportNameAtTime": "北京首都",
+          "destinationAirportNameAtTime": "深圳宝安",
+          "departureTerminal": "T2",
+          "arrivalTerminal": "T3",
+          "flightCarrierIata": "HU",
+          "operatingCarrierIata": null,
+          "flightNumber": "HU7713",
+          "localDepartureDate": "2023-06-25",
+          "localArrivalDate": "2023-06-26",
+          "displayedDepartureLocal": "20:30",
+          "displayedArrivalLocal": "00:05",
+          "displayedArrivalDayOffset": 1,
+          "departureTimeZone": "Asia/Shanghai",
+          "arrivalTimeZone": "Asia/Shanghai",
+          "scheduledDepartureLocal": null,
+          "scheduledArrivalLocal": null,
+          "actualDepartureLocal": null,
+          "actualArrivalLocal": null,
+          "aircraftType": null,
+          "aircraftRegistration": null,
+          "fieldStatus": {
+            "originIata": "mapped_from_source_airport_name",
+            "destinationIata": "mapped_from_source_airport_name",
+            "flightCarrierIata": "documented_flight_designator_prefix",
+            "flightNumber": "documented_history",
+            "localDepartureDate": "documented_history",
+            "localArrivalDate": "derived_from_explicit_next_day_marker",
+            "displayedDepartureLocal": "documented_history_time_semantics_unspecified",
+            "displayedArrivalLocal": "documented_history_time_semantics_unspecified",
+            "departureTimeZone": "airport_airline_time_zone_mapping",
+            "arrivalTimeZone": "airport_airline_time_zone_mapping"
+          },
+          "sourceIds": [
+            "umetrip-screenshot-09"
+          ],
+          "sourceRecords": [
+            {
+              "sourceId": "umetrip-screenshot-09",
+              "cardFromTop": 5,
+              "partial": false,
+              "flightNumberText": "HU7713",
+              "carrierText": "海南航空",
+              "dateText": "2023-06-25",
+              "datePlacement": "printed_beside_card",
+              "departureAirportText": "北京首都 T2",
+              "arrivalAirportText": "深圳宝安 T3",
+              "departureTimeText": "20:30",
+              "arrivalTimeText": "00:05+1",
+              "appSectionText": "已结束",
+              "cardBadgeText": "去点评"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "research": {
+    "deduplication": {
+      "validCardObservations": 42,
+      "uniqueLegs": 37,
+      "mergedDuplicateObservations": 5,
+      "excludedInvalidRecords": 3,
+      "key": [
+        "localDepartureDate",
+        "flightNumber",
+        "originIata",
+        "destinationIata"
+      ],
+      "note": "跨截图重复保留全部来源引用；同航班号不同日期为不同航段。不可识别的顶部裁切碎片不作为记录。"
+    },
+    "timeInterpretation": "截图本身仅支持 displayed 显示时刻，不区分计划或实际；后续 PDF 或日期覆盖班表交叉核对支持的计划字段另行补充，未获补充的 scheduled 字段仍为 null，全部 actual 字段仍为 null。时区按机场航空时刻惯例映射，乌鲁木齐使用北京时间 Asia/Shanghai；未从截图推定实际飞行时长或延误。",
+    "dateInterpretation": "无左侧日期的后续卡片继承同组日期，共 5 段；到达 +1 仅见 FM898 与 HU7713。未标 +1 的卡片按同日解释，并保留解释状态。",
+    "completionInterpretation": "已结束是来源应用历史分区状态，作为 documented_history 保存，截图本身不证明实际登机。后续 PDF 批次中的 K6929、HB322、HB341、FM898、MU5237 五段获用户明确确认已乘坐，分别记录 completionStatus 和确认来源；其余历史段未套用该确认，全部实际起降仍未知。",
+    "airportInterpretation": "机场代码按截图机场名称映射，保留当时中文名和航站楼。ZHA 的旧湛江机场与湛江吴川使用独立物理机场标识；2025 年暹粒吴哥国际映射为 SAI。暂不填机场坐标。",
+    "sourceDetailsPreserved": [
+      "MU5237 到达广州白云 T3 按截图原样保存。",
+      "K6929 的前两位为航司代码 K6；暹粒吴哥国际后的 I 原样保存，不擅自转换成 T1。",
+      "FM898 的截图 1 底部不完整，完整到达栏由截图 9 核对。"
+    ],
+    "excludedRecords": [
+      {
+        "flightNumber": "CZ3465",
+        "originIata": "SZX",
+        "destinationIata": "CKG",
+        "departureAirportText": "深圳宝安 T3",
+        "arrivalAirportText": "重庆江北 T3",
+        "displayedDepartureLocal": "08:20",
+        "displayedArrivalLocal": "10:30",
+        "badgeText": "已换开",
+        "cardFromTop": 3,
+        "localDepartureDate": null,
+        "status": "excluded_invalid_record",
+        "dateText": "无效",
+        "sourceIds": [
+          "umetrip-screenshot-02"
+        ],
+        "reason": "来源标为无效，不计入正式航段；无效项不继承上方 2017 年日期。"
+      },
+      {
+        "flightNumber": "CZ3153",
+        "originIata": "SZX",
+        "destinationIata": "PEK",
+        "departureAirportText": "深圳宝安 T3",
+        "arrivalAirportText": "北京首都 T2",
+        "displayedDepartureLocal": "13:40",
+        "displayedArrivalLocal": "16:45",
+        "badgeText": "已退票",
+        "cardFromTop": 4,
+        "localDepartureDate": null,
+        "status": "excluded_invalid_record",
+        "dateText": "无效",
+        "sourceIds": [
+          "umetrip-screenshot-02"
+        ],
+        "reason": "来源标为无效，不计入正式航段；无效项不继承上方 2017 年日期。"
+      },
+      {
+        "flightNumber": "ZH9106",
+        "originIata": "PEK",
+        "destinationIata": "SZX",
+        "departureAirportText": "北京首都 T3",
+        "arrivalAirportText": "深圳宝安 T3",
+        "displayedDepartureLocal": "16:55",
+        "displayedArrivalLocal": null,
+        "badgeText": null,
+        "cardFromTop": 5,
+        "limitation": "底部到达栏被导航部分遮挡，未转录为完整到达时刻；右上角徽标不可见。",
+        "localDepartureDate": null,
+        "status": "excluded_invalid_record",
+        "dateText": "无效",
+        "sourceIds": [
+          "umetrip-screenshot-02"
+        ],
+        "reason": "来源标为无效，不计入正式航段；无效项不继承上方 2017 年日期。"
+      }
+    ],
+    "unresolved": [
+      "未获票据或日期覆盖班表交叉核对的历史列表时刻仍不区分计划与实际",
+      "实际起降、最终机型和注册号",
+      "未获本人确认的其他历史航段乘坐情况与完整旅行归属"
+    ],
+    "pdfEnrichment": {
+      "sourceIds": [
+        "pdf-cambodia-2025",
+        "pdf-itinerary-japan-2025",
+        "pdf-bud-ngb-can-2026",
+        "user-confirmed-pdf-batch-flown"
+      ],
+      "note": "本轮 PDF 为既有历史航段追加来源；BUD-CAN 摘要本身仅支持起点和终点计划时刻。后续用户确认航线及执飞方后，日期覆盖的网上班表交叉核对宁波中间计划时刻，见 budNgbCanScheduleCheck；原 displayed 时刻全部保留，实际运行仍未知。"
+    },
+    "budNgbCanScheduleCheck": {
+      "route": [
+        "BUD",
+        "NGB",
+        "CAN"
+      ],
+      "canonicalLegIds": [
+        "umetrip-2026-03-23-fm898-bud-ngb",
+        "umetrip-2026-03-24-mu5237-ngb-can"
+      ],
+      "operatorIataByLeg": [
+        "FM",
+        "MU"
+      ],
+      "operatorInterpretation": "依据用户执飞方说明，结合 FM898 的明确 Shanghai Airlines operated by 班表、MU5237 的 China Eastern 历史计划对应逐段保存。证据为本人说明加公布计划，不声称拥有官方当日执飞日志。",
+      "scheduledConnectionMinutes": 175,
+      "scheduledTotalDurationMinutes": 975,
+      "timeCrosscheck": "FM898 计划 2026-03-23 19:55 至 24 日 13:55，MU5237 计划 24 日 16:50-19:10；宁波间隔 2h55m，两段计划时长 11h + 2h20m，加中转共 16h15m，与原 Booking 摘要总时长一致。",
+      "limitations": "FM898 参考页通过共享号 MU8624 标明 FM898 执飞，仅一个物理航段；MU5237 历史时间取日期覆盖的搜索索引，原页未注明日期的不同版本不应用到 3 月 24 日。未取得两段当日实际起降、注册号或官方运行日志。",
+      "sourceIds": [
+        "user-bud-ngb-can-operator-clarification",
+        "fm898-winter-2026-schedule",
+        "mu5237-march-2026-schedule-index",
+        "pdf-bud-ngb-can-2026"
+      ]
+    }
+  },
+  "sources": [
+    {
+      "id": "umetrip-screenshot-01",
+      "type": "user_supplied_flight_history_screenshot",
+      "recordedOn": "2026-12-01",
+      "file": "assets-src/flight-evidence/umetrip-history-01.png",
+      "originalFileName": "codex-clipboard-40852960-0763-43f6-910c-023de42fa525.png",
+      "sha256": "27f976b9268f5398b45d6ec9d6147e53e8aba26ed1fc0806889637a343768f9a",
+      "accessMethod": "visual_transcription",
+      "scope": "航旅纵横：已结束 → 航班 → 历史行程。卡片号从首个可识别卡片计，顶部不可识别的裁切碎片不编号。"
+    },
+    {
+      "id": "umetrip-screenshot-02",
+      "type": "user_supplied_flight_history_screenshot",
+      "recordedOn": "2026-12-01",
+      "file": "assets-src/flight-evidence/umetrip-history-02.png",
+      "originalFileName": "codex-clipboard-23dade4d-d036-40f5-80d9-2e0f5be6cd13.png",
+      "sha256": "3d107a4548a9cfa38a445eca9855a4b9664a13decf6d1105eaeee189d09c5e58",
+      "accessMethod": "visual_transcription",
+      "scope": "航旅纵横：已结束 → 航班 → 历史行程。卡片号从首个可识别卡片计，顶部不可识别的裁切碎片不编号。"
+    },
+    {
+      "id": "umetrip-screenshot-03",
+      "type": "user_supplied_flight_history_screenshot",
+      "recordedOn": "2026-12-01",
+      "file": "assets-src/flight-evidence/umetrip-history-03.png",
+      "originalFileName": "codex-clipboard-8c9b13b4-2db2-40b5-8516-acc1d6fd78bb.png",
+      "sha256": "233df7fdef4f1c28fdf364ddede4f5e15e4500cc692513878bfce5827b0f35ad",
+      "accessMethod": "visual_transcription",
+      "scope": "航旅纵横：已结束 → 航班 → 历史行程。卡片号从首个可识别卡片计，顶部不可识别的裁切碎片不编号。"
+    },
+    {
+      "id": "umetrip-screenshot-04",
+      "type": "user_supplied_flight_history_screenshot",
+      "recordedOn": "2026-12-01",
+      "file": "assets-src/flight-evidence/umetrip-history-04.png",
+      "originalFileName": "codex-clipboard-a847cc16-413d-45cf-aa51-c14519be4c1b.png",
+      "sha256": "eb73b55ca7ba768ddddb00721f8c386b1ae7d3a2d2de4a065af670c85e22e6cd",
+      "accessMethod": "visual_transcription",
+      "scope": "航旅纵横：已结束 → 航班 → 历史行程。卡片号从首个可识别卡片计，顶部不可识别的裁切碎片不编号。"
+    },
+    {
+      "id": "umetrip-screenshot-05",
+      "type": "user_supplied_flight_history_screenshot",
+      "recordedOn": "2026-12-01",
+      "file": "assets-src/flight-evidence/umetrip-history-05.png",
+      "originalFileName": "codex-clipboard-25bf8df3-c37b-490b-b303-b5cbef70fcff.png",
+      "sha256": "bf88e87588374550ba6678e3b9931e365008c3b19b17926ed17c7b933369d0e4",
+      "accessMethod": "visual_transcription",
+      "scope": "航旅纵横：已结束 → 航班 → 历史行程。卡片号从首个可识别卡片计，顶部不可识别的裁切碎片不编号。"
+    },
+    {
+      "id": "umetrip-screenshot-06",
+      "type": "user_supplied_flight_history_screenshot",
+      "recordedOn": "2026-12-01",
+      "file": "assets-src/flight-evidence/umetrip-history-06.png",
+      "originalFileName": "codex-clipboard-0d6b1de3-58fb-4d5e-96f0-b0e8aa933b74.png",
+      "sha256": "a74be8ec6e8275b3acc9bc02cd3a26efa751c001598f717587f568f0bddd2fe6",
+      "accessMethod": "visual_transcription",
+      "scope": "航旅纵横：已结束 → 航班 → 历史行程。卡片号从首个可识别卡片计，顶部不可识别的裁切碎片不编号。"
+    },
+    {
+      "id": "umetrip-screenshot-07",
+      "type": "user_supplied_flight_history_screenshot",
+      "recordedOn": "2026-12-01",
+      "file": "assets-src/flight-evidence/umetrip-history-07.png",
+      "originalFileName": "codex-clipboard-172556e8-885b-48c6-8534-951446950bd3.png",
+      "sha256": "c745a0b2a3c52c7266efb85ed1041e74786790d262054921b7b1305e24be37f8",
+      "accessMethod": "visual_transcription",
+      "scope": "航旅纵横：已结束 → 航班 → 历史行程。卡片号从首个可识别卡片计，顶部不可识别的裁切碎片不编号。"
+    },
+    {
+      "id": "umetrip-screenshot-08",
+      "type": "user_supplied_flight_history_screenshot",
+      "recordedOn": "2026-12-01",
+      "file": "assets-src/flight-evidence/umetrip-history-08.png",
+      "originalFileName": "codex-clipboard-6679f1c3-140a-4f1f-a194-8e7fbcbb72bb.png",
+      "sha256": "1d8d82993727a874bc84405854d18d05af9fc8393c27b76330179e439109dcf6",
+      "accessMethod": "visual_transcription",
+      "scope": "航旅纵横：已结束 → 航班 → 历史行程。卡片号从首个可识别卡片计，顶部不可识别的裁切碎片不编号。"
+    },
+    {
+      "id": "umetrip-screenshot-09",
+      "type": "user_supplied_flight_history_screenshot",
+      "recordedOn": "2026-12-01",
+      "file": "assets-src/flight-evidence/umetrip-history-09.png",
+      "originalFileName": "codex-clipboard-38adf672-b9f8-43a2-a3d4-b95923770bdd.png",
+      "sha256": "83db5f446dc3fd292aacb598bc57fd2886fab98d871841d0546a50f791c61665",
+      "accessMethod": "visual_transcription",
+      "scope": "航旅纵横：已结束 → 航班 → 历史行程。卡片号从首个可识别卡片计，顶部不可识别的裁切碎片不编号。"
+    },
+    {
+      "id": "sai-official-airport-overview",
+      "type": "official_airport_reference",
+      "url": "https://english.sai-airport.com/jcjj/38953.jhtml",
+      "accessedOn": "2026-12-01",
+      "accessMethod": "web_page_text",
+      "scope": "暹粒吴哥国际机场 IATA 代码 SAI，2023-10-16 投运；支持机场名称与代码映射，不证明用户乘坐。"
+    },
+    {
+      "id": "zhanjiang-airport-relocation-reference",
+      "type": "government_airport_reference",
+      "url": "https://www.gdfao.gd.gov.cn/cov/content/post_878751.html",
+      "accessedOn": "2026-12-01",
+      "accessMethod": "search_index_excerpt",
+      "limitation": "原页抓取超时，仅核对搜索索引摘录。",
+      "scope": "2022-03-24 湛江吴川机场投运；此前截图中的湛江指旧机场，不能套用新机场坐标。"
+    },
+    {
+      "id": "pdf-cambodia-2025",
+      "type": "user_supplied_itinerary_pdf",
+      "recordedOn": "2026-12-01",
+      "originalPath": "D:/OneDrive - Northwestern University/File/History/25Cambodia/Flight.pdf",
+      "originalFileName": "Flight.pdf",
+      "sha256": "896177a51c4c89de7321605edcf79a9b440c92f4f9f3498ff6f82cc4591bceb5",
+      "pageCount": 3,
+      "reviewedPages": [
+        1,
+        2,
+        3
+      ],
+      "accessMethod": "rendered_page_visual_transcription",
+      "limitation": "票据证明所列计划安排，实际起降时间仍未知。原 PDF 保留在用户提供的位置，仅记录路径、哈希及相关页码；不复制个人证件、联系方式、付款和订位凭据进航线字段。"
+    },
+    {
+      "id": "user-confirmed-pdf-batch-flown",
+      "type": "user_confirmation",
+      "recordedOn": "2026-12-01",
+      "question": "这些票据（包括签证资料目录中的行程）是否都实际乘坐过？",
+      "text": "都实际乘坐过",
+      "scope": "仅确认本轮 10 份 PDF 与美国航空邮件中的 24 个航段条目已乘坐（含 7 个已有航段的新来源）；不扩展至其他历史记录，也不确认计划时刻就是实际时刻。"
+    },
+    {
+      "id": "pdf-itinerary-japan-2025",
+      "type": "user_supplied_itinerary_pdf",
+      "recordedOn": "2026-12-01",
+      "originalPath": "D:/OneDrive - Northwestern University/File/History/25JapanVisa/ticket/Flight/Itinerary information2025-05-10.pdf",
+      "originalFileName": "Itinerary information2025-05-10.pdf",
+      "sha256": "b71f202cf6cd750059b38060b45a13994d6fcf1ad15f2280b53caaa9bd37a857",
+      "pageCount": 2,
+      "reviewedPages": [
+        1,
+        2
+      ],
+      "accessMethod": "rendered_page_visual_transcription",
+      "limitation": "票据证明所列计划安排，实际起降时间仍未知。原 PDF 保留在用户提供的位置，仅记录路径、哈希及相关页码；不复制个人证件、联系方式、付款和订位凭据进航线字段。",
+      "scope": "仅采用第 2 页本人票据；第 1 页为其他乘客，不重复导入。机场具体代码沿用已核实的同一历史航段，PDF 只列城市名。"
+    },
+    {
+      "id": "pdf-bud-ngb-can-2026",
+      "type": "user_supplied_itinerary_pdf",
+      "recordedOn": "2026-12-01",
+      "originalPath": "D:/OneDrive - Northwestern University/File/History/26EUVisa/After/BUD-NGB-CAN.pdf",
+      "originalFileName": "BUD-NGB-CAN.pdf",
+      "sha256": "325e8baa9c39e655ed139a52cfb794238ac639feafaccf8a7d0b50722ac577d0",
+      "pageCount": 2,
+      "reviewedPages": [
+        1
+      ],
+      "accessMethod": "pdf_text_and_rendered_page_review",
+      "limitation": "票据证明所列计划安排，实际起降时间仍未知。原 PDF 保留在用户提供的位置，仅记录路径、哈希及相关页码；不复制个人证件、联系方式、付款和订位凭据进航线字段。"
+    },
+    {
+      "id": "user-bud-ngb-can-operator-clarification",
+      "type": "user_clarification",
+      "recordedOn": "2026-12-01",
+      "text": "我的行程是bug-ngb-can，两程都是上海航空/东方航空执飞。你可以查一下飞行计划。",
+      "scope": "结合前文票据、截图和已知 BUD-NGB-CAN 航段，将 bug 理解为布达佩斯 BUD；用户确认两段由上海航空／东方航空体系执飞，逐段代码再结合航班计划对应，不把 bug 录为新机场。"
+    },
+    {
+      "id": "fm898-winter-2026-schedule",
+      "type": "published_schedule_reference",
+      "accessedOn": "2026-12-01",
+      "url": "https://info.flightmapper.net/flight/China_Eastern_MU_8624",
+      "accessMethod": "web_page_text",
+      "scope": "MU8624 为 FM898 的共享号；表列周一／周四 BUD 19:55 → NGB 次日 13:55、11h，波音 787-9，上海航空执飞；有效截至 2026-03-26，覆盖用户周一 2026-03-23 的航班。",
+      "limitation": "第三方公布班表，不是航司当日原始运行日志；共享号只作参考，不增加航段，也不将计划机型当实际机型。"
+    },
+    {
+      "id": "mu5237-march-2026-schedule-index",
+      "type": "published_schedule_reference",
+      "accessedOn": "2026-12-01",
+      "url": "https://info.flightmapper.net/flight/China_Eastern_MU_5237",
+      "accessMethod": "search_index_excerpt",
+      "scope": "搜索索引列 2026-03-21 至 2026-03-28，周二／周三／周五至周日 NGB 16:50 → CAN T3 19:10、2h20m，China Eastern、Airbus A320；覆盖周二 2026-03-24，与原截图一致。",
+      "limitation": "历史区间依据搜索索引摘录。直接打开页面返回未注明适用日期的 17:05-19:15／CAN T1 版本，与索引历史季节表不同；该无日期版本不覆盖本人记录。未取得该日航司原始计划或实际运行日志。"
+    }
+  ]
+}

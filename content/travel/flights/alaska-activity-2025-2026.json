@@ -1,0 +1,346 @@
+{
+  "schemaVersion": 1,
+  "id": "alaska-activity-2025-2026",
+  "kind": "activity_import",
+  "label": {
+    "en": "Alaska Airlines activity, 2025-2026",
+    "zh": "Alaska Airlines 活动记录（2025—2026）"
+  },
+  "updatedOn": "2026-12-01",
+  "dateRange": {
+    "start": "2025-03-24",
+    "end": "2026-06-24",
+    "precision": "day"
+  },
+  "journeys": [
+    {
+      "id": "alaska-activity-2026-06-24-as823-sea-nrt",
+      "kind": "ungrouped_flight",
+      "status": "documented_activity",
+      "originIata": "SEA",
+      "destinationIata": "NRT",
+      "legs": [
+        {
+          "id": "alaska-activity-2026-06-24-as823-sea-nrt-leg-1",
+          "sequence": 1,
+          "originIata": "SEA",
+          "destinationIata": "NRT",
+          "flightCarrierIata": "AS",
+          "operatingCarrierIata": null,
+          "flightNumber": "AS823",
+          "bookingClass": "Q",
+          "localDepartureDate": "2026-06-24",
+          "localArrivalDate": "2026-06-25",
+          "scheduledDepartureLocal": "13:30",
+          "scheduledArrivalLocal": "16:00",
+          "actualDepartureLocal": null,
+          "actualArrivalLocal": null,
+          "aircraftType": null,
+          "aircraftRegistration": null,
+          "fieldStatus": {
+            "originIata": "documented_activity",
+            "destinationIata": "documented_activity",
+            "flightCarrierIata": "documented_flight_designator_prefix",
+            "flightNumber": "documented_activity",
+            "bookingClass": "documented_itinerary",
+            "localDepartureDate": "user_confirmed_source_date",
+            "scheduledDepartureLocal": "documented_itinerary",
+            "scheduledArrivalLocal": "documented_itinerary",
+            "cabin": "documented_itinerary",
+            "operatingCarrierNameAtBooking": "documented_operated_by_text",
+            "localArrivalDate": "corroborated_user_confirmed_flight_date",
+            "departureTimeZone": "airport_time_zone_mapping",
+            "arrivalTimeZone": "airport_time_zone_mapping",
+            "completionStatus": "user_confirmation"
+          },
+          "sourceIds": [
+            "alaska-activity-excerpt",
+            "user-confirmed-alaska-flight-dates",
+            "pdf-japan-2026",
+            "user-confirmed-pdf-batch-flown"
+          ],
+          "sourceRecord": {
+            "sourceId": "alaska-activity-excerpt",
+            "rowNumber": 1,
+            "dateText": "06/24/2026",
+            "description": "Alaska Airlines SEA-NRT AS823 Q",
+            "activityStatusText": "Credited",
+            "unlabeledNumericCells": [
+              "4769",
+              "1193",
+              "5962",
+              "4769"
+            ]
+          },
+          "additionalSourceRecords": [
+            {
+              "sourceId": "pdf-japan-2026",
+              "page": 2,
+              "locator": "page 2 / AS823",
+              "flightNumberText": "AS823",
+              "dateText": "Wed, Jun 24 → Thu, Jun 25 +1 day",
+              "departureTimeText": "13:30",
+              "arrivalTimeText": "16:00",
+              "routeText": "SEA → NRT",
+              "scope": "flight_row",
+              "operatedByText": "Alaska As Hawaiian Airlines",
+              "serviceText": "Main (Q)",
+              "bookingClassText": "Q"
+            }
+          ],
+          "cabin": "economy",
+          "operatingCarrierNameAtBooking": "Alaska As Hawaiian Airlines",
+          "departureTimeZone": "America/Los_Angeles",
+          "arrivalTimeZone": "Asia/Tokyo",
+          "completionStatus": "user_confirmed_flown"
+        }
+      ]
+    },
+    {
+      "id": "alaska-activity-2026-06-24-as587-ord-sea",
+      "kind": "ungrouped_flight",
+      "status": "documented_activity",
+      "originIata": "ORD",
+      "destinationIata": "SEA",
+      "legs": [
+        {
+          "id": "alaska-activity-2026-06-24-as587-ord-sea-leg-1",
+          "sequence": 1,
+          "originIata": "ORD",
+          "destinationIata": "SEA",
+          "flightCarrierIata": "AS",
+          "operatingCarrierIata": "AS",
+          "flightNumber": "AS587",
+          "bookingClass": "S",
+          "localDepartureDate": "2026-06-24",
+          "localArrivalDate": "2026-06-24",
+          "scheduledDepartureLocal": "08:02",
+          "scheduledArrivalLocal": "10:40",
+          "actualDepartureLocal": null,
+          "actualArrivalLocal": null,
+          "aircraftType": null,
+          "aircraftRegistration": null,
+          "fieldStatus": {
+            "originIata": "documented_activity",
+            "destinationIata": "documented_activity",
+            "flightCarrierIata": "documented_flight_designator_prefix",
+            "flightNumber": "documented_activity",
+            "bookingClass": "documented_itinerary",
+            "localDepartureDate": "user_confirmed_source_date",
+            "scheduledDepartureLocal": "documented_itinerary",
+            "scheduledArrivalLocal": "documented_itinerary",
+            "cabin": "documented_itinerary",
+            "operatingCarrierIata": "mapped_from_explicit_operated_by_airline",
+            "operatingCarrierNameAtBooking": "documented_operated_by_text",
+            "localArrivalDate": "corroborated_user_confirmed_flight_date",
+            "departureTimeZone": "airport_time_zone_mapping",
+            "arrivalTimeZone": "airport_time_zone_mapping",
+            "completionStatus": "user_confirmation"
+          },
+          "sourceIds": [
+            "alaska-activity-excerpt",
+            "user-confirmed-alaska-flight-dates",
+            "pdf-japan-2026",
+            "user-confirmed-pdf-batch-flown"
+          ],
+          "sourceRecord": {
+            "sourceId": "alaska-activity-excerpt",
+            "rowNumber": 2,
+            "dateText": "06/24/2026",
+            "description": "Alaska Airlines ORD-SEA AS587 S",
+            "activityStatusText": "Credited",
+            "unlabeledNumericCells": [
+              "1720",
+              "430",
+              "2150",
+              "1720"
+            ]
+          },
+          "additionalSourceRecords": [
+            {
+              "sourceId": "pdf-japan-2026",
+              "page": 1,
+              "locator": "page 1 / AS587",
+              "flightNumberText": "AS587",
+              "dateText": "Wed, Jun 24",
+              "departureTimeText": "08:02",
+              "arrivalTimeText": "10:40",
+              "routeText": "ORD → SEA",
+              "scope": "flight_row",
+              "operatedByText": "Alaska",
+              "serviceText": "Main (S)",
+              "bookingClassText": "S"
+            }
+          ],
+          "cabin": "economy",
+          "operatingCarrierNameAtBooking": "Alaska",
+          "departureTimeZone": "America/Chicago",
+          "arrivalTimeZone": "America/Los_Angeles",
+          "completionStatus": "user_confirmed_flown"
+        }
+      ]
+    },
+    {
+      "id": "alaska-activity-2025-03-24-as123-ord-anc",
+      "kind": "ungrouped_flight",
+      "status": "documented_activity",
+      "originIata": "ORD",
+      "destinationIata": "ANC",
+      "legs": [
+        {
+          "id": "alaska-activity-2025-03-24-as123-ord-anc-leg-1",
+          "sequence": 1,
+          "originIata": "ORD",
+          "destinationIata": "ANC",
+          "flightCarrierIata": "AS",
+          "operatingCarrierIata": null,
+          "flightNumber": "AS123",
+          "bookingClass": "X",
+          "localDepartureDate": "2025-03-24",
+          "localArrivalDate": "2025-03-24",
+          "scheduledDepartureLocal": "09:00",
+          "scheduledArrivalLocal": "12:55",
+          "scheduledDurationMinutes": 415,
+          "departureTimeZone": "America/Chicago",
+          "arrivalTimeZone": "America/Anchorage",
+          "actualDepartureLocal": null,
+          "actualArrivalLocal": null,
+          "aircraftType": null,
+          "aircraftRegistration": null,
+          "fieldStatus": {
+            "originIata": "documented_activity",
+            "destinationIata": "documented_activity",
+            "flightCarrierIata": "documented_flight_designator_prefix",
+            "flightNumber": "documented_activity",
+            "bookingClass": "interpreted_activity_description_suffix",
+            "localDepartureDate": "user_confirmed_source_date",
+            "scheduledDepartureLocal": "user_confirmed_calendar_local_scheduled_departure",
+            "scheduledDurationMinutes": "interpreted_calendar_event_duration",
+            "scheduledArrivalLocal": "derived_from_confirmed_departure_calendar_duration_and_time_zones",
+            "localArrivalDate": "derived_from_confirmed_departure_calendar_duration_and_time_zones",
+            "departureTimeZone": "user_confirmed_origin_time_zone",
+            "arrivalTimeZone": "airport_time_zone_mapping"
+          },
+          "sourceIds": [
+            "alaska-activity-excerpt",
+            "user-confirmed-alaska-flight-dates",
+            "as123-outlook-calendar-excerpt",
+            "user-confirmed-as123-departure-time"
+          ],
+          "sourceRecord": {
+            "sourceId": "alaska-activity-excerpt",
+            "rowNumber": 3,
+            "dateText": "03/24/2025",
+            "description": "Alaska Airlines ORD-ANC AS123 X",
+            "activityStatusText": "Credited",
+            "unlabeledNumericCells": [
+              "854",
+              "0",
+              "854",
+              "854"
+            ]
+          },
+          "additionalSourceRecords": [
+            {
+              "sourceId": "as123-outlook-calendar-excerpt",
+              "dateText": "2025年3月24日",
+              "titleText": "ORD ➤ ANC Alaska Flight 123",
+              "locationText": "O'Hare Airport",
+              "startTimeText": "9:00",
+              "durationText": "6 小时 55 分钟",
+              "arrivalTimeText": null
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "research": {
+    "dateInterpretation": "用户已确认活动日期是当地起飞日期；日本行程 PDF 进一步给出 AS587 同日到达、AS823 次日 2026-06-25 到达，已据票面更新。AS123 到达日仍由此前日历线索推算。",
+    "carrierInterpretation": "来源描述 Alaska Airlines 与 AS 航班号均保留；flightCarrierIata 只记录前缀，不据品牌或编号推断实际执飞航司。AS123 与现有 UA123 的航司、方向和日期不同，不合并。",
+    "bookingClassInterpretation": "航班号后的 Q、S、X 按活动描述后缀解释为订座等级，同时保留原文；不据此推断舱等、票价、兑换或升级情况。",
+    "numericColumnsInterpretation": "摘录没有数值列名，四列仅以字符串保存在 sourceRecord.unlabeledNumericCells 和原文中，不作为实际飞行距离、时长、价格或积分类别；零值也不用于过滤航段。",
+    "groupingInterpretation": "日本行程 PDF 明确 ORD-SEA-NRT 为同一预订中的一站行程，计划西雅图中转 2h50m。原活动航段的 ID 与归档位置保留，相关联程线索和来源相连，不在新批次复制航段。AS123 与既有 UA123 未自动归为同一旅行。",
+    "as123CalendarEnrichment": {
+      "matchingInterpretation": "日历摘录的日期、Alaska Flight 123、ORD-ANC 与已有活动记录一致，合并为同一航段的新来源，不增加航段或改变原活动记录状态。",
+      "departureInterpretation": "用户明确确认日历 09:00 为芝加哥当地计划起飞时间，保存为 scheduledDepartureLocal，时区 America/Chicago。",
+      "durationInterpretation": "日历显示 6 小时 55 分钟，解释为计划行程时长 415 分钟；不是实际飞行时长。",
+      "arrivalDerivation": "2025-03-24 09:00 America/Chicago 换算 UTC 为 14:00，加 415 分钟得 UTC 20:55，再换算为 America/Anchorage 当日 12:55。日历没有直接给到达时间，因此当地到达日期和时刻均标为推算，不标为原文核实。",
+      "sourceIds": [
+        "as123-outlook-calendar-excerpt",
+        "user-confirmed-as123-departure-time"
+      ]
+    },
+    "unresolved": [
+      "实际起降时刻、机型与注册号；AS123 推算到达时刻待直接来源确认",
+      "AS823 原文执飞方的精确代码；AS123 实际执飞航司",
+      "其他旅行归属及无列名数值的原始字段定义"
+    ],
+    "pdfEnrichment": {
+      "sourceIds": [
+        "pdf-japan-2026",
+        "user-confirmed-pdf-batch-flown"
+      ],
+      "note": "AS587 计划 08:02-10:40，明确 Operated by Alaska；AS823 计划 13:30 至次日 16:00，原文 Operated by Alaska As Hawaiian Airlines，保留原文但代码未知；两段 Main (S/Q)，不能因升级候补列表而当作升舱。两段本人已确认乘坐，实际起降未知。"
+    }
+  },
+  "sources": [
+    {
+      "id": "alaska-activity-excerpt",
+      "type": "user_supplied_activity_excerpt",
+      "recordedOn": "2026-12-01",
+      "accessMethod": "transcribed_user_message",
+      "text": "06/24/2026 | Alaska Airlines SEA-NRT AS823 Q | Credited | 4769 | 1193 | 5962 | 4769\n06/24/2026 | Alaska Airlines ORD-SEA AS587 S | Credited | 1720 | 430 | 2150 | 1720\n03/24/2025 | Alaska Airlines ORD-ANC AS123 X | Credited | 854 | 0 | 854 | 854",
+      "limitation": "仅有三行活动摘录，没有列名、所属积分计划名称或原始文件；不假定来自 Alaska 自身的账户系统。"
+    },
+    {
+      "id": "user-confirmed-alaska-flight-dates",
+      "type": "user_confirmation",
+      "recordedOn": "2026-12-01",
+      "question": "这三条 Alaska 记录最左边的日期，也都是当地起飞日期吗？",
+      "text": "是，都是起飞日期",
+      "scope": "确认本次三行摘录日期可用于 localDepartureDate。"
+    },
+    {
+      "id": "as123-outlook-calendar-excerpt",
+      "type": "user_supplied_calendar_excerpt",
+      "recordedOn": "2026-12-01",
+      "accessMethod": "transcribed_user_message",
+      "text": "2025年3月24日\n9:00\n6 小时 55 分钟\nORD ➤ ANC Alaska Flight 123\nO'Hare Airport",
+      "url": "https://outlook.com/calendar/item/AQMkADAwATNiZmYAZC0zNmI1LTBmYjMtMDACLTAwCgBGAAADjxX3x545ikaBU2PqvWTkWwcAKbw4WVq19EWYnG22jq6kUgAAAgENAAAAKbw4WVq19EWYnG22jq6kUgAD22HYxAAAAA==",
+      "limitation": "只依据用户贴出的日历摘录，未访问个人 Outlook 日历；原文未列到达时间、实际运行时间或执飞航司。"
+    },
+    {
+      "id": "user-confirmed-as123-departure-time",
+      "type": "user_confirmation",
+      "recordedOn": "2026-12-01",
+      "question": "日历中的 09:00 是芝加哥当地的计划起飞时间吗？",
+      "text": "是，芝加哥当地 09:00",
+      "scope": "确认 AS123 的日历开始时刻为芝加哥当地计划起飞时间，不是实际起飞时间；不直接确认推算到达时间。"
+    },
+    {
+      "id": "pdf-japan-2026",
+      "type": "user_supplied_itinerary_pdf",
+      "recordedOn": "2026-12-01",
+      "originalPath": "D:/OneDrive - Northwestern University/File/History/26JapanVisa/Tickets&Acco/Flight.pdf",
+      "originalFileName": "Flight.pdf",
+      "sha256": "ef0f895a4dcf0f1582255a40cbc0b68e45ec61857e71fd15cc25e72522fe1b1c",
+      "pageCount": 4,
+      "reviewedPages": [
+        1,
+        2
+      ],
+      "accessMethod": "pdf_text_and_rendered_page_review",
+      "limitation": "票据证明所列计划安排，实际起降时间仍未知。原 PDF 保留在用户提供的位置，仅记录路径、哈希及相关页码；不复制个人证件、联系方式、付款和订位凭据进航线字段。",
+      "scope": "行程表只列月日与星期；两段 Alaska 日期沿用用户已确认的 2026-06-24，同一预订中的 CX543 据此解释为 2026-07-02，星期一致。"
+    },
+    {
+      "id": "user-confirmed-pdf-batch-flown",
+      "type": "user_confirmation",
+      "recordedOn": "2026-12-01",
+      "question": "这些票据（包括签证资料目录中的行程）是否都实际乘坐过？",
+      "text": "都实际乘坐过",
+      "scope": "仅确认本轮 10 份 PDF 与美国航空邮件中的 24 个航段条目已乘坐（含 7 个已有航段的新来源）；不扩展至其他历史记录，也不确认计划时刻就是实际时刻。"
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "id": "cairo-aswan-2026",
+  "kind": "trip",
+  "label": {
+    "en": "Cairo-Aswan, November 2026",
+    "zh": "2026 年 11 月开罗—阿斯旺"
+  },
+  "updatedOn": "2026-12-01",
+  "date": {
+    "year": 2026,
+    "precision": "day",
+    "departureLocalDate": "2026-11-20",
+    "returnLocalDate": null,
+    "sourceIds": ["sm135-cairo-aswan-booking-image"]
+  },
+  "journeys": [
+    {
+      "id": "provided-leg",
+      "kind": "ungrouped_flight",
+      "originIata": "CAI",
+      "destinationIata": "ASW",
+      "status": "documented_itinerary",
+      "nonstop": null,
+      "legs": [
+        {
+          "id": "cairo-aswan-2026-sm135-leg-1",
+          "sequence": 1,
+          "originIata": "CAI",
+          "destinationIata": "ASW",
+          "flightCarrierIata": "SM",
+          "operatingCarrierIata": null,
+          "flightNumber": "SM135",
+          "localDepartureDate": "2026-11-20",
+          "localArrivalDate": "2026-11-20",
+          "scheduledDepartureLocal": "18:20",
+          "scheduledArrivalLocal": "19:40",
+          "scheduledLastBoardingLocal": "17:50",
+          "departureTimeZone": "Africa/Cairo",
+          "arrivalTimeZone": "Africa/Cairo",
+          "actualDepartureLocal": null,
+          "actualArrivalLocal": null,
+          "aircraftType": null,
+          "aircraftRegistration": null,
+          "fieldStatus": {
+            "originIata": "mapped_from_source_airport_name",
+            "destinationIata": "mapped_from_source_airport_name",
+            "flightCarrierIata": "documented_flight_designator_prefix",
+            "flightNumber": "documented_itinerary",
+            "localDepartureDate": "documented_itinerary",
+            "localArrivalDate": "documented_itinerary",
+            "scheduledDepartureLocal": "documented_itinerary",
+            "scheduledArrivalLocal": "documented_itinerary",
+            "scheduledLastBoardingLocal": "documented_last_boarding_time",
+            "departureTimeZone": "airport_time_zone_mapping",
+            "arrivalTimeZone": "airport_time_zone_mapping"
+          },
+          "sourceIds": ["sm135-cairo-aswan-booking-image"],
+          "sourceRecord": {
+            "sourceId": "sm135-cairo-aswan-booking-image",
+            "flightNumberText": "SM135 -",
+            "departureAirportText": "CAIRO INTL",
+            "arrivalAirportText": "ASWAN INTERNATIONAL",
+            "departureText": "20/11/2026 - 18:20",
+            "arrivalText": "20/11/2026 - 19:40",
+            "lastBoardingTimeLabel": "Last Boarding Time:",
+            "lastBoardingTimeText": "17:50"
+          }
+        }
+      ]
+    }
+  ],
+  "research": {
+    "dateInterpretation": "两端明确打印 20/11/2026，按 DD/MM/YYYY 解析为 2026-11-20，当地同日出发和到达。截图中的日期属于航段安排，不是付款或开票日期。",
+    "timeInterpretation": "Booking Details 中时刻按机场当地计划时间保存，两地均使用 Africa/Cairo。17:50 明确标为 Last Boarding Time，单独保存 scheduledLastBoardingLocal；计划起飞为 18:20，不能混用。原图未打印飞行时长，未当作来源直接给出的时长字段。",
+    "carrierInterpretation": "SM 仅取自截图航班号前缀，截图没有单独提供明确执飞方，operatingCarrierIata 保持未知。",
+    "completionInterpretation": "作为用户提供的历史预订凭据保存；没有将上一批 PDF 的乘坐确认扩展到这张新截图，也没有以日期已过去来推定实际登机或运行状态。实际时刻仍未知。",
+    "groupingInterpretation": "此段独立保存，不凭同在埃及或日期邻近自动并入既有 CAI-ORD 往返所在旅行。",
+    "unresolved": ["实际起降时刻、最终乘坐及运行状态", "实际执飞航司、机型、注册号、航站楼及订座等级"]
+  },
+  "sources": [
+    {
+      "id": "sm135-cairo-aswan-booking-image",
+      "type": "user_supplied_itinerary_screenshot",
+      "recordedOn": "2026-12-01",
+      "file": "assets-src/flight-evidence/2026-cairo-aswan-sm135-booking.png",
+      "originalFileName": "codex-clipboard-7f8fdd88-6a32-46db-bc7c-c8755beb209c.png",
+      "sha256": "0788c4fd8f65e7756f4cff02841589869f7844486660a1aebe51ab9b4f4b69ee",
+      "accessMethod": "visual_transcription",
+      "finding": "Booking Details：SM135，CAIRO INTL → ASWAN INTERNATIONAL，20/11/2026 18:20-19:40；Last Boarding Time 17:50。",
+      "limitation": "预订截图未给实际运行、明确执飞航司、机型或注册号。原图无修改保留，不放入 public；订位码未转录到航线字段。"
+    }
+  ]
+}

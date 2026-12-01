@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 1,
+  "id": "chicago-paris-2024",
+  "kind": "trip",
+  "label": {
+    "en": "Chicago-Paris round trip, March 2024",
+    "zh": "2024 年 3 月芝加哥—巴黎往返"
+  },
+  "updatedOn": "2026-12-01",
+  "date": {
+    "year": 2024,
+    "precision": "day",
+    "departureLocalDate": "2024-03-13",
+    "returnLocalDate": "2024-03-25",
+    "sourceIds": ["delta-chicago-paris-itinerary-excerpt"]
+  },
+  "journeys": [
+    {
+      "id": "outbound",
+      "originIata": "ORD",
+      "destinationIata": "CDG",
+      "status": "documented_itinerary",
+      "nonstop": null,
+      "legs": [
+        {
+          "id": "chicago-paris-2024-outbound-1",
+          "sequence": 1,
+          "originIata": "ORD",
+          "destinationIata": "CDG",
+          "flightCarrierIata": "DL",
+          "operatingCarrierIata": null,
+          "flightNumber": "DL8417",
+          "localDepartureDate": "2024-03-13",
+          "localArrivalDate": "2024-03-14",
+          "scheduledDepartureLocal": "18:30",
+          "scheduledArrivalLocal": "08:25",
+          "departureTimeZone": "America/Chicago",
+          "arrivalTimeZone": "Europe/Paris",
+          "actualDepartureLocal": null,
+          "actualArrivalLocal": null,
+          "aircraftType": null,
+          "aircraftRegistration": null,
+          "cabin": "economy",
+          "bookingClass": "E",
+          "fieldStatus": {
+            "originIata": "mapped_from_source_airport_name",
+            "destinationIata": "mapped_from_source_airport_name",
+            "flightCarrierIata": "mapped_from_documented_airline_name",
+            "flightNumber": "documented_number_with_normalized_carrier_prefix",
+            "localDepartureDate": "documented_month_day_with_user_supplied_year",
+            "localArrivalDate": "documented_month_day_with_user_supplied_year",
+            "scheduledDepartureLocal": "documented_itinerary",
+            "scheduledArrivalLocal": "documented_itinerary",
+            "departureTimeZone": "airport_time_zone_mapping",
+            "arrivalTimeZone": "airport_time_zone_mapping",
+            "cabin": "documented_itinerary",
+            "bookingClass": "documented_itinerary"
+          },
+          "sourceIds": ["delta-chicago-paris-itinerary-excerpt"],
+          "sourceRecord": {
+            "sourceId": "delta-chicago-paris-itinerary-excerpt",
+            "dateText": "Wed, 13MAR",
+            "flightNumberText": "DELTA 8417*",
+            "serviceText": "Economy Light (E)",
+            "departureAirportText": "CHICAGO-OHARE",
+            "departureTimeText": "6:30pm",
+            "arrivalAirportText": "PARIS-DEGAULLE",
+            "arrivalTimeText": "8:25am",
+            "arrivalDateText": "**Thu 14MAR"
+          }
+        }
+      ]
+    },
+    {
+      "id": "return",
+      "originIata": "CDG",
+      "destinationIata": "ORD",
+      "status": "documented_itinerary",
+      "nonstop": null,
+      "legs": [
+        {
+          "id": "chicago-paris-2024-return-1",
+          "sequence": 1,
+          "originIata": "CDG",
+          "destinationIata": "ORD",
+          "flightCarrierIata": "DL",
+          "operatingCarrierIata": null,
+          "flightNumber": "DL8494",
+          "localDepartureDate": "2024-03-25",
+          "localArrivalDate": "2024-03-25",
+          "scheduledDepartureLocal": "13:10",
+          "scheduledArrivalLocal": "16:20",
+          "departureTimeZone": "Europe/Paris",
+          "arrivalTimeZone": "America/Chicago",
+          "actualDepartureLocal": null,
+          "actualArrivalLocal": null,
+          "aircraftType": null,
+          "aircraftRegistration": null,
+          "cabin": "economy",
+          "bookingClass": "E",
+          "fieldStatus": {
+            "originIata": "mapped_from_source_airport_name",
+            "destinationIata": "mapped_from_source_airport_name",
+            "flightCarrierIata": "mapped_from_documented_airline_name",
+            "flightNumber": "documented_number_with_normalized_carrier_prefix",
+            "localDepartureDate": "documented_month_day_with_user_supplied_year",
+            "localArrivalDate": "interpreted_same_day_without_next_day_marker",
+            "scheduledDepartureLocal": "documented_itinerary",
+            "scheduledArrivalLocal": "documented_itinerary",
+            "departureTimeZone": "airport_time_zone_mapping",
+            "arrivalTimeZone": "airport_time_zone_mapping",
+            "cabin": "documented_itinerary",
+            "bookingClass": "documented_itinerary"
+          },
+          "sourceIds": ["delta-chicago-paris-itinerary-excerpt"],
+          "sourceRecord": {
+            "sourceId": "delta-chicago-paris-itinerary-excerpt",
+            "dateText": "Mon, 25MAR",
+            "flightNumberText": "DELTA 8494*",
+            "serviceText": "Economy Light (E)",
+            "departureAirportText": "PARIS-DEGAULLE",
+            "departureTimeText": "1:10pm",
+            "arrivalAirportText": "CHICAGO-OHARE",
+            "arrivalTimeText": "4:20pm",
+            "arrivalDateText": null
+          }
+        }
+      ]
+    }
+  ],
+  "research": {
+    "dateInterpretation": "年份由用户明确提供为 2024；3 月 13 日、14 日和 25 日分别为周三、周四和周一，与摘录星期相符。去程明确次日 14MAR 到达；回程没有次日标记，按 25MAR 同日到达解释。",
+    "timeInterpretation": "按行程单惯例保存为各机场当地计划时刻。时区使用 America/Chicago 与 Europe/Paris，按具体日期处理夏令时，不硬编码全年时差；实际起降时刻未知。摘录未提供时长，未将钟面差写成飞行时长。",
+    "carrierInterpretation": "DELTA 规范化为 DL，保留原文带星号的 8417* 与 8494*；摘录没有提供星号脚注、实际执飞航司或实际执飞航班号，不推定承运人，也不把潜在共享代码另计为额外航段。",
+    "completionInterpretation": "作为用户提供的历史行程单保存；未据此补写最终登机、改签或实际运行状态。",
+    "unresolved": ["航班号星号对应的脚注、实际执飞航司及执飞航班号", "实际起降时间、机型及注册号", "是否另有未提供的经停说明及最终运行状态"]
+  },
+  "sources": [
+    {
+      "id": "delta-chicago-paris-itinerary-excerpt",
+      "type": "user_supplied_itinerary_excerpt",
+      "recordedOn": "2026-12-01",
+      "userYearText": "2024年：",
+      "text": "Wed, 13MAR | DEPART | ARRIVE\nDELTA 8417* / Economy Light (E) | CHICAGO-OHARE 6:30pm | PARIS-DEGAULLE 8:25am **Thu 14MAR\nMon, 25MAR | DEPART | ARRIVE\nDELTA 8494* / Economy Light (E) | PARIS-DEGAULLE 1:10pm | CHICAGO-OHARE 4:20pm",
+      "accessMethod": "transcribed_user_message",
+      "limitation": "用户贴出的行程表未附星号脚注、时区、显示时长、实际执飞信息或最终运行记录；未提供独立原始文件。"
+    }
+  ]
+}

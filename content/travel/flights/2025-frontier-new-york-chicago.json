@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "id": "frontier-new-york-chicago-2025",
+  "kind": "trip",
+  "label": {
+    "en": "New York-Chicago, November 2025",
+    "zh": "2025 年 11 月纽约—芝加哥"
+  },
+  "updatedOn": "2026-12-01",
+  "date": {
+    "year": 2025,
+    "precision": "day",
+    "departureLocalDate": "2025-11-04",
+    "returnLocalDate": null,
+    "sourceIds": ["frontier-itinerary-excerpt", "user-frontier-date-confirmation"]
+  },
+  "journeys": [
+    {
+      "id": "provided-leg",
+      "kind": "ungrouped_flight",
+      "originIata": "JFK",
+      "destinationIata": "ORD",
+      "status": "documented_itinerary",
+      "nonstop": null,
+      "legs": [
+        {
+          "id": "frontier-2025-11-04-jfk-ord-1043",
+          "sequence": 1,
+          "originIata": "JFK",
+          "destinationIata": "ORD",
+          "flightCarrierIata": "F9",
+          "operatingCarrierIata": null,
+          "flightNumber": "F91043",
+          "localDepartureDate": "2025-11-04",
+          "localArrivalDate": "2025-11-04",
+          "scheduledDepartureLocal": "11:00",
+          "scheduledArrivalLocal": "12:45",
+          "scheduledDurationMinutes": 165,
+          "departureTimeZone": "America/New_York",
+          "arrivalTimeZone": "America/Chicago",
+          "actualDepartureLocal": null,
+          "actualArrivalLocal": null,
+          "aircraftType": null,
+          "aircraftRegistration": null,
+          "fieldStatus": {
+            "originIata": "documented_itinerary",
+            "destinationIata": "documented_itinerary",
+            "flightCarrierIata": "inferred_from_email_brand",
+            "flightNumber": "documented_number_with_inferred_carrier_prefix",
+            "localDepartureDate": "user_confirmed_source_date",
+            "localArrivalDate": "documented_itinerary_with_confirmed_date_format",
+            "scheduledDepartureLocal": "documented_itinerary",
+            "scheduledArrivalLocal": "documented_itinerary",
+            "scheduledDurationMinutes": "documented_itinerary",
+            "departureTimeZone": "airport_time_zone_mapping",
+            "arrivalTimeZone": "airport_time_zone_mapping"
+          },
+          "sourceIds": ["frontier-itinerary-excerpt", "user-frontier-date-confirmation"],
+          "sourceRecord": {
+            "sourceId": "frontier-itinerary-excerpt",
+            "flightNumberText": "Departing FLIGHT 1043",
+            "routeText": "New York (JFK) to Chicago (ORD)",
+            "departureText": "11/04/2025 11:00 AM",
+            "arrivalText": "11/04/2025 12:45 PM",
+            "durationText": "2 hr 45 min"
+          }
+        }
+      ]
+    }
+  ],
+  "research": {
+    "dateInterpretation": "原文为 11/04/2025，用户明确确认是 2025 年 11 月 4 日，按 MM/DD/YYYY 解析。",
+    "timeInterpretation": "按行程单惯例将时刻解释为各机场当地计划时刻；JFK 使用 America/New_York，ORD 使用 America/Chicago。当地钟面差为 1h45m，加上一小时时区差，正好等于原文 2h45m。原文没有明确写时区，也没有实际运行时刻。",
+    "carrierInterpretation": "邮件摘录的资源来自 emails.flyfrontier.com，据此识别 Frontier，补充 IATA 前缀 F9；原始正文只给数字航班号 1043，实际执飞航司保持未知。",
+    "completionInterpretation": "作为用户提供的历史行程单记录保存，未将邮件计划安排认定为当日实际起降或最终乘坐状态。",
+    "unresolved": ["实际起降时间及最终乘坐状态", "实际执飞航司、机型及注册号", "所属完整旅行与其他航段的关系、是否明确标注直飞"]
+  },
+  "sources": [
+    {
+      "id": "frontier-itinerary-excerpt",
+      "type": "user_supplied_itinerary_excerpt",
+      "recordedOn": "2026-12-01",
+      "text": "Departing FLIGHT 1043\nNew York (JFK) to Chicago (ORD)\nDepart: 11/04/2025 11:00 AM | Arrive: 11/04/2025 12:45 PM\nJourney Duration: 2 hr 45 min",
+      "brandEvidenceUrl": "https://emails.flyfrontier.com/assets/responsysimages/content/frontiera/circle_ORD.png",
+      "limitation": "原文未写出航司 IATA 代码、实际执飞航司、时区、机型或实际运行状态；品牌依据来自用户贴出的资源链接，没有另外查询历史航班日志。"
+    },
+    {
+      "id": "user-frontier-date-confirmation",
+      "type": "user_confirmation",
+      "recordedOn": "2026-12-01",
+      "text": "对，是11月4日",
+      "scope": "确认邮件中的 11/04/2025 是 2025-11-04，而非 2025-04-11。"
+    }
+  ]
+}

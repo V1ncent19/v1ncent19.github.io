@@ -1,0 +1,569 @@
+{
+  "schemaVersion": 1,
+  "id": "europe-2014-summer",
+  "label": {
+    "en": "Europe with family, summer 2014",
+    "zh": "2014 年暑假欧洲家庭旅行"
+  },
+  "updatedOn": "2026-12-01",
+  "travelStyle": {
+    "value": "independent",
+    "status": "self_reported",
+    "sourceIds": [
+      "memory-independent-and-return-hypothesis"
+    ]
+  },
+  "date": {
+    "year": 2014,
+    "period": "summer_holiday",
+    "precision": "season",
+    "departureLocalDate": null,
+    "returnLocalDate": null,
+    "sourceIds": [
+      "memory-initial"
+    ]
+  },
+  "journeys": [
+    {
+      "id": "outbound",
+      "originCity": "Hong Kong",
+      "destinationCity": "Paris",
+      "status": "accepted_reconstruction",
+      "acceptedBy": "user",
+      "acceptanceSourceId": "memory-acceptance",
+      "layover": {
+        "airportIata": "SVO",
+        "recalledDurationMinutes": 240,
+        "approximate": true,
+        "sourceIds": [
+          "memory-initial"
+        ],
+        "researchNote": "参考时刻组合的转机间隔约 3 小时 25 分至 3 小时 30 分，与四小时记忆接近但不完全一致；不据此生成实际到达或起飞时间。"
+      },
+      "legs": [
+        {
+          "id": "europe-2014-outbound-1",
+          "sequence": 1,
+          "originIata": "HKG",
+          "destinationIata": "SVO",
+          "operatingCarrierIata": "SU",
+          "flightNumber": "SU213",
+          "localDepartureDate": null,
+          "scheduledDepartureLocal": null,
+          "scheduledArrivalLocal": null,
+          "actualDepartureLocal": null,
+          "actualArrivalLocal": null,
+          "aircraftType": null,
+          "aircraftRegistration": null,
+          "fieldStatus": {
+            "originIata": "self_reported",
+            "destinationIata": "accepted_reconstruction",
+            "operatingCarrierIata": "self_reported",
+            "flightNumber": "accepted_reconstruction"
+          },
+          "sourceIds": [
+            "memory-initial",
+            "memory-acceptance",
+            "artisan-2014",
+            "traveler-su213-2014"
+          ]
+        },
+        {
+          "id": "europe-2014-outbound-2",
+          "sequence": 2,
+          "originIata": "SVO",
+          "destinationIata": "CDG",
+          "operatingCarrierIata": "SU",
+          "flightNumber": "SU2460",
+          "localDepartureDate": null,
+          "scheduledDepartureLocal": null,
+          "scheduledArrivalLocal": null,
+          "actualDepartureLocal": null,
+          "actualArrivalLocal": null,
+          "aircraftType": null,
+          "aircraftRegistration": null,
+          "fieldStatus": {
+            "originIata": "accepted_reconstruction",
+            "destinationIata": "accepted_reconstruction",
+            "operatingCarrierIata": "self_reported",
+            "flightNumber": "accepted_reconstruction"
+          },
+          "arrivalMemory": {
+            "localTimeFrom": "21:00",
+            "localTimeUntil": "24:00",
+            "precision": "approximate_range",
+            "sourceIds": [
+              "memory-initial"
+            ]
+          },
+          "sourceIds": [
+            "memory-initial",
+            "memory-acceptance",
+            "traveler-su2460-2014",
+            "af-klm-2014"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "return",
+      "originCity": "Rome",
+      "originIata": "FCO",
+      "destinationCity": "Hong Kong",
+      "destinationIata": "HKG",
+      "status": "unresolved",
+      "recoveryDisposition": {
+        "status": "deferred_by_user",
+        "sourceIds": [
+          "memory-return-deferred"
+        ],
+        "note": "用户要求这一趟先留空；正式回程航段保持未知，已查候选仅作研究留存，暂不继续追问。"
+      },
+      "nonstop": null,
+      "nonstopPreference": {
+        "value": "more_likely",
+        "status": "uncertain_recollection",
+        "sourceIds": [
+          "memory-return-direct-preference"
+        ]
+      },
+      "connectionAirports": null,
+      "operatingCarrierIata": null,
+      "flightNumber": null,
+      "legs": null,
+      "arrivalMemory": {
+        "localPeriod": "evening_or_night",
+        "localTimeFrom": null,
+        "localTimeUntil": null,
+        "sourceIds": [
+          "memory-initial",
+          "memory-return-correction"
+        ]
+      },
+      "sourceIds": [
+        "memory-initial",
+        "memory-return-correction"
+      ],
+      "researchNote": "用户已撤回直飞判断。罗马至香港仅是行程起终点，不代表一个实际飞行航段；不得生成 FCO-HKG 直飞记录，也不能把去程认可扩展为对回程航司的认可。",
+      "mapRouteMemoryId": "memory-rome-hong-kong",
+      "mapRouteNote": "按用户本轮主要机场映射指示，将罗马落点更新为 FCO；具体航班、中转和日期继续留空，不认定为 FCO-HKG 直飞。",
+      "originAirportMapping": {
+        "status": "mapped_from_city_to_primary_airport_by_user_instruction",
+        "sourceFile": "route-memories-2026-12-01.json",
+        "sourceIds": [
+          "user-airport-mapping-2026-12-01",
+          "airport-check-fco"
+        ]
+      }
+    }
+  ],
+  "research": {
+    "timeConvention": "以下均为来源记载的机场当地参考时刻，不是用户所乘航班的实际时刻。",
+    "carrierChecks": [
+      {
+        "carrier": "ITA Airways",
+        "status": "excluded_as_operating_carrier_in_2014",
+        "sourceIds": [
+          "iata-ita-launch"
+        ],
+        "finding": "ITA Airways 于 2021-10-15 才开始运营，不能作为 2014 年旅行的实际承运航司。用户仅提问其可能性，未将此视为新的乘坐记忆。"
+      },
+      {
+        "carrier": "Alitalia",
+        "status": "no_2014_rome_hong_kong_nonstop_evidence_found",
+        "sourceIds": [
+          "hk-yearbook-alitalia-2001"
+        ],
+        "finding": "不能与 ITA Airways 混作同一年代的名称。政府资料确认意航 2001 年停止香港定期客运，本轮未找到其 2014 年罗马至香港直飞的证据。",
+        "limitation": "2001 年停航不能单独证明以后未复航；此结论也不排除 Alitalia 参与其他转机行程或票务安排，尚无证据将其认定为用户承运航司。"
+      }
+    ],
+    "scheduleReferences": [
+      {
+        "flightNumber": "SU213",
+        "originIata": "HKG",
+        "destinationIata": "SVO",
+        "departureLocal": "11:10",
+        "arrivalLocal": "17:05",
+        "arrivalDayOffset": 0,
+        "sourceIds": [
+          "artisan-2014"
+        ],
+        "limitation": "行程单标注适用于 2014 年 4 月及 10 月，不能作为整个暑假的精确班表。"
+      },
+      {
+        "flightNumber": "SU2460",
+        "originIata": "SVO",
+        "destinationIata": "CDG",
+        "departureLocal": "20:35",
+        "arrivalLocal": "22:30",
+        "arrivalDayOffset": 0,
+        "sourceIds": [
+          "traveler-su2460-2014",
+          "af-klm-2014"
+        ],
+        "limitation": "2014 年旅客自填记录支持此班号与时刻；法航/荷航资料以 AF1571 代码共享号列出同一时刻的俄航执飞服务，但该 PDF 原页未完成视觉核验。用户确切日期及当日实际时刻未知。"
+      }
+    ],
+    "returnHypotheses": [
+      {
+        "id": "return-via-moscow-aeroflot",
+        "status": "unconfirmed_conflicts_with_arrival_memory",
+        "proposedBy": "user",
+        "proposalSourceId": "memory-independent-and-return-hypothesis",
+        "routeIata": [
+          "FCO",
+          "SVO",
+          "HKG"
+        ],
+        "legs": [
+          {
+            "flightNumber": "SU2403",
+            "operatingCarrierIata": "SU",
+            "originIata": "FCO",
+            "destinationIata": "SVO",
+            "referenceDepartureLocal": "12:40",
+            "referenceArrivalLocal": "18:10",
+            "referenceArrivalDayOffset": 0,
+            "sourceIds": [
+              "vagabondo-su2403-2014"
+            ]
+          },
+          {
+            "flightNumber": "SU212",
+            "operatingCarrierIata": "SU",
+            "originIata": "SVO",
+            "destinationIata": "HKG",
+            "referenceDepartureLocal": "20:15",
+            "referenceArrivalLocal": "09:45",
+            "referenceArrivalDayOffset": 1,
+            "sourceIds": [
+              "travel-diary-su212-2014",
+              "traveler-su212-july-2014"
+            ]
+          }
+        ],
+        "referenceLayoverMinutes": 125,
+        "evaluation": "参考时刻可以衔接，但香港为次日上午抵达，与用户晚间抵港的记忆有冲突；没有找到同时满足该记忆的常规俄航一次莫斯科中转组合。",
+        "limitation": "SU2403 来自 2014-08-04 的团队计划，SU212 来自其他夏季日期的旅客资料；这是跨日期参考时刻拼合，不能证明用户出行当天有相同班表、可售联程或实际衔接，也无法核实当日是否延误。没有据此生成正式回程航段。"
+      },
+      {
+        "id": "return-via-dubai-emirates",
+        "status": "unconfirmed_matches_arrival_period",
+        "routeIata": [
+          "FCO",
+          "DXB",
+          "HKG"
+        ],
+        "legs": [
+          {
+            "flightNumber": "EK96",
+            "operatingCarrierIata": "EK",
+            "originIata": "FCO",
+            "destinationIata": "DXB",
+            "referenceDepartureLocal": "22:00",
+            "referenceArrivalLocal": "05:45",
+            "referenceArrivalDayOffset": 1,
+            "sourceIds": [
+              "traveler-ek96-2014",
+              "ek96-august-2014"
+            ]
+          },
+          {
+            "flightNumber": "EK380",
+            "operatingCarrierIata": "EK",
+            "originIata": "DXB",
+            "destinationIata": "HKG",
+            "referenceDepartureLocal": "10:05",
+            "referenceArrivalLocal": "21:05",
+            "referenceArrivalDayOffset": 0,
+            "sourceIds": [
+              "sunflower-ek380-2014"
+            ]
+          }
+        ],
+        "referenceLayoverMinutes": 260,
+        "evaluation": "参考时刻可拼合为罗马晚间出发、迪拜次日早晨中转约 4 小时 20 分、香港次日晚间到达的候选，吻合晚间抵港但不吻合较倾向直飞的印象。",
+        "limitation": "EK96 时间来自 2014 年 9 月旅客自填记录，8 月的同期乘坐帖仅支持航班存在；EK380 时间来自 7 月发布、用于秋季团队的参考表。未核实用户日期的完整夏季班表与可售联程。"
+      },
+      {
+        "id": "return-via-doha-qatar",
+        "status": "unconfirmed_partial_schedule_matches_arrival_period",
+        "routeIata": [
+          "FCO",
+          "DOH",
+          "HKG"
+        ],
+        "legs": [
+          {
+            "flightNumber": null,
+            "candidateFlightNumbers": [
+              "QR110"
+            ],
+            "operatingCarrierIata": "QR",
+            "originIata": "FCO",
+            "destinationIata": "DOH",
+            "referenceDepartureLocal": null,
+            "referenceArrivalLocal": null,
+            "sourceIds": [
+              "traveler-qr110-may-2014"
+            ]
+          },
+          {
+            "flightNumber": "QR816",
+            "marketingFlightNumbers": [
+              "CX9200"
+            ],
+            "operatingCarrierIata": "QR",
+            "originIata": "DOH",
+            "destinationIata": "HKG",
+            "referenceDepartureLocal": "07:40",
+            "referenceArrivalLocal": "20:50",
+            "referenceArrivalDayOffset": 0,
+            "sourceIds": [
+              "cathay-qatar-2014-official",
+              "traveler-qr816-june-2014"
+            ]
+          }
+        ],
+        "referenceLayoverMinutes": null,
+        "evaluation": "QR816 的 2014 年官方参考时刻为晚间抵港，符合抵港时段；罗马至多哈夜班可继续核查 QR110，但尚未核实暑假当日的前段班表。",
+        "limitation": "QR110 线索来自 2014-05-11、在多哈机场搬迁前的旅客记录；不把该记录直接当成暑假哈马德机场的排班。6 月 QR816 飞行报告记为 07:15-20:40，与 3 月官方发布表稍有差异，不据此生成精确个人时刻。CX9200 是卡航执飞 QR816 的共享代码，不是罗马直飞。"
+      }
+    ],
+    "returnCandidates": [
+      {
+        "flightNumber": "CX292",
+        "originIata": "FCO",
+        "destinationIata": "HKG",
+        "operatingCarrierIata": "CX",
+        "status": "unconfirmed_conflicts_with_arrival_memory",
+        "sourceIds": [
+          "cathay-contemporary-schedule-report",
+          "cathay-rome-2014-official",
+          "traveler-cx292-august-2014",
+          "memory-return-direct-preference"
+        ],
+        "limitation": "用户较倾向直飞，保留国泰 CX292 为候选；2014-08-05 旅客记录为 12:30 起飞、次日 06:20 抵港，与晚间抵港冲突。9 月官方新闻稿证实当年罗马航线使用 A340-300，但不能据此认定用户机型。未找到当年其他航司运营罗马至香港定期直飞客运的证据；这不是穷尽所有包机或异常运行后的排除结论。"
+      }
+    ],
+    "unresolved": [
+      "去程和回程的具体日期",
+      "去程当日实际起降时间、机型及注册号",
+      "回程罗马机场、实际航段、中转地、航司及航班号"
+    ]
+  },
+  "sources": [
+    {
+      "id": "memory-return-deferred",
+      "type": "user_instruction",
+      "recordedOn": "2026-12-01",
+      "text": "那这一趟先留空吧。",
+      "scope": "承接罗马至香港回程的查证，回程暂缓恢复；保留此前已认可的去程重建。"
+    },
+    {
+      "id": "iata-ita-launch",
+      "type": "industry_association_primary_source",
+      "url": "https://www.iata.org/en/about/worldwide/europe/blog/ita-airways--enhancing-italys-connectivity-and-radiance-locally-and-worldwide/",
+      "accessedOn": "2026-12-01",
+      "accessMethod": "web_page_text",
+      "finding": "IATA 记载 ITA Airways 于 2021-10-15 开始运营，首航米兰利纳特至巴里。",
+      "limitation": "只用于排除 ITA 在 2014 年实际执飞的可能，不代表排除旧意航 Alitalia 参与其他行程。"
+    },
+    {
+      "id": "memory-return-direct-preference",
+      "type": "user_uncertain_recollection",
+      "recordedOn": "2026-12-01",
+      "text": "具体画面我也记不清了。我觉得更可能是直飞的。",
+      "scope": "晚间抵港的具体场景不清；更倾向直飞是线索，未恢复为确定的无中转事实。"
+    },
+    {
+      "id": "cathay-rome-2014-official",
+      "type": "contemporary_airline_press_release",
+      "url": "https://news.cathaypacific.com/cathay-pacific-airways-si-prepara-al-2015-con-una-marcia-in-piu-il-boeing-777-300er-disponibile-anche-da-roma-fiumicino",
+      "accessedOn": "2026-12-01",
+      "accessMethod": "web_page_text",
+      "finding": "2014-09-17 官方稿宣布罗马至香港自 2015-01-02 由 B777-300ER 替换 A340-300，证实 2014 年国泰罗马航线的存在及当时计划机型。",
+      "limitation": "未包含用户暑假日期的完整班表，也不能单独证明国泰是唯一运营者。"
+    },
+    {
+      "id": "traveler-cx292-august-2014",
+      "type": "third_party_self_reported_flight_log",
+      "url": "https://my.flightradar24.com/capocaccia/flights/arr-time/asc",
+      "accessedOn": "2026-12-01",
+      "accessMethod": "search_index_excerpt",
+      "finding": "旅客记录含 2014-08-05 CX292 FCO-HKG，12:30-06:20。",
+      "limitation": "自填资料，未区分计划与实际时刻；仅作夏季清晨抵港的参考，不移植个人日期或机型。"
+    },
+    {
+      "id": "traveler-ek96-2014",
+      "type": "third_party_self_reported_flight_log",
+      "url": "https://my.flightradar24.com/jphere/flights/flight/asc",
+      "accessedOn": "2026-12-01",
+      "accessMethod": "search_index_excerpt",
+      "finding": "旅客记录含 2014-09-14 EK96 FCO-DXB，22:00-05:45。",
+      "limitation": "9 月旅客自填记录，不直接证明 7-8 月或用户日期的排班。"
+    },
+    {
+      "id": "ek96-august-2014",
+      "type": "contemporary_first_person_forum_report",
+      "url": "https://www.flyertalk.com/forum/emirates-skywards/1429433-please-post-your-operational-upgrade-experiences-26.html",
+      "accessedOn": "2026-12-01",
+      "accessMethod": "search_index_excerpt",
+      "finding": "2014 年 8 月同期帖子报告 2014-08-15 乘 EK96 FCO-DXB，支持夏季该航段存在。",
+      "limitation": "没有列出起降时间。"
+    },
+    {
+      "id": "sunflower-ek380-2014",
+      "type": "contemporary_tour_reference_schedule",
+      "url": "https://www.sunflower.com.hk/edm/20140731_HOT/images/top2.pdf",
+      "locator": "第 2 页，航班资料",
+      "accessedOn": "2026-12-01",
+      "accessMethod": "pdf_text_extracted_by_web_tool",
+      "finding": "2014 年 7 月发布的秋季旅行团资料列 EK380 DXB-HKG 10:05-21:05。",
+      "limitation": "秋季团队参考表，不保证暑假当日班表；PDF 原页未完成视觉核验。"
+    },
+    {
+      "id": "cathay-qatar-2014-official",
+      "type": "contemporary_airline_press_release",
+      "url": "https://news.cathaypacific.com/cathay-pacific-launches-new-service-between-doha-and-hong-kong",
+      "accessedOn": "2026-12-01",
+      "accessMethod": "web_page_text",
+      "finding": "2014-03-31 官方稿公布自 3 月 30 日起 QR816/CX9200 每日 DOH-HKG 07:40-20:50；执飞为卡航。",
+      "limitation": "公布时刻允许后续调整；共享代码不能当作另一架飞机或罗马直飞。"
+    },
+    {
+      "id": "traveler-qr816-june-2014",
+      "type": "first_person_flight_report",
+      "url": "https://www.hkitalk.net/HKiTalk2/forum.php?mod=viewthread&tid=947235",
+      "accessedOn": "2026-12-01",
+      "accessMethod": "search_index_excerpt",
+      "finding": "报告记述 2014-06-21 QR816 DOH-HKG 07:15-20:40，与晚间抵港一致。",
+      "limitation": "旅客回顾报告，并非官方当日运行日志。"
+    },
+    {
+      "id": "traveler-qr110-may-2014",
+      "type": "third_party_self_reported_flight_log",
+      "url": "https://my.flightradar24.com/petjev/flights/airline/asc",
+      "accessedOn": "2026-12-01",
+      "accessMethod": "search_index_excerpt",
+      "finding": "旅客记录含 2014-05-11 QR110 罗马至当时多哈旧机场，22:40-05:15。",
+      "limitation": "在多哈机场搬迁之前，只作为罗马夜班的进一步查询线索，不视作暑假新机场的已核实前段。"
+    },
+    {
+      "id": "hk-yearbook-alitalia-2001",
+      "type": "government_yearbook",
+      "url": "https://www.yearbook.gov.hk/2001/ehtml/14/14-14.htm",
+      "accessedOn": "2026-12-01",
+      "accessMethod": "web_page_text",
+      "finding": "香港政府年报记载意大利航空在 2001 年 10 月停止香港定期客运，继续米兰至香港的货运。",
+      "limitation": "不能单凭停航事实证明之后从未复航；本轮未找到 2014 年意航香港客运或罗马至香港直飞的证据。"
+    },
+    {
+      "id": "memory-independent-and-return-hypothesis",
+      "type": "user_recollection_and_hypothesis",
+      "recordedOn": "2026-12-01",
+      "text": "自由行。如果假设我们返程也是俄航在莫斯科中转，有合适的航班路线吗？",
+      "scope": "自由行为本人确认的信息；回程俄航经莫斯科仅是要求查证的假设，并非新确认的乘坐记忆。"
+    },
+    {
+      "id": "vagabondo-su2403-2014",
+      "type": "contemporary_tour_flight_plan",
+      "url": "https://www.vagabondo.net/post/gruppo-vietnam-ad-oltranza-partenza-del-04-08-2014",
+      "locator": "Piano voli viaggio corto / Da Roma Fiumicino - Aeroflot",
+      "accessedOn": "2026-12-01",
+      "accessMethod": "search_index_excerpt",
+      "finding": "2014-08-04 的行程计划列 SU2403：FCO-SVO 12:40-18:10。",
+      "limitation": "其他团队的计划航班，不是官方实际运行记录，也不能证明用户的乘坐情况。"
+    },
+    {
+      "id": "travel-diary-su212-2014",
+      "type": "contemporary_first_person_travel_diary",
+      "url": "https://xanderyang.blogspot.com/2014/09/",
+      "locator": "2014-08-29 至 2014-08-30 的旅行日记",
+      "accessedOn": "2026-12-01",
+      "accessMethod": "search_index_excerpt",
+      "finding": "作者记述 2014-08-29 莫斯科 20:15 乘 SU212 起飞，2014-08-30 香港 09:45 抵达。",
+      "limitation": "第一人称日记中的时间，未区分计划与实际时刻，不能视为整个夏季的官方班表。"
+    },
+    {
+      "id": "traveler-su212-july-2014",
+      "type": "third_party_self_reported_flight_log",
+      "url": "https://my.flightradar24.com/Atikhonyuk/flights/distance/desc",
+      "accessedOn": "2026-12-01",
+      "accessMethod": "search_index_excerpt",
+      "finding": "2014-07-23 的旅客记录列 SU212 SVO-HKG 20:15-09:45，交叉支持夏季上午抵港的参考时间。",
+      "limitation": "旅客自填记录，未独立核实；不采用其中机型、注册号或日期作为用户事实。"
+    },
+    {
+      "id": "memory-initial",
+      "type": "user_recollection",
+      "recordedOn": "2026-12-01",
+      "text": "2014年暑假和家人去欧洲；去程俄航，HKG-Moscow-Paris，莫斯科中转4小时，巴黎当地晚上约9-12点抵达；最初记得回程罗马直飞香港，香港晚间抵达。",
+      "supersededFields": [
+        "return.nonstop"
+      ]
+    },
+    {
+      "id": "memory-return-correction",
+      "type": "user_correction",
+      "recordedOn": "2026-12-01",
+      "text": "ummm其实罗马的回程我也不太记得有没有中转了，我只能记得晚间到香港这一点。"
+    },
+    {
+      "id": "memory-acceptance",
+      "type": "user_acceptance",
+      "recordedOn": "2026-12-01",
+      "text": "那应该就是这个，就用这个记录把",
+      "scope": "接受紧邻前文提出的去程 SU213 接 SU2460 重建方案；未提供具体日期或确认回程航班。"
+    },
+    {
+      "id": "artisan-2014",
+      "type": "contemporary_tour_itinerary",
+      "url": "https://www.artisan.com.tw/TripFile/59339974-08ea-48f1-b3b0-2332bb70ad1e.pdf",
+      "locator": "第 1 页，参考航班表",
+      "accessedOn": "2026-12-01",
+      "accessMethod": "pdf_text_extracted_by_web_tool",
+      "finding": "标注 2014 年 4、10 月份，SU213 香港至莫斯科 11:10-17:05。",
+      "limitation": "其他团队的参考行程，不是用户订单；未完成原页视觉核验，月份也不直接覆盖整个暑假。"
+    },
+    {
+      "id": "traveler-su213-2014",
+      "type": "third_party_self_reported_flight_log",
+      "url": "https://my.flightradar24.com/keizi/flights/date/asc",
+      "accessedOn": "2026-12-01",
+      "accessMethod": "search_index_excerpt",
+      "finding": "旅客记录包含 2014-07-25 SU213 HKG-SVO，支持当年夏季航班号；不将其日期、时刻或机型套用给用户。",
+      "limitation": "旅客自填内容，未独立核实；不是官方运行日志。"
+    },
+    {
+      "id": "traveler-su2460-2014",
+      "type": "third_party_self_reported_flight_log",
+      "url": "https://my.flightradar24.com/eolesma/flights/flight/asc",
+      "accessedOn": "2026-12-01",
+      "accessMethod": "search_index_excerpt",
+      "finding": "旅客记录包含 2014-06-23 SU2460 SVO-CDG 20:35-22:30。",
+      "limitation": "仅作当年候选航班证据，不能证明用户乘坐日期或实际起降时间。"
+    },
+    {
+      "id": "af-klm-2014",
+      "type": "contemporary_airline_timetable_in_publication",
+      "url": "https://www.skpress.ru/etc/spec-klm.pdf#page=12",
+      "locator": "第 12 页，Timetable from Moscow to Paris",
+      "accessedOn": "2026-12-01",
+      "accessMethod": "search_index_table_text",
+      "finding": "法航/荷航 2014 年资料列出莫斯科至巴黎 20:35-22:30 的 AF1571，并注明带星号航班由俄航执飞；表中此项列在周一、周四、周六。",
+      "limitation": "PDF 过大，完整文件及原页视觉核验未完成。不能凭此缩窄用户出发星期；AF1571 与 SU2460 的对应仅作交叉线索。"
+    },
+    {
+      "id": "cathay-contemporary-schedule-report",
+      "type": "contemporary_forum_reproducing_schedule_news",
+      "url": "https://www.pprune.org/fragrant-harbour/542464-rumour-network-after-all-2.html",
+      "locator": "2014 年 7 月贴文引用的 2014/15 冬季排班更新",
+      "accessedOn": "2026-12-01",
+      "accessMethod": "search_index_excerpt",
+      "finding": "CX292 罗马中午出发，香港次日 06:50 抵达。",
+      "limitation": "二手转载且是冬季排班，只用来解释最初直飞候选为何未选定。"
+    }
+  ]
+}

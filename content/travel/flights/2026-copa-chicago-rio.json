@@ -1,0 +1,347 @@
+{
+  "schemaVersion": 1,
+  "id": "copa-chicago-rio-2026",
+  "kind": "trip",
+  "label": {
+    "en": "Chicago-Rio de Janeiro via Panama City, December 2026",
+    "zh": "2026 年 12 月芝加哥经巴拿马城往返里约"
+  },
+  "updatedOn": "2026-12-01",
+  "date": {
+    "year": 2026,
+    "precision": "day",
+    "departureLocalDate": "2026-12-09",
+    "returnLocalDate": "2026-12-20",
+    "sourceIds": [
+      "copa-brazil-2026-ticket-pdf"
+    ]
+  },
+  "journeys": [
+    {
+      "id": "outbound",
+      "originIata": "ORD",
+      "destinationIata": "GIG",
+      "status": "documented_itinerary",
+      "nonstop": false,
+      "legs": [
+        {
+          "id": "copa-brazil-2026-outbound-1",
+          "sequence": 1,
+          "originIata": "ORD",
+          "destinationIata": "PTY",
+          "flightCarrierIata": "CM",
+          "operatingCarrierIata": "CM",
+          "flightNumber": "CM236",
+          "cabin": "economy",
+          "bookingClass": null,
+          "localDepartureDate": "2026-12-09",
+          "localArrivalDate": "2026-12-09",
+          "scheduledDepartureLocal": "07:35",
+          "scheduledArrivalLocal": "14:00",
+          "scheduledDurationMinutes": 325,
+          "departureTimeZone": "America/Chicago",
+          "arrivalTimeZone": "America/Panama",
+          "scheduledAircraftCode": "738",
+          "actualDepartureLocal": null,
+          "actualArrivalLocal": null,
+          "aircraftType": null,
+          "aircraftRegistration": null,
+          "completionStatus": "scheduled",
+          "completionStatusAsOf": "2026-12-01",
+          "fieldStatus": {
+            "originIata": "documented_itinerary",
+            "destinationIata": "documented_itinerary",
+            "flightCarrierIata": "documented_flight_designator_prefix",
+            "operatingCarrierIata": "mapped_from_explicit_operated_by_logo",
+            "flightNumber": "documented_itinerary",
+            "cabin": "documented_itinerary",
+            "localDepartureDate": "documented_itinerary",
+            "localArrivalDate": "documented_itinerary",
+            "scheduledDepartureLocal": "documented_itinerary",
+            "scheduledArrivalLocal": "documented_itinerary",
+            "scheduledDurationMinutes": "documented_itinerary",
+            "departureTimeZone": "airport_time_zone_mapping",
+            "arrivalTimeZone": "airport_time_zone_mapping",
+            "scheduledAircraftCode": "documented_planned_equipment_code",
+            "completionStatus": "future_itinerary_as_of_recording_date"
+          },
+          "sourceIds": [
+            "copa-brazil-2026-ticket-pdf"
+          ],
+          "sourceRecord": {
+            "sourceId": "copa-brazil-2026-ticket-pdf",
+            "pages": [
+              1
+            ],
+            "locator": "CM236 itinerary block on page 1",
+            "flightNumberText": "CM 236",
+            "departureAirportText": "CHICAGO (ORD)",
+            "arrivalAirportText": "PANAMA CITY (PTY)",
+            "departureDateText": "Wednesday December 09, 2026",
+            "arrivalDateText": "Wednesday December 09, 2026",
+            "departureTimeText": "7:35 AM",
+            "arrivalTimeText": "2:00 PM",
+            "durationText": "5h 25m",
+            "aircraftCodeText": "738",
+            "classText": "Economy Class",
+            "operatedByVisual": "Copa Airlines logo beside Flight Operated by:",
+            "seatsReservedText": "Yes"
+          }
+        },
+        {
+          "id": "copa-brazil-2026-outbound-2",
+          "sequence": 2,
+          "originIata": "PTY",
+          "destinationIata": "GIG",
+          "flightCarrierIata": "CM",
+          "operatingCarrierIata": "CM",
+          "flightNumber": "CM486",
+          "cabin": "economy",
+          "bookingClass": null,
+          "localDepartureDate": "2026-12-09",
+          "localArrivalDate": "2026-12-10",
+          "scheduledDepartureLocal": "18:48",
+          "scheduledArrivalLocal": "04:00",
+          "scheduledDurationMinutes": 432,
+          "departureTimeZone": "America/Panama",
+          "arrivalTimeZone": "America/Sao_Paulo",
+          "scheduledAircraftCode": "7M9",
+          "actualDepartureLocal": null,
+          "actualArrivalLocal": null,
+          "aircraftType": null,
+          "aircraftRegistration": null,
+          "completionStatus": "scheduled",
+          "completionStatusAsOf": "2026-12-01",
+          "fieldStatus": {
+            "originIata": "documented_itinerary",
+            "destinationIata": "documented_itinerary",
+            "flightCarrierIata": "documented_flight_designator_prefix",
+            "operatingCarrierIata": "mapped_from_explicit_operated_by_logo",
+            "flightNumber": "documented_itinerary",
+            "cabin": "documented_itinerary",
+            "localDepartureDate": "documented_itinerary",
+            "localArrivalDate": "documented_itinerary",
+            "scheduledDepartureLocal": "documented_itinerary",
+            "scheduledArrivalLocal": "documented_itinerary",
+            "scheduledDurationMinutes": "documented_itinerary",
+            "departureTimeZone": "airport_time_zone_mapping",
+            "arrivalTimeZone": "airport_time_zone_mapping",
+            "scheduledAircraftCode": "documented_planned_equipment_code",
+            "completionStatus": "future_itinerary_as_of_recording_date"
+          },
+          "sourceIds": [
+            "copa-brazil-2026-ticket-pdf"
+          ],
+          "sourceRecord": {
+            "sourceId": "copa-brazil-2026-ticket-pdf",
+            "pages": [
+              1
+            ],
+            "locator": "CM486 itinerary block on page 1",
+            "flightNumberText": "CM 486",
+            "departureAirportText": "PANAMA CITY (PTY)",
+            "arrivalAirportText": "RIO DE JANEIRO (GIG)",
+            "departureDateText": "Wednesday December 09, 2026",
+            "arrivalDateText": "Thursday December 10, 2026",
+            "departureTimeText": "6:48 PM",
+            "arrivalTimeText": "4:00 AM",
+            "durationText": "7h 12m",
+            "aircraftCodeText": "7M9",
+            "classText": "Economy Class",
+            "operatedByVisual": "Copa Airlines logo beside Flight Operated by:",
+            "seatsReservedText": "Yes"
+          }
+        }
+      ]
+    },
+    {
+      "id": "return",
+      "originIata": "GIG",
+      "destinationIata": "ORD",
+      "status": "documented_itinerary",
+      "nonstop": false,
+      "legs": [
+        {
+          "id": "copa-brazil-2026-return-1",
+          "sequence": 1,
+          "originIata": "GIG",
+          "destinationIata": "PTY",
+          "flightCarrierIata": "CM",
+          "operatingCarrierIata": "CM",
+          "flightNumber": "CM872",
+          "cabin": "economy",
+          "bookingClass": null,
+          "localDepartureDate": "2026-12-20",
+          "localArrivalDate": "2026-12-20",
+          "scheduledDepartureLocal": "01:30",
+          "scheduledArrivalLocal": "06:37",
+          "scheduledDurationMinutes": 427,
+          "departureTimeZone": "America/Sao_Paulo",
+          "arrivalTimeZone": "America/Panama",
+          "scheduledAircraftCode": "7M9",
+          "actualDepartureLocal": null,
+          "actualArrivalLocal": null,
+          "aircraftType": null,
+          "aircraftRegistration": null,
+          "completionStatus": "scheduled",
+          "completionStatusAsOf": "2026-12-01",
+          "fieldStatus": {
+            "originIata": "documented_itinerary",
+            "destinationIata": "documented_itinerary",
+            "flightCarrierIata": "documented_flight_designator_prefix",
+            "operatingCarrierIata": "mapped_from_explicit_operated_by_logo",
+            "flightNumber": "documented_itinerary",
+            "cabin": "documented_itinerary",
+            "localDepartureDate": "documented_itinerary",
+            "localArrivalDate": "documented_itinerary",
+            "scheduledDepartureLocal": "documented_itinerary",
+            "scheduledArrivalLocal": "documented_itinerary",
+            "scheduledDurationMinutes": "documented_itinerary",
+            "departureTimeZone": "airport_time_zone_mapping",
+            "arrivalTimeZone": "airport_time_zone_mapping",
+            "scheduledAircraftCode": "documented_planned_equipment_code",
+            "completionStatus": "future_itinerary_as_of_recording_date"
+          },
+          "sourceIds": [
+            "copa-brazil-2026-ticket-pdf"
+          ],
+          "sourceRecord": {
+            "sourceId": "copa-brazil-2026-ticket-pdf",
+            "pages": [
+              1
+            ],
+            "locator": "CM872 itinerary block on page 1",
+            "flightNumberText": "CM 872",
+            "departureAirportText": "RIO DE JANEIRO (GIG)",
+            "arrivalAirportText": "PANAMA CITY (PTY)",
+            "departureDateText": "Sunday December 20, 2026",
+            "arrivalDateText": "Sunday December 20, 2026",
+            "departureTimeText": "1:30 AM",
+            "arrivalTimeText": "6:37 AM",
+            "durationText": "7h 7m",
+            "aircraftCodeText": "7M9",
+            "classText": "Economy Class",
+            "operatedByVisual": "Copa Airlines logo beside Flight Operated by:",
+            "seatsReservedText": "Yes"
+          }
+        },
+        {
+          "id": "copa-brazil-2026-return-2",
+          "sequence": 2,
+          "originIata": "PTY",
+          "destinationIata": "ORD",
+          "flightCarrierIata": "CM",
+          "operatingCarrierIata": "CM",
+          "flightNumber": "CM228",
+          "cabin": "economy",
+          "bookingClass": null,
+          "localDepartureDate": "2026-12-20",
+          "localArrivalDate": "2026-12-20",
+          "scheduledDepartureLocal": "08:06",
+          "scheduledArrivalLocal": "12:46",
+          "scheduledDurationMinutes": 340,
+          "departureTimeZone": "America/Panama",
+          "arrivalTimeZone": "America/Chicago",
+          "scheduledAircraftCode": "7M8",
+          "actualDepartureLocal": null,
+          "actualArrivalLocal": null,
+          "aircraftType": null,
+          "aircraftRegistration": null,
+          "completionStatus": "scheduled",
+          "completionStatusAsOf": "2026-12-01",
+          "fieldStatus": {
+            "originIata": "documented_itinerary",
+            "destinationIata": "documented_itinerary",
+            "flightCarrierIata": "documented_flight_designator_prefix",
+            "operatingCarrierIata": "mapped_from_explicit_operated_by_logo",
+            "flightNumber": "documented_itinerary",
+            "cabin": "documented_itinerary",
+            "localDepartureDate": "documented_itinerary",
+            "localArrivalDate": "documented_itinerary",
+            "scheduledDepartureLocal": "documented_itinerary",
+            "scheduledArrivalLocal": "documented_itinerary",
+            "scheduledDurationMinutes": "documented_itinerary",
+            "departureTimeZone": "airport_time_zone_mapping",
+            "arrivalTimeZone": "airport_time_zone_mapping",
+            "scheduledAircraftCode": "documented_planned_equipment_code",
+            "completionStatus": "future_itinerary_as_of_recording_date"
+          },
+          "sourceIds": [
+            "copa-brazil-2026-ticket-pdf"
+          ],
+          "sourceRecord": {
+            "sourceId": "copa-brazil-2026-ticket-pdf",
+            "pages": [
+              1,
+              2
+            ],
+            "locator": "CM228 itinerary block spanning pages 1-2",
+            "flightNumberText": "CM 228",
+            "departureAirportText": "PANAMA CITY (PTY)",
+            "arrivalAirportText": "CHICAGO (ORD)",
+            "departureDateText": "Sunday December 20, 2026",
+            "arrivalDateText": "Sunday December 20, 2026",
+            "departureTimeText": "8:06 AM",
+            "arrivalTimeText": "12:46 PM",
+            "durationText": "5h 40m",
+            "aircraftCodeText": "7M8",
+            "classText": "Economy Class",
+            "operatedByVisual": "Copa Airlines logo beside Flight Operated by:",
+            "seatsReservedText": "Yes"
+          }
+        }
+      ]
+    }
+  ],
+  "research": {
+    "completionInterpretation": "票面起飞日期为 2026-12-09 和 2026-12-20，相对记录日 2026-12-01 尚未发生，四段标为 scheduled，并保存状态判断日；不沿用上一批票据的本人已乘坐确认，日期经过也不能自动改成已乘坐。",
+    "timeInterpretation": "按各机场当地计划时刻保存；IANA 时区为 America/Chicago、America/Panama、America/Sao_Paulo，具体日期换算后与四段票面显示时长完全一致。CM486 到达明确为次日 12 月 10 日。",
+    "connectionReferences": [
+      {
+        "journeyId": "outbound",
+        "airportIata": "PTY",
+        "durationMinutes": 288,
+        "durationText": "4h 48m",
+        "status": "documented_scheduled_connection",
+        "sourceIds": [
+          "copa-brazil-2026-ticket-pdf"
+        ]
+      },
+      {
+        "journeyId": "return",
+        "airportIata": "PTY",
+        "durationMinutes": 89,
+        "durationText": "1h 29m",
+        "status": "documented_scheduled_connection",
+        "sourceIds": [
+          "copa-brazil-2026-ticket-pdf"
+        ]
+      }
+    ],
+    "carrierInterpretation": "文本提取未读到执飞方，因为各段 Flight Operated by: 后使用 Copa Airlines 图形标识。已视觉核对该标识，按票据明确执飞方保存 CM，实际运行仍待后续记录。",
+    "equipmentInterpretation": "原样保存计划机型代码 738 / 7M9 / 7M9 / 7M8，不补写尚未核实的型号名称。计划机型代码与实际 aircraftType / aircraftRegistration 分开，后两者仍未知。",
+    "sourceInterpretation": "票面 09 Nov 2026 是出票／邮件日期，不用作飞行日期。CM228 日期与时长在第 1 页，起降时刻及计划机型延续到第 2 页，已跨页配对核实。",
+    "unresolved": [
+      "是否最终按预订执行及实际起降时刻",
+      "最终机型、注册号、航站楼、订座等级和具体座位"
+    ]
+  },
+  "sources": [
+    {
+      "id": "copa-brazil-2026-ticket-pdf",
+      "type": "user_supplied_itinerary_pdf",
+      "recordedOn": "2026-12-01",
+      "originalPath": "D:/OneDrive - Northwestern University/File/26Brazil/Transport/COPA_AIR.pdf",
+      "originalFileName": "COPA_AIR.pdf",
+      "sha256": "9df49e8f2e2d89dcf43467a3cfa7d6505c10975adc1a910a46110342a258f5fd",
+      "pageCount": 3,
+      "reviewedPages": [
+        1,
+        2
+      ],
+      "accessMethod": "pdf_text_and_rendered_page_review",
+      "finding": "2026-12-09 CM236 ORD-PTY、CM486 PTY-GIG（次日到达）；2026-12-20 CM872 GIG-PTY、CM228 PTY-ORD。Economy Class，计划时长与机型代码按票面保存。",
+      "limitation": "原件保留在用户指定目录，仅记录路径、哈希和相关页码；不录入票号、订位码、常旅客号、支付信息或个人邮箱。预订时刻和设备信息不代表最终实际运行。"
+    }
+  ]
+}

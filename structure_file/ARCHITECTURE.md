@@ -13,6 +13,8 @@
 | 项目笔记 | `content/project/*.md` | frontmatter 的 `summary` 是 `{ en, zh }`；正文加一行 `<!-- zh -->` 就能上下分语言（见 § 双语模型） |
 | CV 条目 | `content/cv/entries.ts` | TS 结构化（桌面双栏布局消费）；含 `cvSections` / `publications` / `cvHonors` / `cvInterests` / `cvRoute` |
 | 相册照片地点/标题 | `content/travel/gallery/items.json` | 服务于 `/travel` 的「Stories & frames」；`place` / `placeLocal` / `title` 是 `{ en, zh }`；人工字段，`gallery:gen` 不会覆盖 |
+| 个人飞行航段与恢复资料 | `content/travel/flights/index.json`、同目录每趟旅行的 JSON | 索引登记旅行文件与独立 routeMemories；具体航段在 journeys[].legs，查证候选在 research；路线回忆的日期／航班信息留 null，GeoNames 城市代表点与已知机场分开；服务端派生几何，不向客户端传原始资料 |
+| Flightly 平面航线几何 | `lib/travel/flight-map-geometry.mjs` | 太平洋居中墨卡托、最短大圆、按旋转切口拆线和极区裁剪；`npm run check:flight-map` 验证；已接入中英文 Travel 的 Stories & frames 前，见 `FEATURE_FLIGHT_MAP.md` |
 | 站点身份（名字/站训/邮箱/GitHub） | `content/site/profile.json` | `lib/site.ts` 只是它的类型化出口，勿再硬编码 |
 | 游记 trip 注册表（标题/日期/统计行） | `content/travel/<trip>/card.json` | 每 trip 一个，`lib/travel/trips.ts` 扫描目录，无中央注册表 |
 | 访问量服务代号与旧站基线 | `content/site/profile.json` | `analytics.goatCounterCode` + `legacyStats.sitePvBaseline`；代号公开、无密钥 |
@@ -35,6 +37,7 @@ content/
   project/   → /project  · /project/zh
   travel/    → /travel   · /travel/zh
     gallery/items.json    ← /travel 页的「Stories & frames」照片墙，不是 trip
+    flights/              ← 个人航线档案与录入说明，不是 Wanderlogue
     <id>/                 ← 旅行日志或独立行程草案，见 content/travel/README.md
   site/      ← 不属于任何页面：navigation.ts（导航表）、profile.json（站点身份）
 ```
@@ -277,6 +280,10 @@ public/data/vendor/  ← 第三方：land-110m.json（Natural Earth）、worldOu
 | `sync-trip-data.mjs` | `npm run sync:data` | **prebuild/predev** | 只把 `generated/travel/ptes-2025/track.json` 镜像进原 `public/data/travel/` URL，其余未声明 JSON prune |
 | `check-refs.mjs` | `npm run check:refs` | **prebuild/predev** | `content/` 里的 `/assets/…` 字符串引用解析不到 `public/` 就 exit 1 |
 | `check-i18n.mjs` | `npm run check:i18n` | **prebuild/predev** | 旧式双语键（`*_en`/`*_zh`/`*Zh`/`*En`）或两端全空的 `{en,zh}` → exit 1 |
+| `check-flight-map-geometry.mjs` | `npm run check:flight-map` | 改 Flightly 投影或航线算法后手动 | 最短大圆、旋转切口、两侧交点、极区裁剪及 250 组固定随机路线；可用 `--preview` 生成验证 SVG |
+| `check-flight-map-hover.mjs` | `npm run check:flight-hover` | 改机场弹窗悬停后手动 | 最近边三角形安全区、四向命中、容错与区域外关闭；浏览器脚本另测慢速斜向移动 |
+| `check-flight-map-data.mjs` | `npm run check:flight-map-data` | 改航线数据／坐标后手动 | 历史筛选、机场身份、去重、公开白名单与真实跨洋路线 |
+| `check-flightly.mjs` | `node scripts/check-flightly.mjs` | 改 Flightly 后手动 | 中英文、桌面／手机、明暗、键盘／触控、缩放拖动、隐私与无 JS 首屏；环境变量指定浏览器运行时 |
 | `check-travel-log.mjs` | `node scripts/check-travel-log.mjs` | 改旅行日志后手动 | 四语言路由、布局、拖拽、导航、地图与错误兜底回归；需通过环境变量指定浏览器运行时 |
 | `check-card-launch.mjs` | `node scripts/check-card-launch.mjs` | 改卡片导航/返回后手动 | 首页及两篇旅行日志重复进入/返回、悬浮复位、计时器；运行环境见 FEATURE 文档 |
 | `check-travel-entry.mjs` | `node scripts/check-travel-entry.mjs` | 改源页/目标幕布交接后手动 | 逐帧检查蓝幕覆盖、同文档导航与横向溢出；支持 `--dark`、`--reduced --smoke` |

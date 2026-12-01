@@ -1,0 +1,793 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "name": "OurAirports",
+    "url": "https://ourairports.com/data/",
+    "snapshotUrl": "https://davidmegginson.github.io/ourairports-data/airports.csv",
+    "retrievedOn": "2026-12-01",
+    "sha256": "e58eba02c17ac4eff25b6b08ee15f9185c3eb15c77b7b44023004aee3f3af923",
+    "license": "Public domain",
+    "note": "Historical ZHA maps to the closed CN-0439 site. Current ZHA maps to ZGZJ; use each flight record airport identity, never the present-day IATA code alone."
+  },
+  "airports": [
+    {
+      "id": "ANC",
+      "iata": "ANC",
+      "label": {
+        "en": "Anchorage",
+        "zh": "安克雷奇"
+      },
+      "lon": -149.992561,
+      "lat": 61.179004,
+      "sourceIdent": "PANC",
+      "sourceUrl": "https://ourairports.com/airports/PANC/"
+    },
+    {
+      "id": "ASW",
+      "iata": "ASW",
+      "label": {
+        "en": "Aswan",
+        "zh": "阿斯旺"
+      },
+      "lon": 32.820382,
+      "lat": 23.961075,
+      "sourceIdent": "HESN",
+      "sourceUrl": "https://ourairports.com/airports/HESN/"
+    },
+    {
+      "id": "BCN",
+      "iata": "BCN",
+      "label": {
+        "en": "Barcelona",
+        "zh": "巴塞罗那"
+      },
+      "lon": 2.07846,
+      "lat": 41.2971,
+      "sourceIdent": "LEBL",
+      "sourceUrl": "https://ourairports.com/airports/LEBL/"
+    },
+    {
+      "id": "BOS",
+      "iata": "BOS",
+      "label": {
+        "en": "Boston",
+        "zh": "波士顿"
+      },
+      "lon": -71.0079,
+      "lat": 42.36197,
+      "sourceIdent": "KBOS",
+      "sourceUrl": "https://ourairports.com/airports/KBOS/"
+    },
+    {
+      "id": "BUD",
+      "iata": "BUD",
+      "label": {
+        "en": "Budapest",
+        "zh": "布达佩斯"
+      },
+      "lon": 19.262393,
+      "lat": 47.43018,
+      "sourceIdent": "LHBP",
+      "sourceUrl": "https://ourairports.com/airports/LHBP/"
+    },
+    {
+      "id": "CAI",
+      "iata": "CAI",
+      "label": {
+        "en": "Cairo",
+        "zh": "开罗"
+      },
+      "lon": 31.396694,
+      "lat": 30.111534,
+      "sourceIdent": "HECA",
+      "sourceUrl": "https://ourairports.com/airports/HECA/"
+    },
+    {
+      "id": "CAN",
+      "iata": "CAN",
+      "label": {
+        "en": "Guangzhou",
+        "zh": "广州"
+      },
+      "lon": 113.299004,
+      "lat": 23.392401,
+      "sourceIdent": "ZGGG",
+      "sourceUrl": "https://ourairports.com/airports/ZGGG/"
+    },
+    {
+      "id": "CDG",
+      "iata": "CDG",
+      "label": {
+        "en": "Paris Charles de Gaulle",
+        "zh": "巴黎戴高乐"
+      },
+      "lon": 2.554117,
+      "lat": 49.00896,
+      "sourceIdent": "LFPG",
+      "sourceUrl": "https://ourairports.com/airports/LFPG/"
+    },
+    {
+      "id": "CKG",
+      "iata": "CKG",
+      "label": {
+        "en": "Chongqing",
+        "zh": "重庆"
+      },
+      "lon": 106.651895,
+      "lat": 29.712254,
+      "sourceIdent": "ZUCK",
+      "sourceUrl": "https://ourairports.com/airports/ZUCK/"
+    },
+    {
+      "id": "CLT",
+      "iata": "CLT",
+      "label": {
+        "en": "Charlotte",
+        "zh": "夏洛特"
+      },
+      "lon": -80.94309997558594,
+      "lat": 35.2140007019043,
+      "sourceIdent": "KCLT",
+      "sourceUrl": "https://ourairports.com/airports/KCLT/"
+    },
+    {
+      "id": "DMK",
+      "iata": "DMK",
+      "label": {
+        "en": "Bangkok Don Mueang",
+        "zh": "曼谷廊曼"
+      },
+      "lon": 100.607002,
+      "lat": 13.9126,
+      "sourceIdent": "VTBD",
+      "sourceUrl": "https://ourairports.com/airports/VTBD/"
+    },
+    {
+      "id": "EWR",
+      "iata": "EWR",
+      "label": {
+        "en": "Newark",
+        "zh": "纽瓦克"
+      },
+      "lon": -74.170545,
+      "lat": 40.6894,
+      "sourceIdent": "KEWR",
+      "sourceUrl": "https://ourairports.com/airports/KEWR/"
+    },
+    {
+      "id": "FRA",
+      "iata": "FRA",
+      "label": {
+        "en": "Frankfurt",
+        "zh": "法兰克福"
+      },
+      "lon": 8.55835,
+      "lat": 50.026706,
+      "sourceIdent": "EDDF",
+      "sourceUrl": "https://ourairports.com/airports/EDDF/"
+    },
+    {
+      "id": "GUA",
+      "iata": "GUA",
+      "label": {
+        "en": "Guatemala City",
+        "zh": "危地马拉城"
+      },
+      "lon": -90.527515,
+      "lat": 14.582896,
+      "sourceIdent": "MGGT",
+      "sourceUrl": "https://ourairports.com/airports/MGGT/"
+    },
+    {
+      "id": "HKG",
+      "iata": "HKG",
+      "label": {
+        "en": "Hong Kong",
+        "zh": "香港"
+      },
+      "lon": 113.914862,
+      "lat": 22.31184,
+      "sourceIdent": "VHHH",
+      "sourceUrl": "https://ourairports.com/airports/VHHH/",
+      "cityId": "city-hong-kong"
+    },
+    {
+      "id": "HND",
+      "iata": "HND",
+      "label": {
+        "en": "Tokyo Haneda",
+        "zh": "东京羽田"
+      },
+      "lon": 139.786958,
+      "lat": 35.549678,
+      "sourceIdent": "RJTT",
+      "sourceUrl": "https://ourairports.com/airports/RJTT/"
+    },
+    {
+      "id": "JFK",
+      "iata": "JFK",
+      "label": {
+        "en": "New York JFK",
+        "zh": "纽约肯尼迪"
+      },
+      "lon": -73.779317,
+      "lat": 40.639447,
+      "sourceIdent": "KJFK",
+      "sourceUrl": "https://ourairports.com/airports/KJFK/"
+    },
+    {
+      "id": "KHH",
+      "iata": "KHH",
+      "label": {
+        "en": "Kaohsiung",
+        "zh": "高雄"
+      },
+      "lon": 120.349998,
+      "lat": 22.577101,
+      "sourceIdent": "RCKH",
+      "sourceUrl": "https://ourairports.com/airports/RCKH/"
+    },
+    {
+      "id": "KIX",
+      "iata": "KIX",
+      "label": {
+        "en": "Osaka Kansai",
+        "zh": "大阪关西"
+      },
+      "lon": 135.244003,
+      "lat": 34.427299,
+      "sourceIdent": "RJBB",
+      "sourceUrl": "https://ourairports.com/airports/RJBB/"
+    },
+    {
+      "id": "LGA",
+      "iata": "LGA",
+      "label": {
+        "en": "New York LaGuardia",
+        "zh": "纽约拉瓜迪亚"
+      },
+      "lon": -73.872597,
+      "lat": 40.777199,
+      "sourceIdent": "KLGA",
+      "sourceUrl": "https://ourairports.com/airports/KLGA/"
+    },
+    {
+      "id": "LIS",
+      "iata": "LIS",
+      "label": {
+        "en": "Lisbon",
+        "zh": "里斯本"
+      },
+      "lon": -9.13592,
+      "lat": 38.7813,
+      "sourceIdent": "LPPT",
+      "sourceUrl": "https://ourairports.com/airports/LPPT/"
+    },
+    {
+      "id": "MDW",
+      "iata": "MDW",
+      "label": {
+        "en": "Chicago Midway",
+        "zh": "芝加哥中途"
+      },
+      "lon": -87.752403,
+      "lat": 41.785999,
+      "sourceIdent": "KMDW",
+      "sourceUrl": "https://ourairports.com/airports/KMDW/"
+    },
+    {
+      "id": "MIA",
+      "iata": "MIA",
+      "label": {
+        "en": "Miami",
+        "zh": "迈阿密"
+      },
+      "lon": -80.289751,
+      "lat": 25.796011,
+      "sourceIdent": "KMIA",
+      "sourceUrl": "https://ourairports.com/airports/KMIA/"
+    },
+    {
+      "id": "MUC",
+      "iata": "MUC",
+      "label": {
+        "en": "Munich",
+        "zh": "慕尼黑"
+      },
+      "lon": 11.7861,
+      "lat": 48.353802,
+      "sourceIdent": "EDDM",
+      "sourceUrl": "https://ourairports.com/airports/EDDM/"
+    },
+    {
+      "id": "NGB",
+      "iata": "NGB",
+      "label": {
+        "en": "Ningbo",
+        "zh": "宁波"
+      },
+      "lon": 121.46199798583984,
+      "lat": 29.82670021057129,
+      "sourceIdent": "ZSNB",
+      "sourceUrl": "https://ourairports.com/airports/ZSNB/"
+    },
+    {
+      "id": "NRT",
+      "iata": "NRT",
+      "label": {
+        "en": "Tokyo Narita",
+        "zh": "东京成田"
+      },
+      "lon": 140.388714,
+      "lat": 35.76858,
+      "sourceIdent": "RJAA",
+      "sourceUrl": "https://ourairports.com/airports/RJAA/"
+    },
+    {
+      "id": "ORD",
+      "iata": "ORD",
+      "label": {
+        "en": "Chicago O'Hare",
+        "zh": "芝加哥奥黑尔"
+      },
+      "lon": -87.9048,
+      "lat": 41.9786,
+      "sourceIdent": "KORD",
+      "sourceUrl": "https://ourairports.com/airports/KORD/"
+    },
+    {
+      "id": "PEK",
+      "iata": "PEK",
+      "label": {
+        "en": "Beijing Capital",
+        "zh": "北京首都"
+      },
+      "lon": 116.596702,
+      "lat": 40.077349,
+      "sourceIdent": "ZBAA",
+      "sourceUrl": "https://ourairports.com/airports/ZBAA/"
+    },
+    {
+      "id": "PKX",
+      "iata": "PKX",
+      "label": {
+        "en": "Beijing Daxing",
+        "zh": "北京大兴"
+      },
+      "lon": 116.413967,
+      "lat": 39.501289,
+      "sourceIdent": "ZBAD",
+      "sourceUrl": "https://ourairports.com/airports/ZBAD/"
+    },
+    {
+      "id": "PVG",
+      "iata": "PVG",
+      "label": {
+        "en": "Shanghai Pudong",
+        "zh": "上海浦东"
+      },
+      "lon": 121.805,
+      "lat": 31.1434,
+      "sourceIdent": "ZSPD",
+      "sourceUrl": "https://ourairports.com/airports/ZSPD/",
+      "cityId": "city-shanghai"
+    },
+    {
+      "id": "SAI",
+      "iata": "SAI",
+      "label": {
+        "en": "Siem Reap Angkor",
+        "zh": "暹粒吴哥"
+      },
+      "lon": 104.223831,
+      "lat": 13.36974,
+      "sourceIdent": "VDSA",
+      "sourceUrl": "https://ourairports.com/airports/VDSA/"
+    },
+    {
+      "id": "SAL",
+      "iata": "SAL",
+      "label": {
+        "en": "San Salvador",
+        "zh": "圣萨尔瓦多"
+      },
+      "lon": -89.055784,
+      "lat": 13.44447,
+      "sourceIdent": "MSLP",
+      "sourceUrl": "https://ourairports.com/airports/MSLP/"
+    },
+    {
+      "id": "SEA",
+      "iata": "SEA",
+      "label": {
+        "en": "Seattle",
+        "zh": "西雅图"
+      },
+      "lon": -122.310276,
+      "lat": 47.447943,
+      "sourceIdent": "KSEA",
+      "sourceUrl": "https://ourairports.com/airports/KSEA/"
+    },
+    {
+      "id": "SHA",
+      "iata": "SHA",
+      "label": {
+        "en": "Shanghai Hongqiao",
+        "zh": "上海虹桥"
+      },
+      "lon": 121.33426,
+      "lat": 31.198104,
+      "sourceIdent": "ZSSS",
+      "sourceUrl": "https://ourairports.com/airports/ZSSS/",
+      "cityId": "city-shanghai"
+    },
+    {
+      "id": "SVO",
+      "iata": "SVO",
+      "label": {
+        "en": "Moscow Sheremetyevo",
+        "zh": "莫斯科谢列梅捷沃"
+      },
+      "lon": 37.386677,
+      "lat": 55.977486,
+      "sourceIdent": "UUEE",
+      "sourceUrl": "https://ourairports.com/airports/UUEE/"
+    },
+    {
+      "id": "SWA",
+      "iata": "SWA",
+      "label": {
+        "en": "Jieyang Chaoshan",
+        "zh": "揭阳潮汕"
+      },
+      "lon": 116.5033,
+      "lat": 23.552,
+      "sourceIdent": "ZGOW",
+      "sourceUrl": "https://ourairports.com/airports/ZGOW/"
+    },
+    {
+      "id": "SZX",
+      "iata": "SZX",
+      "label": {
+        "en": "Shenzhen",
+        "zh": "深圳"
+      },
+      "lon": 113.803262,
+      "lat": 22.639474,
+      "sourceIdent": "ZGSZ",
+      "sourceUrl": "https://ourairports.com/airports/ZGSZ/",
+      "cityId": "city-shenzhen"
+    },
+    {
+      "id": "TPE",
+      "iata": "TPE",
+      "label": {
+        "en": "Taipei Taoyuan",
+        "zh": "台北桃园"
+      },
+      "lon": 121.233002,
+      "lat": 25.0777,
+      "sourceIdent": "RCTP",
+      "sourceUrl": "https://ourairports.com/airports/RCTP/"
+    },
+    {
+      "id": "URC",
+      "iata": "URC",
+      "label": {
+        "en": "Urumqi",
+        "zh": "乌鲁木齐"
+      },
+      "lon": 87.479372,
+      "lat": 43.913584,
+      "sourceIdent": "ZWWW",
+      "sourceUrl": "https://ourairports.com/airports/ZWWW/"
+    },
+    {
+      "id": "WAW",
+      "iata": "WAW",
+      "label": {
+        "en": "Warsaw",
+        "zh": "华沙"
+      },
+      "lon": 20.9671,
+      "lat": 52.165699,
+      "sourceIdent": "EPWA",
+      "sourceUrl": "https://ourairports.com/airports/EPWA/"
+    },
+    {
+      "id": "WUH",
+      "iata": "WUH",
+      "label": {
+        "en": "Wuhan",
+        "zh": "武汉"
+      },
+      "lon": 114.213723,
+      "lat": 30.774798,
+      "sourceIdent": "ZHHH",
+      "sourceUrl": "https://ourairports.com/airports/ZHHH/"
+    },
+    {
+      "id": "zhanjiang-old",
+      "iata": "ZHA",
+      "label": {
+        "en": "Zhanjiang (former airport)",
+        "zh": "湛江（旧机场）"
+      },
+      "lon": 110.358406,
+      "lat": 21.21469,
+      "sourceIdent": "CN-0439",
+      "sourceUrl": "https://ourairports.com/airports/CN-0439/"
+    },
+    {
+      "id": "zhanjiang-wuchuan",
+      "iata": "ZHA",
+      "label": {
+        "en": "Zhanjiang Wuchuan",
+        "zh": "湛江吴川"
+      },
+      "lon": 110.590278,
+      "lat": 21.481667,
+      "sourceIdent": "ZGZJ",
+      "sourceUrl": "https://ourairports.com/airports/ZGZJ/"
+    },
+    {
+      "id": "ICN",
+      "iata": "ICN",
+      "label": {
+        "en": "Seoul Incheon",
+        "zh": "首尔仁川"
+      },
+      "lon": 126.450996,
+      "lat": 37.469101,
+      "sourceIdent": "RKSI",
+      "sourceUrl": "https://ourairports.com/airports/RKSI/",
+      "cityId": "city-seoul"
+    },
+    {
+      "id": "FCO",
+      "iata": "FCO",
+      "label": {
+        "en": "Rome Fiumicino",
+        "zh": "罗马菲乌米奇诺"
+      },
+      "lon": 12.251998,
+      "lat": 41.804532,
+      "sourceIdent": "LIRF",
+      "sourceUrl": "https://ourairports.com/airports/LIRF/",
+      "cityId": "city-rome"
+    },
+    {
+      "id": "SIN",
+      "iata": "SIN",
+      "label": {
+        "en": "Singapore Changi",
+        "zh": "新加坡樟宜"
+      },
+      "lon": 103.994003,
+      "lat": 1.35019,
+      "sourceIdent": "WSSS",
+      "sourceUrl": "https://ourairports.com/airports/WSSS/",
+      "cityId": "city-singapore"
+    },
+    {
+      "id": "KUL",
+      "iata": "KUL",
+      "label": {
+        "en": "Kuala Lumpur International",
+        "zh": "吉隆坡国际"
+      },
+      "lon": 101.709999,
+      "lat": 2.74558,
+      "sourceIdent": "WMKK",
+      "sourceUrl": "https://ourairports.com/airports/WMKK/",
+      "cityId": "city-kuala-lumpur"
+    },
+    {
+      "id": "SHE",
+      "iata": "SHE",
+      "label": {
+        "en": "Shenyang Taoxian",
+        "zh": "沈阳桃仙"
+      },
+      "lon": 123.483668,
+      "lat": 41.6398,
+      "sourceIdent": "ZYTX",
+      "sourceUrl": "https://ourairports.com/airports/ZYTX/",
+      "cityId": "city-shenyang"
+    },
+    {
+      "id": "KWE",
+      "iata": "KWE",
+      "label": {
+        "en": "Guiyang Longdongbao",
+        "zh": "贵阳龙洞堡"
+      },
+      "lon": 106.80402,
+      "lat": 26.541805,
+      "sourceIdent": "ZUGY",
+      "sourceUrl": "https://ourairports.com/airports/ZUGY/",
+      "cityId": "city-guiyang"
+    },
+    {
+      "id": "HGH",
+      "iata": "HGH",
+      "label": {
+        "en": "Hangzhou Xiaoshan",
+        "zh": "杭州萧山"
+      },
+      "lon": 120.428865,
+      "lat": 30.23609,
+      "sourceIdent": "ZSHC",
+      "sourceUrl": "https://ourairports.com/airports/ZSHC/",
+      "cityId": "city-hangzhou"
+    },
+    {
+      "id": "hohhot-baita",
+      "iata": "HET",
+      "label": {
+        "en": "Hohhot Baita",
+        "zh": "呼和浩特白塔"
+      },
+      "lon": 111.824598,
+      "lat": 40.849658,
+      "sourceIdent": "ZBHH",
+      "sourceUrl": "https://ourairports.com/airports/ZBHH/",
+      "cityId": "city-hohhot",
+      "operationBoundaryLocalDate": "2026-11-26",
+      "operationBoundarySource": "https://global.ceair.com/global/static/Announcement/AnnouncementMessage/notices/202611/t20261119_30722.html",
+      "historicalIataSource": "https://webresource.airchina.com.cn/zh-CN/content/c/2026-03-17/28801.shtml"
+    },
+    {
+      "id": "hohhot-shengle",
+      "iata": "HET",
+      "label": {
+        "en": "Hohhot Shengle",
+        "zh": "呼和浩特盛乐"
+      },
+      "lon": 111.573056,
+      "lat": 40.479722,
+      "sourceIdent": "CN-0418",
+      "sourceUrl": "https://ourairports.com/airports/CN-0418/",
+      "cityId": "city-hohhot",
+      "operationBoundaryLocalDate": "2026-11-26",
+      "operationBoundarySource": "https://global.ceair.com/global/static/Announcement/AnnouncementMessage/notices/202611/t20261119_30722.html"
+    }
+  ],
+  "cities": [
+    {
+      "id": "city-rome",
+      "cityId": "city-rome",
+      "iata": null,
+      "label": {
+        "en": "Rome",
+        "zh": "罗马"
+      },
+      "lat": 41.89193,
+      "lon": 12.51133,
+      "coordinateKind": "city_representative_point",
+      "sourceUrl": "https://www.geonames.org/3169070/rome.html",
+      "sourceLicense": "CC BY 4.0",
+      "retrievedOn": "2026-12-01"
+    },
+    {
+      "id": "city-seoul",
+      "cityId": "city-seoul",
+      "iata": null,
+      "label": {
+        "en": "Seoul",
+        "zh": "首尔"
+      },
+      "lat": 37.566,
+      "lon": 126.9784,
+      "coordinateKind": "city_representative_point",
+      "sourceUrl": "https://www.geonames.org/1835848/seoul.html",
+      "sourceLicense": "CC BY 4.0",
+      "retrievedOn": "2026-12-01"
+    },
+    {
+      "id": "city-singapore",
+      "cityId": "city-singapore",
+      "iata": null,
+      "label": {
+        "en": "Singapore",
+        "zh": "新加坡"
+      },
+      "lat": 1.28967,
+      "lon": 103.85007,
+      "coordinateKind": "city_representative_point",
+      "sourceUrl": "https://www.geonames.org/1880252/singapore.html",
+      "sourceLicense": "CC BY 4.0",
+      "retrievedOn": "2026-12-01"
+    },
+    {
+      "id": "city-kuala-lumpur",
+      "cityId": "city-kuala-lumpur",
+      "iata": null,
+      "label": {
+        "en": "Kuala Lumpur",
+        "zh": "吉隆坡"
+      },
+      "lat": 3.1412,
+      "lon": 101.68653,
+      "coordinateKind": "city_representative_point",
+      "sourceUrl": "https://www.geonames.org/1735161/kuala-lumpur.html",
+      "sourceLicense": "CC BY 4.0",
+      "retrievedOn": "2026-12-01"
+    },
+    {
+      "id": "city-shenyang",
+      "cityId": "city-shenyang",
+      "iata": null,
+      "label": {
+        "en": "Shenyang",
+        "zh": "沈阳"
+      },
+      "lat": 41.79222,
+      "lon": 123.43278,
+      "coordinateKind": "city_representative_point",
+      "sourceUrl": "https://www.geonames.org/2034937/shenyang.html",
+      "sourceLicense": "CC BY 4.0",
+      "retrievedOn": "2026-12-01"
+    },
+    {
+      "id": "city-guiyang",
+      "cityId": "city-guiyang",
+      "iata": null,
+      "label": {
+        "en": "Guiyang",
+        "zh": "贵阳"
+      },
+      "lat": 26.58333,
+      "lon": 106.71667,
+      "coordinateKind": "city_representative_point",
+      "sourceUrl": "https://www.geonames.org/1809461/guiyang.html",
+      "sourceLicense": "CC BY 4.0",
+      "retrievedOn": "2026-12-01"
+    },
+    {
+      "id": "city-hangzhou",
+      "cityId": "city-hangzhou",
+      "iata": null,
+      "label": {
+        "en": "Hangzhou",
+        "zh": "杭州"
+      },
+      "lat": 30.29365,
+      "lon": 120.16142,
+      "coordinateKind": "city_representative_point",
+      "sourceUrl": "https://www.geonames.org/1808926/hangzhou.html",
+      "sourceLicense": "CC BY 4.0",
+      "retrievedOn": "2026-12-01"
+    },
+    {
+      "id": "city-hohhot",
+      "cityId": "city-hohhot",
+      "iata": null,
+      "label": {
+        "en": "Hohhot",
+        "zh": "呼和浩特"
+      },
+      "lat": 40.81056,
+      "lon": 111.65222,
+      "coordinateKind": "city_representative_point",
+      "sourceUrl": "https://www.geonames.org/2036892/hohhot.html",
+      "sourceLicense": "CC BY 4.0",
+      "retrievedOn": "2026-12-01"
+    },
+    {
+      "id": "city-shanghai",
+      "cityId": "city-shanghai",
+      "iata": null,
+      "label": {
+        "en": "Shanghai",
+        "zh": "上海"
+      },
+      "lat": 31.22222,
+      "lon": 121.45806,
+      "coordinateKind": "city_representative_point",
+      "sourceUrl": "https://www.geonames.org/1796236/shanghai.html",
+      "sourceLicense": "CC BY 4.0",
+      "retrievedOn": "2026-12-01"
+    }
+  ]
+}

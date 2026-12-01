@@ -1,0 +1,267 @@
+{
+  "schemaVersion": 1,
+  "id": "gol-brazil-domestic-2026",
+  "kind": "trip",
+  "label": {
+    "en": "GOL flights within Brazil, December 2026",
+    "zh": "2026 年 12 月 GOL 巴西境内航班"
+  },
+  "updatedOn": "2026-12-01",
+  "dateRange": {
+    "start": "2026-12-12",
+    "end": "2026-12-15",
+    "precision": "day"
+  },
+  "journeys": [
+    {
+      "id": "rio-foz",
+      "originIata": "GIG",
+      "destinationIata": "IGU",
+      "status": "documented_itinerary",
+      "nonstop": null,
+      "legs": [
+        {
+          "id": "gol-brazil-2026-12-12-g31866-gig-igu",
+          "sequence": 1,
+          "originIata": "GIG",
+          "destinationIata": "IGU",
+          "departureTerminal": "2",
+          "arrivalTerminal": null,
+          "flightCarrierIata": "G3",
+          "operatingCarrierIata": null,
+          "flightNumber": "G31866",
+          "cabin": "economy",
+          "bookingClass": "M",
+          "localDepartureDate": "2026-12-12",
+          "localArrivalDate": "2026-12-12",
+          "scheduledDepartureLocal": "16:10",
+          "scheduledArrivalLocal": "18:25",
+          "scheduledDurationMinutes": 135,
+          "departureTimeZone": "America/Sao_Paulo",
+          "arrivalTimeZone": "America/Sao_Paulo",
+          "scheduledAircraftType": "BOEING 737 MAX",
+          "actualDepartureLocal": null,
+          "actualArrivalLocal": null,
+          "aircraftType": null,
+          "aircraftRegistration": null,
+          "completionStatus": "scheduled",
+          "completionStatusAsOf": "2026-12-01",
+          "fieldStatus": {
+            "originIata": "documented_itinerary",
+            "destinationIata": "documented_itinerary",
+            "departureTerminal": "documented_itinerary",
+            "flightCarrierIata": "documented_flight_designator_prefix",
+            "flightNumber": "documented_itinerary",
+            "cabin": "documented_itinerary",
+            "bookingClass": "documented_itinerary",
+            "localDepartureDate": "documented_itinerary_with_year_from_page_heading",
+            "localArrivalDate": "interpreted_same_day_from_source_times_and_duration",
+            "scheduledDepartureLocal": "documented_itinerary",
+            "scheduledArrivalLocal": "documented_itinerary",
+            "scheduledDurationMinutes": "documented_itinerary",
+            "departureTimeZone": "airport_time_zone_mapping",
+            "arrivalTimeZone": "airport_time_zone_mapping",
+            "scheduledAircraftType": "documented_planned_equipment",
+            "completionStatus": "future_itinerary_as_of_recording_date"
+          },
+          "sourceIds": [
+            "gol-brazil-december-2026-pdf",
+            "gol-brazil-december-2026-itinerary-image"
+          ],
+          "sourceRecord": {
+            "sourceId": "gol-brazil-december-2026-pdf",
+            "page": 1,
+            "locator": "上方第一段：SAÍDA: SÁBADO 12 DEZ / G3 1866",
+            "flightNumberText": "G3 1866",
+            "airlineText": "GOL LINHAS AEREAS",
+            "dateText": "SAÍDA: SÁBADO 12 DEZ",
+            "departureAirportText": "GIG / GALEAO RIO, BRASIL",
+            "arrivalAirportText": "IGU / FOZ IGUAÇU, BRASIL",
+            "departureTimeText": "Partindo às: 16:10",
+            "arrivalTimeText": "Chegando às: 18:25",
+            "durationText": "2hr(s) 15min(s)",
+            "departureTerminalText": "TERMINAL 2",
+            "arrivalTerminalText": "Não disponível",
+            "aircraftText": "BOEING 737 MAX",
+            "fareFamilyText": "LIGHT",
+            "cabinText": "Econômica / M",
+            "seatStatusText": "Não confirmado"
+          },
+          "additionalSourceRecords": [
+            {
+              "sourceId": "gol-brazil-december-2026-itinerary-image",
+              "locator": "upper flight block",
+              "flightNumberText": "G3 1866",
+              "dateText": "Sáb, 12 Dez",
+              "yearExplicit": false,
+              "yearInterpretation": "matched_existing_pdf_with_explicit_2026_heading",
+              "departureAirportText": "GIG",
+              "arrivalAirportText": "IGU",
+              "departureTimeText": "16:10",
+              "arrivalTimeText": "18:25",
+              "durationText": "2h 15min",
+              "airlineText": "GOL LINHAS AEREAS",
+              "serviceText": "Voo direto",
+              "fareFamilyText": "LIGHT",
+              "cabinText": "Econômica",
+              "bookingClassText": "M",
+              "aircraftText": "BOEING 737 MAX",
+              "seatStatusText": "Não confirmado",
+              "departureTerminalText": "TERMINAL 2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "foz-sao-paulo",
+      "originIata": "IGU",
+      "destinationIata": "CGH",
+      "status": "documented_itinerary",
+      "nonstop": null,
+      "legs": [
+        {
+          "id": "gol-brazil-2026-12-15-g31279-igu-cgh",
+          "sequence": 1,
+          "originIata": "IGU",
+          "destinationIata": "CGH",
+          "departureTerminal": null,
+          "arrivalTerminal": null,
+          "flightCarrierIata": "G3",
+          "operatingCarrierIata": null,
+          "flightNumber": "G31279",
+          "cabin": "economy",
+          "bookingClass": "O",
+          "localDepartureDate": "2026-12-15",
+          "localArrivalDate": "2026-12-15",
+          "scheduledDepartureLocal": "12:35",
+          "scheduledArrivalLocal": "14:15",
+          "scheduledDurationMinutes": 100,
+          "departureTimeZone": "America/Sao_Paulo",
+          "arrivalTimeZone": "America/Sao_Paulo",
+          "scheduledAircraftType": "BOEING 737-800 JET",
+          "actualDepartureLocal": null,
+          "actualArrivalLocal": null,
+          "aircraftType": null,
+          "aircraftRegistration": null,
+          "completionStatus": "scheduled",
+          "completionStatusAsOf": "2026-12-01",
+          "fieldStatus": {
+            "originIata": "documented_itinerary",
+            "destinationIata": "documented_itinerary",
+            "flightCarrierIata": "documented_flight_designator_prefix",
+            "flightNumber": "documented_itinerary",
+            "cabin": "documented_itinerary",
+            "bookingClass": "documented_itinerary",
+            "localDepartureDate": "documented_itinerary_with_year_from_page_heading",
+            "localArrivalDate": "interpreted_same_day_from_source_times_and_duration",
+            "scheduledDepartureLocal": "documented_itinerary",
+            "scheduledArrivalLocal": "documented_itinerary",
+            "scheduledDurationMinutes": "documented_itinerary",
+            "departureTimeZone": "airport_time_zone_mapping",
+            "arrivalTimeZone": "airport_time_zone_mapping",
+            "scheduledAircraftType": "documented_planned_equipment",
+            "completionStatus": "future_itinerary_as_of_recording_date"
+          },
+          "sourceIds": [
+            "gol-brazil-december-2026-pdf",
+            "gol-brazil-december-2026-itinerary-image"
+          ],
+          "sourceRecord": {
+            "sourceId": "gol-brazil-december-2026-pdf",
+            "page": 1,
+            "locator": "下方第二段：SAÍDA: TERÇA-FEIRA 15 DEZ / G3 1279",
+            "flightNumberText": "G3 1279",
+            "airlineText": "GOL LINHAS AEREAS",
+            "dateText": "SAÍDA: TERÇA-FEIRA 15 DEZ",
+            "departureAirportText": "IGU / FOZ IGUAÇU, BRASIL",
+            "arrivalAirportText": "CGH / CONGONHAS, BRASIL",
+            "departureTimeText": "Partindo às: 12:35",
+            "arrivalTimeText": "Chegando às: 14:15",
+            "durationText": "1hr(s) 40min(s)",
+            "departureTerminalText": "Não disponível",
+            "arrivalTerminalText": "Não disponível",
+            "aircraftText": "BOEING 737-800 JET",
+            "fareFamilyText": "LIGHT",
+            "cabinText": "Econômica / O",
+            "seatStatusText": "Não confirmado"
+          },
+          "additionalSourceRecords": [
+            {
+              "sourceId": "gol-brazil-december-2026-itinerary-image",
+              "locator": "lower flight block",
+              "flightNumberText": "G3 1279",
+              "dateText": "Ter, 15 Dez",
+              "yearExplicit": false,
+              "yearInterpretation": "matched_existing_pdf_with_explicit_2026_heading",
+              "departureAirportText": "IGU",
+              "arrivalAirportText": "CGH",
+              "departureTimeText": "12:35",
+              "arrivalTimeText": "14:15",
+              "durationText": "1h 40min",
+              "airlineText": "GOL LINHAS AEREAS",
+              "serviceText": "Voo direto",
+              "fareFamilyText": "LIGHT",
+              "cabinText": "Econômica",
+              "bookingClassText": "O",
+              "aircraftText": "BOEING 737-800 JET",
+              "seatStatusText": "Não confirmado"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "research": {
+    "dateInterpretation": "页首明确写 12 DEZ 2026 → 15 DEZ 2026，两段分别为 SÁBADO 12 DEZ 与 TERÇA-FEIRA 15 DEZ，日期及星期一致。到达未另列日期，按同日解释，与起降时刻和来源显示时长一致。",
+    "timeInterpretation": "时刻按机场当地计划时间保存，三地均使用 America/Sao_Paulo；两段来源显示时长分别 135 和 100 分钟，与时区换算一致。中间停留跨多日，两段分开保存，不记为机场中转等待。",
+    "airportInterpretation": "起终点直接使用票面 GIG、IGU、CGH。GIG 为里约 Galeão，IGU 为巴西 Foz Iguaçu，CGH 为 Congonhas；不替换为其他同城或邻近机场，不补造圣保罗至里约等缺失航段。",
+    "carrierInterpretation": "来源显示 GOL LINHAS AEREAS 和 G3 航班号，保存前缀 G3；未单独明确实际执飞方，不据品牌补写 operatingCarrierIata。AMERICAN AIRLINES 只出现在常旅客号栏，不作为本次销售或执飞航司。",
+    "equipmentInterpretation": "票面 BOEING 737 MAX 与 BOEING 737-800 JET 仅保存为计划机型；MAX 没有写具体变体，不补造 MAX 8 或 MAX 9。实际机型与注册号未知。",
+    "seatInterpretation": "Não confirmado 位于 Assentos 座位栏，仅表示座位未确认，不能据此将航班当成无效、取消或未出票。Não disponível 位于未知航站楼栏，对应字段保存 null。",
+    "completionInterpretation": "相对记录日 2026-12-01，两个航段尚未发生，completionStatus 为 scheduled，并保存判断日；未套用此前用户对其他票据的已乘坐确认。",
+    "unresolved": [
+      "最终是否按预订乘坐、实际起降及实际执飞方",
+      "最终机型、注册号、具体座位和未提供的航站楼"
+    ],
+    "additionalScreenshotCrosscheck": {
+      "sourceIds": [
+        "gol-brazil-december-2026-itinerary-image",
+        "gol-brazil-december-2026-pdf"
+      ],
+      "matchedLegIds": [
+        "gol-brazil-2026-12-12-g31866-gig-igu",
+        "gol-brazil-2026-12-15-g31279-igu-cgh"
+      ],
+      "note": "New screenshot matches both existing flight numbers, routes, month/day, weekdays, local times, durations, booking classes and planned equipment. Screenshot year is not explicit; 2026 remains based on the PDF. Original PDF source and all canonical fields retained; only new source records appended, no new legs. Voo direto retained as source wording."
+    }
+  },
+  "sources": [
+    {
+      "id": "gol-brazil-december-2026-pdf",
+      "type": "user_supplied_itinerary_pdf",
+      "recordedOn": "2026-12-01",
+      "originalPath": "D:/OneDrive - Northwestern University/File/26Brazil/Transport/Reserva de viagem 12 Dezembro para TUORUI PENG.pdf",
+      "originalFileName": "Reserva de viagem 12 Dezembro para TUORUI PENG.pdf",
+      "sha256": "6e1e7a687d31c84325e4404e5ff769ba417cd0dfd81b9df20005b2412290748b",
+      "pageCount": 1,
+      "reviewedPages": [
+        1
+      ],
+      "accessMethod": "pdf_text_and_rendered_page_review",
+      "finding": "2026-12-12 G3 1866 GIG-IGU，16:10-18:25，2h15m，经济舱 M；2026-12-15 G3 1279 IGU-CGH，12:35-14:15，1h40m，经济舱 O；均 LIGHT 票价。",
+      "limitation": "来源为预订行程，不证明未来实际运行。原 PDF 保留在用户原目录，仅记录路径、哈希与页码；不录入订位码、票号、常旅客号。"
+    },
+    {
+      "id": "gol-brazil-december-2026-itinerary-image",
+      "type": "user_supplied_itinerary_screenshot",
+      "recordedOn": "2026-12-01",
+      "file": "assets-src/flight-evidence/2026-gol-brazil-domestic-itinerary.png",
+      "originalFileName": "codex-clipboard-678f7dd4-8c56-4114-8061-25ae41dee125.png",
+      "sha256": "aa0a499978d8ce2e86063caa7d30b43d8ed59f9ffc5f3afe7eda4967406dbcdb",
+      "accessMethod": "visual_transcription",
+      "finding": "G3 1866 GIG-IGU 12 Dec 16:10-18:25, 2h15m, M, BOEING 737 MAX; G3 1279 IGU-CGH 15 Dec 12:35-14:15, 1h40m, O, BOEING 737-800 JET. Both LIGHT / Voo direto.",
+      "limitation": "Screenshot gives month/day and weekdays, without a year; matched to the same two flights in the existing PDF with explicit 2026 heading. Seat status refers to seat assignment only. Frequent-flyer details are not transcribed; actual operation remains unknown."
+    }
+  ]
+}

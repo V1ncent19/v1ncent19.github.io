@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 1,
+  "id": "chicago-boston-2024",
+  "kind": "trip",
+  "label": {
+    "en": "Chicago-Boston round trip, June-July 2024",
+    "zh": "2024 年 6-7 月芝加哥—波士顿往返"
+  },
+  "updatedOn": "2026-12-01",
+  "date": {
+    "year": 2024,
+    "precision": "day",
+    "departureLocalDate": "2024-06-28",
+    "returnLocalDate": "2024-07-03",
+    "sourceIds": ["united-trip-summary-image"]
+  },
+  "journeys": [
+    {
+      "id": "outbound",
+      "originIata": "ORD",
+      "destinationIata": "BOS",
+      "status": "documented_itinerary",
+      "nonstop": true,
+      "legs": [
+        {
+          "id": "chicago-boston-2024-outbound-1",
+          "sequence": 1,
+          "originIata": "ORD",
+          "destinationIata": "BOS",
+          "flightCarrierIata": "UA",
+          "operatingCarrierIata": null,
+          "flightNumber": "UA378",
+          "localDepartureDate": "2024-06-28",
+          "localArrivalDate": "2024-06-28",
+          "scheduledDepartureLocal": "13:57",
+          "scheduledArrivalLocal": "17:32",
+          "scheduledDurationMinutes": 155,
+          "departureTimeZone": "America/Chicago",
+          "arrivalTimeZone": "America/New_York",
+          "actualDepartureLocal": null,
+          "actualArrivalLocal": null,
+          "aircraftType": null,
+          "aircraftRegistration": null,
+          "cabin": "economy",
+          "bookingClass": "L",
+          "fieldStatus": {
+            "originIata": "documented_itinerary",
+            "destinationIata": "documented_itinerary",
+            "flightCarrierIata": "documented_itinerary",
+            "flightNumber": "documented_itinerary",
+            "localDepartureDate": "documented_itinerary",
+            "localArrivalDate": "documented_itinerary",
+            "scheduledDepartureLocal": "documented_itinerary",
+            "scheduledArrivalLocal": "documented_itinerary",
+            "scheduledDurationMinutes": "documented_itinerary",
+            "departureTimeZone": "airport_time_zone_mapping",
+            "arrivalTimeZone": "airport_time_zone_mapping"
+          },
+          "sourceIds": ["united-trip-summary-image"],
+          "sourceRecord": {
+            "sourceId": "united-trip-summary-image",
+            "locator": "截图上方：Fri, Jun 28, 2024 / UA 378",
+            "departureTimeText": "1:57 pm",
+            "arrivalTimeText": "5:32 pm",
+            "durationText": "2h 35m",
+            "serviceText": "Nonstop; United Economy (L)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "return",
+      "originIata": "BOS",
+      "destinationIata": "ORD",
+      "status": "documented_itinerary",
+      "nonstop": true,
+      "legs": [
+        {
+          "id": "chicago-boston-2024-return-1",
+          "sequence": 1,
+          "originIata": "BOS",
+          "destinationIata": "ORD",
+          "flightCarrierIata": "UA",
+          "operatingCarrierIata": null,
+          "flightNumber": "UA357",
+          "localDepartureDate": "2024-07-03",
+          "localArrivalDate": "2024-07-03",
+          "scheduledDepartureLocal": "15:17",
+          "scheduledArrivalLocal": "17:05",
+          "scheduledDurationMinutes": 168,
+          "departureTimeZone": "America/New_York",
+          "arrivalTimeZone": "America/Chicago",
+          "actualDepartureLocal": null,
+          "actualArrivalLocal": null,
+          "aircraftType": null,
+          "aircraftRegistration": null,
+          "cabin": "economy",
+          "bookingClass": "K",
+          "fieldStatus": {
+            "originIata": "documented_itinerary",
+            "destinationIata": "documented_itinerary",
+            "flightCarrierIata": "documented_itinerary",
+            "flightNumber": "documented_itinerary",
+            "localDepartureDate": "documented_itinerary",
+            "localArrivalDate": "documented_itinerary",
+            "scheduledDepartureLocal": "documented_itinerary",
+            "scheduledArrivalLocal": "documented_itinerary",
+            "scheduledDurationMinutes": "documented_itinerary",
+            "departureTimeZone": "airport_time_zone_mapping",
+            "arrivalTimeZone": "airport_time_zone_mapping"
+          },
+          "sourceIds": ["united-trip-summary-image"],
+          "sourceRecord": {
+            "sourceId": "united-trip-summary-image",
+            "locator": "截图下方：Wed, Jul 03, 2024 / UA 357",
+            "departureTimeText": "3:17 pm",
+            "arrivalTimeText": "5:05 pm",
+            "durationText": "2h 48m",
+            "serviceText": "Nonstop; United Economy (K)"
+          }
+        }
+      ]
+    }
+  ],
+  "research": {
+    "timeInterpretation": "按行程单惯例将起降时刻解释为各机场当地时间；ORD 使用 America/Chicago，BOS 使用 America/New_York。截图未明确标注时区，此解释与两段显示时长一致。截图为 Trip summary，保存为计划时刻，实际起降时刻保持未知。",
+    "dateInterpretation": "两段日期直接取自截图；按当地时刻与所列时长核对，抵达均为起飞当地同一日。",
+    "completionInterpretation": "用户在恢复历史飞行的对话中提供该行程，已作为行程单记录保存；截图本身不证明实际登机、是否改签或最终运行状态。",
+    "carrierInterpretation": "截图显示 United 与 UA 航班号，没有单列实际执飞航司，不据此补写 operatingCarrierIata。",
+    "unresolved": ["实际起降时间、是否发生行程变更及最终运行状态", "实际执飞航司、机型及注册号"]
+  },
+  "sources": [
+    {
+      "id": "united-trip-summary-image",
+      "type": "user_supplied_itinerary_screenshot",
+      "file": "assets-src/flight-evidence/2024-chicago-boston-trip-summary.png",
+      "sha256": "56ad52e636e39ab0be69f778ac18d0625b3d3771b01b75ba7c990d121e93008b",
+      "recordedOn": "2026-12-01",
+      "accessMethod": "visual_transcription",
+      "finding": "United Trip summary：2024-06-28 UA378 ORD-BOS，13:57-17:32，2h35m；2024-07-03 UA357 BOS-ORD，15:17-17:05，2h48m。两段 Nonstop，经济舱订座等级分别 L 与 K。",
+      "limitation": "行程单截图仅证明所列计划安排；没有登机记录、实际运行时间、机型或注册号。"
+    }
+  ]
+}

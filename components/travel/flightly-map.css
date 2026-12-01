@@ -1,0 +1,58 @@
+/* Hallmark · component: flight map · genre: editorial · theme: existing Travel · states: static data + interactive selection · contrast: pass · v2.0.0 */
+/* critique: Give the routes the contrast; keep land, tools and labels subordinate to one map. */
+.flightly-map {
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  color: var(--ink);
+  background: var(--surface-tint);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+}
+.flightly-viewport { overflow: hidden; touch-action: pan-y pinch-zoom; border-radius: inherit; cursor: grab; }
+.flightly-viewport[data-zoomed="true"] { cursor: grab; touch-action: none; }
+.flightly-viewport[data-dragging="true"] { cursor: grabbing; }
+.flightly-svg { display: block; width: 100%; height: 100%; }
+.flightly-world { transition: transform 220ms ease-out; }
+.flightly-viewport[data-direct-motion="true"] .flightly-world { transition: none; }
+.flightly-land { fill: var(--line); stroke: var(--line); stroke-width: 0.35; vector-effect: non-scaling-stroke; }
+.flightly-route { fill: none; cursor: pointer; }
+.flightly-route-ink { stroke: var(--brand-strong); opacity: 0.58; transition: opacity 160ms ease; pointer-events: none; }
+.flightly-route-hit { stroke: transparent; stroke-width: 12; pointer-events: stroke; }
+.flightly-route[data-muted="true"] .flightly-route-ink { opacity: 0.12; }
+.flightly-route[data-active="true"] .flightly-route-ink { opacity: 1; stroke: var(--brand-strong); }
+.flightly-airport { cursor: pointer; outline: none; }
+.flightly-airport-hit { fill: transparent; }
+.flightly-airport-dot { fill: var(--brand-strong); stroke: var(--surface); stroke-width: 1; pointer-events: none; transition: opacity 160ms ease; }
+.flightly-airport[data-muted="true"] .flightly-airport-dot { opacity: 0.35; }
+.flightly-airport[data-active="true"] .flightly-airport-dot { fill: var(--ink); stroke-width: 1.5; }
+.flightly-airport:focus-visible .flightly-airport-hit { fill: var(--brand-soft); stroke: var(--ink); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.flightly-route:focus-visible { outline: none; }
+.flightly-route:focus-visible .flightly-route-ink { stroke: var(--ink); stroke-width: 2.5 !important; opacity: 1; }
+.flightly-viewport:focus-visible { outline: 2px solid var(--brand-strong); outline-offset: 4px; }
+.flightly-tools { position: absolute; right: 12px; top: 12px; display: flex; background: var(--surface); border: 1px solid var(--line-strong); border-radius: 3px; }
+.flightly-tools button { display: grid; place-items: center; width: 36px; height: 36px; color: var(--muted); cursor: pointer; transition: color 160ms ease, background-color 160ms ease; }
+.flightly-tools button + button { border-left: 1px solid var(--line); }
+.flightly-tools button:hover:not(:disabled) { color: var(--brand-strong); background: var(--surface-tint); }
+.flightly-tools button:active:not(:disabled) { color: var(--ink); background: var(--surface-sink); }
+.flightly-tools button:disabled { opacity: 0.4; cursor: default; }
+.flightly-tools button:focus-visible { outline: 2px solid var(--brand-strong); outline-offset: 3px; }
+.flightly-caption { position: absolute; bottom: 12px; left: 12px; max-width: calc(100% - 24px); padding: 8px 12px; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 3px; font-family: var(--font-ui); font-size: 12px; line-height: 1.6; opacity: 0; pointer-events: none; transition: opacity 160ms ease; }
+.flightly-caption[data-visible="true"] { opacity: 1; }
+.flightly-caption.flightly-airport-panel { display: flex; flex-direction: column; bottom: auto; padding: 0; pointer-events: auto; z-index: 1; overflow: hidden; }
+.flightly-airport-panel-heading { padding: 8px 12px; font-weight: 600; border-bottom: 1px solid var(--line); }
+.flightly-airport-panel-body { min-height: 0; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; padding: 8px 12px; }
+.flightly-airport-panel-body:focus-visible { outline: 2px solid var(--brand-strong); outline-offset: -2px; }
+.flightly-airport-panel-body section + section { margin-top: 12px; }
+.flightly-airport-panel-body h3 { color: var(--muted); font-family: inherit; font-size: inherit; font-weight: 500; margin-bottom: 4px; }
+.flightly-airport-panel-body ul { list-style: none; margin: 0; padding: 0; }
+.flightly-airport-panel-body li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; padding-block: 4px; }
+.flightly-destination-code { color: var(--faint); font-size: 11px; }
+@media (max-width: 639px) {
+  .flightly-tools { right: 8px; top: 8px; }
+  .flightly-tools button { width: 36px; height: 36px; }
+  .flightly-caption { left: 8px; bottom: 8px; max-width: calc(100% - 16px); font-size: 11px; padding: 4px 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flightly-map *, .flightly-map *::before, .flightly-map *::after { transition: none; }
+}

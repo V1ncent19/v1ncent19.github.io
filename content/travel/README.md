@@ -8,6 +8,7 @@ from these folders; no central card registry is needed.
 ```
 content/travel/
   gallery/items.json        gallery text and photo metadata
+  flights/                 index.json, per-trip flight records, README.md
   ptes-2025/               card.json, trip.json, scenes.json, attractions.json
   just-because/            card.json, story.json
   guatemala-2026/          card.json, story.json
@@ -35,6 +36,8 @@ into the initial page bundle. `npm run sync:data` mirrors it byte for byte from
 `generated/` during `predev` and `prebuild`.
 
 ## Editing a trip
+
+个人航线档案另存于 `flights/`，入口是 `flights/index.json`，录入说明见 [Flightly 航线档案](flights/README.md)。每趟旅行一个 JSON，正式航段与恢复研究分别保留在 `journeys[].legs` 和 `research` 中。该目录没有 `card.json`，不作为 Wanderlogue 注册；服务端派生正式历史航线地图，显示在中英文 Travel 的 Stories & frames 前，原始档案不发布。
 
 The journeys are called **Wanderlogues**, with the shared CTA **Read the Wanderlogue** (Chinese: 阅读碎碎念) in `lib/i18n.ts`. Keep the descriptive line above the link in each trip's `cardMeta`; it can describe a 3D terrain map or pilgrimage. The title, cover, stops, flags and optional `cardFacts` also stay in `card.json`; `cardCta` no longer overrides the reading link. `getTripCards()` reads the cards when a server page renders, so refreshing a development page picks up new cover and metadata values without restarting Next.
 

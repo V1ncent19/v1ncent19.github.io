@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "trips": [
+    {
+      "id": "europe-2014-summer",
+      "file": "2014-europe.json"
+    },
+    {
+      "id": "united-activity-2025-2026",
+      "kind": "activity_import",
+      "file": "united-activity-2025-2026.json"
+    },
+    {
+      "id": "chicago-boston-2024",
+      "kind": "trip",
+      "file": "2024-chicago-boston.json"
+    },
+    {
+      "id": "frontier-new-york-chicago-2025",
+      "kind": "trip",
+      "file": "2025-frontier-new-york-chicago.json"
+    },
+    {
+      "id": "umetrip-history-2017-2026",
+      "kind": "history_import",
+      "file": "umetrip-history-2017-2026.json"
+    },
+    {
+      "id": "chicago-paris-2024",
+      "kind": "trip",
+      "file": "2024-chicago-paris.json"
+    },
+    {
+      "id": "alaska-activity-2025-2026",
+      "kind": "activity_import",
+      "file": "alaska-activity-2025-2026.json"
+    },
+    {
+      "id": "eva-hong-kong-taipei-chicago-2023",
+      "kind": "trip",
+      "file": "2023-eva-hong-kong-taipei-chicago.json"
+    },
+    {
+      "id": "document-itineraries-2025-2026",
+      "kind": "itinerary_import",
+      "file": "document-itineraries-2025-2026.json"
+    },
+    {
+      "id": "copa-chicago-rio-2026",
+      "kind": "trip",
+      "file": "2026-copa-chicago-rio.json"
+    },
+    {
+      "id": "cairo-aswan-2026",
+      "kind": "trip",
+      "file": "2026-cairo-aswan.json"
+    },
+    {
+      "id": "gol-brazil-domestic-2026",
+      "kind": "trip",
+      "file": "2026-gol-brazil-domestic.json"
+    },
+    {
+      "id": "southwest-chicago-new-york-2023",
+      "kind": "trip",
+      "file": "2023-southwest-chicago-new-york.json"
+    }
+  ],
+  "routeMemories": [
+    {
+      "id": "route-memories-2026-12-01",
+      "file": "route-memories-2026-12-01.json"
+    }
+  ]
+}

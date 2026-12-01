@@ -1,0 +1,157 @@
+{
+  "schemaVersion": 1,
+  "id": "southwest-chicago-new-york-2023",
+  "kind": "trip",
+  "label": {
+    "en": "Chicago Midway-New York LaGuardia round trip, December 2023",
+    "zh": "2023 年 12 月芝加哥中途机场—纽约拉瓜迪亚往返"
+  },
+  "updatedOn": "2026-12-01",
+  "date": {
+    "year": 2023,
+    "precision": "day",
+    "departureLocalDate": "2023-12-20",
+    "returnLocalDate": "2023-12-27",
+    "sourceIds": [
+      "southwest-december-2023-email"
+    ]
+  },
+  "journeys": [
+    {
+      "id": "outbound",
+      "originIata": "MDW",
+      "destinationIata": "LGA",
+      "status": "documented_itinerary",
+      "nonstop": null,
+      "legs": [
+        {
+          "id": "southwest-chicago-new-york-2023-outbound-1",
+          "sequence": 1,
+          "originIata": "MDW",
+          "destinationIata": "LGA",
+          "flightCarrierIata": "WN",
+          "operatingCarrierIata": null,
+          "flightNumber": "WN2124",
+          "localDepartureDate": "2023-12-20",
+          "localArrivalDate": "2023-12-20",
+          "scheduledDepartureLocal": "13:35",
+          "scheduledArrivalLocal": "16:35",
+          "scheduledDurationMinutes": 120,
+          "departureTimeZone": "America/Chicago",
+          "arrivalTimeZone": "America/New_York",
+          "actualDepartureLocal": null,
+          "actualArrivalLocal": null,
+          "aircraftType": null,
+          "aircraftRegistration": null,
+          "fieldStatus": {
+            "originIata": "documented_itinerary",
+            "destinationIata": "documented_itinerary",
+            "flightCarrierIata": "inferred_from_email_brand_domain",
+            "flightNumber": "documented_number_with_inferred_carrier_prefix_and_normalized_leading_zero",
+            "localDepartureDate": "documented_itinerary",
+            "localArrivalDate": "interpreted_same_day_consistent_with_source_duration",
+            "scheduledDepartureLocal": "documented_itinerary",
+            "scheduledArrivalLocal": "documented_itinerary",
+            "scheduledDurationMinutes": "documented_itinerary",
+            "departureTimeZone": "airport_time_zone_mapping",
+            "arrivalTimeZone": "airport_time_zone_mapping"
+          },
+          "sourceIds": [
+            "southwest-december-2023-email"
+          ],
+          "sourceRecord": {
+            "sourceId": "southwest-december-2023-email",
+            "locator": "Flight 1",
+            "dateText": "Wednesday, 12/20/2023",
+            "flightNumberText": "# 2124",
+            "departureAirportText": "MDW Chicago (Midway)",
+            "arrivalAirportText": "LGA NYC (LaGuardia)",
+            "departureTimeText": "01:35 PM",
+            "arrivalTimeText": "04:35 PM",
+            "durationText": "2h",
+            "fareProductText": "Wanna Get Away®"
+          }
+        }
+      ]
+    },
+    {
+      "id": "return",
+      "originIata": "LGA",
+      "destinationIata": "MDW",
+      "status": "documented_itinerary",
+      "nonstop": null,
+      "legs": [
+        {
+          "id": "southwest-chicago-new-york-2023-return-1",
+          "sequence": 1,
+          "originIata": "LGA",
+          "destinationIata": "MDW",
+          "flightCarrierIata": "WN",
+          "operatingCarrierIata": null,
+          "flightNumber": "WN255",
+          "localDepartureDate": "2023-12-27",
+          "localArrivalDate": "2023-12-27",
+          "scheduledDepartureLocal": "21:25",
+          "scheduledArrivalLocal": "22:55",
+          "scheduledDurationMinutes": 150,
+          "departureTimeZone": "America/New_York",
+          "arrivalTimeZone": "America/Chicago",
+          "actualDepartureLocal": null,
+          "actualArrivalLocal": null,
+          "aircraftType": null,
+          "aircraftRegistration": null,
+          "fieldStatus": {
+            "originIata": "documented_itinerary",
+            "destinationIata": "documented_itinerary",
+            "flightCarrierIata": "inferred_from_email_brand_domain",
+            "flightNumber": "documented_number_with_inferred_carrier_prefix_and_normalized_leading_zero",
+            "localDepartureDate": "documented_itinerary",
+            "localArrivalDate": "interpreted_same_day_consistent_with_source_duration",
+            "scheduledDepartureLocal": "documented_itinerary",
+            "scheduledArrivalLocal": "documented_itinerary",
+            "scheduledDurationMinutes": "documented_itinerary",
+            "departureTimeZone": "airport_time_zone_mapping",
+            "arrivalTimeZone": "airport_time_zone_mapping"
+          },
+          "sourceIds": [
+            "southwest-december-2023-email"
+          ],
+          "sourceRecord": {
+            "sourceId": "southwest-december-2023-email",
+            "locator": "Flight 2",
+            "dateText": "Wednesday, 12/27/2023",
+            "flightNumberText": "# 0255",
+            "departureAirportText": "LGA NYC (LaGuardia)",
+            "arrivalAirportText": "MDW Chicago (Midway)",
+            "departureTimeText": "09:25 PM",
+            "arrivalTimeText": "10:55 PM",
+            "durationText": "2h 30m",
+            "fareProductText": "Wanna Get Away®"
+          }
+        }
+      ]
+    }
+  ],
+  "research": {
+    "dateInterpretation": "两段来源明确给出 2023 年月日和星期，12 月 20 日与 27 日均为周三；到达按同日解释，与来源显示时长和时区差一致。",
+    "timeInterpretation": "计划时刻按当地时间保存：MDW 为 America/Chicago、LGA 为 America/New_York。去程 13:35-16:35 对应 2h，回程 21:25-22:55 对应 2h30m；实际起降未知。",
+    "carrierInterpretation": "邮件中的 Southwest 资源域名 t.ifly.southwest.com 及 Wanna Get Away 品牌支持 WN 前缀；正文只显示数字航班号，0255 规范化为 WN255，保留原号。不据品牌补写实际执飞方。",
+    "airportInterpretation": "按来源明确机场代码保存 MDW / LGA，不合并为 ORD / JFK / EWR；城市层面为芝加哥—纽约往返，机场层面 MDW-LGA-MDW 也完整闭环。",
+    "completionInterpretation": "用户在恢复历史飞行的上下文提供邮件行程，保存为 documented_itinerary。未将此前其他票据的已乘坐确认套用到本次邮件。",
+    "unresolved": [
+      "实际起降、最终运行和乘坐状态",
+      "实际执飞航司、机型、注册号与航站楼"
+    ]
+  },
+  "sources": [
+    {
+      "id": "southwest-december-2023-email",
+      "type": "user_supplied_itinerary_excerpt",
+      "recordedOn": "2026-12-01",
+      "accessMethod": "transcribed_user_message",
+      "brandEvidenceDomain": "t.ifly.southwest.com",
+      "text": "Flight 1: Wednesday, 12/20/2023; Est. Travel Time: 2h; Wanna Get Away®; FLIGHT # 2124; DEPARTS MDW 01:35 PM Chicago (Midway); ARRIVES LGA 04:35 PM NYC (LaGuardia).\nFlight 2: Wednesday, 12/27/2023; Est. Travel Time: 2h 30m; Wanna Get Away®; FLIGHT # 0255; DEPARTS LGA 09:25 PM NYC (LaGuardia); ARRIVES MDW 10:55 PM Chicago (Midway).",
+      "limitation": "只保存用户贴出的行程正文及品牌域名，不保存或访问个性化邮件跟踪链接；原文没有单列执飞方、实际运行时刻或时区。"
+    }
+  ]
+}

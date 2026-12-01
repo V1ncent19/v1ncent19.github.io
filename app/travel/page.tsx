@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { SectionMark } from "@/components/layout/section-mark";
 import { HubHoverLink } from "@/components/travel/hub-hover-link";
 import { PlaygroundIntro } from "@/components/travel/playground-intro";
+import { FlightlySection } from "@/components/travel/flightly-section";
+import { TravelSectionHeading } from "@/components/travel/travel-section-heading";
 import { GalleryView, type GalleryStoryTile } from "@/components/gallery/gallery-view";
 import { getGalleryItems, getTravel } from "@/lib/content";
 import { blogPostPath, getBlogPosts } from "@/lib/blog";
@@ -126,21 +128,17 @@ export default function TravelPage() {
         </header>
 
         <PlaygroundIntro lang="en" />
+        <FlightlySection lang="en" />
 
         {/* ---- Stories & frames: story tiles and photos share the embedded
             gallery's featured/date ordering, toolbar and lightbox. ---- */}
         <section className="mt-12" aria-label="Stories and frames">
-          <div className="mb-6 border-b border-line pb-3">
-            <h2 className="flex scroll-mt-28 items-center gap-3.5 text-2xl font-semibold tracking-tight">
-              <SectionMark id="stories-and-frames" />
-              Stories &amp; frames
-            </h2>
+          <TravelSectionHeading id="stories-and-frames">Stories &amp; frames</TravelSectionHeading>
             {/* <p className="mt-3 max-w-[62ch] leading-relaxed text-muted">
               Featured trip logs and photos share one chronological collection;
               the food diary sits at its own date in the stream. Every frame
               opens its story, coordinates and full-resolution download.
             </p> */}
-          </div>
           <GalleryView
             lang="en"
             items={galleryItems}
