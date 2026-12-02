@@ -25,6 +25,68 @@ const base = process.env.FLIGHTLY_BASE_URL?.replace(/\/$/, "") || `http://127.0.
 const browser = await chromium.launch({ headless: true, executablePath: process.env.CHROME_PATH,
   args: ["--no-proxy-server", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"] });
 const results = [];
+async function checkContentHeight(page, width) {
+  await page.mouse.move(0, 0);
+  // Revisit a short list after a long one to catch stale measured heights.
+  for (const id of ["JFK", "HND", "TPE", "SZX", "TPE"]) {
+    await page.keyboard.press("Escape");
+    await page.evaluate(() => document.activeElement?.blur());
+    await page.locator(`[data-feature="airport:${id}"]`).focus();
+    const panel = page.locator(".flightly-airport-panel");
+    const metrics = await panel.evaluate(el => ({
+      height: el.getBoundingClientRect().height,
+      columns: [...el.querySelectorAll(".flightly-airport-column")].map(column => {
+        const body = column.querySelector(".flightly-airport-panel-body");
+        const list = body.firstElementChild.getBoundingClientRect();
+        const frame = body.getBoundingClientRect();
+        return { id: column.dataset.airportId, overflow: body.scrollHeight - body.clientHeight,
+          bottom: list.bottom - frame.bottom };
+      }),
+    }));
+    if (id === "SZX") {
+      for (const source of ["SZX", "HKG"]) assert(metrics.columns.find(column => column.id === source).overflow > 0,
+        `${source}: genuinely long lists still scroll`);
+      assert.equal(metrics.columns.find(column => column.id === "CAN").overflow, 0, "A short neighboring column never needs scrolling");
+    } else {
+      assert(metrics.height < (width === 390 ? 260 : 340), `${id}: short lists shrink below the height cap`);
+      for (const column of metrics.columns) {
+        assert.equal(column.overflow, 0, `${column.id}: complete short list has no scroll range`);
+        assert(column.bottom <= 0, `${column.id}: last row fits without fractional clipping`);
+      }
+    }
+  }
+  await page.keyboard.press("Escape");
+  await page.evaluate(() => document.activeElement?.blur());
+}
+async function checkRouteFocusIndicator(page) {
+  // A real pointer click focuses the SVG group without :focus-visible. The
+  // browser's default rectangular outline must be suppressed in that state too.
+  const target = await page.evaluate(() => {
+    for (const group of document.querySelectorAll('[data-world-copy="0"] .flightly-route')) {
+      const hit = group.querySelector('.flightly-route-hit');
+      for (let fraction = .15; fraction < .9; fraction += .15) {
+        const p = hit.getPointAtLength(hit.getTotalLength() * fraction).matrixTransform(hit.getScreenCTM());
+        if (document.elementFromPoint(p.x, p.y)?.closest('.flightly-route') === group)
+          return { id: group.dataset.feature, x: p.x, y: p.y };
+      }
+    }
+    return null;
+  });
+  assert(target, "A route has a directly clickable point");
+  await page.mouse.click(target.x, target.y);
+  const route = page.locator(`[data-feature="${target.id}"]`);
+  assert(await route.evaluate(el => document.activeElement === el));
+  assert.equal(await route.evaluate(el => getComputedStyle(el).outlineStyle), "none", "Pointer focus never draws the black SVG box");
+  await page.keyboard.press("ArrowRight");
+  assert(await page.evaluate(() => {
+    const active = document.activeElement;
+    return active.classList.contains("flightly-route") && active.matches(":focus-visible") &&
+      getComputedStyle(active).outlineStyle === "none" &&
+      parseFloat(getComputedStyle(active.querySelector('.flightly-route-ink')).strokeWidth) >= 2.5;
+  }), "Keyboard focus remains visible as a highlighted route");
+  await page.keyboard.press("Escape");
+  await page.evaluate(() => document.activeElement?.blur());
+}
 async function checkAirportHoverBridge(page) {
   for (const id of ["ORD", "FCO"]) {
     await page.keyboard.press("Escape");
@@ -45,13 +107,75 @@ async function checkAirportHoverBridge(page) {
       assert.equal(await panel.count(), 1, `${id}: slow diagonal movement through the triangle keeps the panel open`);
       assert((await panel.innerText()).includes(id), "crossing map features does not replace the active airport inside its triangle");
     }
-    await panel.locator(".flightly-airport-panel-body").hover();
+    await panel.locator(".flightly-airport-panel-body").first().hover();
     await page.waitForTimeout(280);
     assert.equal(await panel.count(), 1);
     const map = await page.locator(".flightly-viewport").boundingBox();
     await page.mouse.move(map.x + 12, map.y + map.height - 12);
     await page.waitForFunction(() => !document.querySelector(".flightly-airport-panel"), null, { timeout: 1500 });
   }
+}
+async function checkSharedAirportRegions(page, width) {
+  const cases = [["HKG--SZX--CAN", ["HKG", "SZX", "CAN"]], ["ORD--MDW", ["ORD", "MDW"]],
+    ["JFK--LGA--EWR", ["JFK", "LGA", "EWR"]], ["PEK--PKX", ["PEK", "PKX"]],
+    ["SHA--PVG", ["SHA", "PVG"]], ["HND--NRT", ["HND", "NRT"]]];
+  for (const [group, ids] of cases) {
+    await page.keyboard.press('Escape'); await page.evaluate(() => document.activeElement?.blur());
+    await page.mouse.move(0, 0);
+    const point = await page.evaluate(({ group, ids, width }) => {
+      const region = document.querySelector(`[data-world-copy="0"] [data-hover-group="${group}"]`);
+      const path = region.querySelector('path'), b = path.getBoundingClientRect();
+      const centers = [...document.querySelectorAll('[data-world-copy="0"] .flightly-airport')].map(el => {
+        const box = el.getBoundingClientRect();
+        return { id: el.dataset.feature.slice(8), x: box.x + box.width / 2, y: box.y + box.height / 2 };
+      });
+      if (width === 390) { const p = centers.find(p => p.id === ids[0]); return { x: p.x, y: p.y }; }
+      for (let y = b.top - 11.5; y <= b.bottom + 11.5; y += .5) for (let x = b.left - 11.5; x <= b.right + 11.5; x += .5) {
+        const nearest = [...centers].sort((a, b) => Math.hypot(x - a.x, y - a.y) - Math.hypot(x - b.x, y - b.y))[0];
+        if (ids.includes(nearest.id) && Math.hypot(x - nearest.x, y - nearest.y) > 10.2 &&
+          document.elementFromPoint(x, y)?.closest('[data-hover-group]')) return { x, y };
+      }
+      return null;
+    }, { group, ids, width });
+    assert(point, `${group}: shared hit area extends beyond individual airport circles`);
+    if (width === 390) await page.touchscreen.tap(point.x, point.y);
+    else await page.mouse.move(point.x, point.y);
+    const panel = page.locator('.flightly-airport-panel');
+    await panel.waitFor();
+    const shown = await panel.locator('[data-airport-id]').evaluateAll(nodes => nodes.map(node => node.dataset.airportId));
+    assert.deepEqual([...shown].sort(), [...ids].sort());
+    if (width === 1440) {
+      for (const id of ids) {
+        const marker = await page.locator(`[data-feature="airport:${id}"]`).boundingBox();
+        await page.mouse.move(marker.x + marker.width / 2, marker.y + marker.height / 2);
+        await page.waitForTimeout(250);
+        assert.deepEqual(await panel.locator('[data-airport-id]').evaluateAll(nodes => nodes.map(node => node.dataset.airportId)), shown,
+          'Moving within the shared region neither dismisses nor reorders the columns');
+      }
+    }
+  }
+  await page.keyboard.press('Escape'); await page.evaluate(() => document.activeElement?.blur());
+}
+
+async function checkMobileColumns(page) {
+  await page.locator('[data-feature="airport:SZX"]').focus();
+  await page.keyboard.press('Enter');
+  const columns = page.locator('.flightly-airport-panel-columns');
+  assert(await columns.evaluate(el => el.scrollWidth > el.clientWidth));
+  const box = await columns.boundingBox();
+  const before = await page.locator('.flightly-world').getAttribute('transform');
+  const scroll = await page.evaluate(() => scrollY);
+  const cdp = await page.context().newCDPSession(page);
+  const y = box.y + Math.min(35, box.height / 2);
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: box.x + box.width * .85, y, id: 1 }] });
+  for (let i = 1; i <= 8; i++) await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove',
+    touchPoints: [{ x: box.x + box.width * (.85 - .65 * i / 8), y, id: 1 }] });
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+  await page.waitForFunction(() => document.querySelector('.flightly-airport-panel-columns').scrollLeft > 80);
+  assert.equal(await page.locator('.flightly-world').getAttribute('transform'), before);
+  assert.equal(await page.evaluate(() => scrollY), scroll);
+  await cdp.detach();
+  await page.keyboard.press('Escape'); await page.evaluate(() => document.activeElement?.blur());
 }
 async function checkWrappedNavigation(page, lang) {
   const viewport = page.locator(".flightly-viewport");
@@ -158,6 +282,8 @@ try {
     assert.equal(await page.locator('[data-world-copy]').count(), 3);
     assert.equal(await page.locator('.flightly-airport[tabindex="0"], .flightly-route[tabindex="0"]').count(), 1);
     assert.equal(await page.locator(".flightly-tools button").count(), 3);
+    await checkRouteFocusIndicator(page);
+    await checkContentHeight(page, width);
     assert(await page.locator(".flightly-route-ink").first().evaluate(el => parseFloat(getComputedStyle(el).strokeWidth) >= 1.3), "route ink is slightly thicker");
     assert.equal(await page.locator('[data-feature="route:FCO--HKG"]').count(), 1);
     assert.equal(await page.locator('[data-feature="route:PVG--SZX"]').count(), 1);
@@ -176,42 +302,51 @@ try {
     const shenzhen = page.locator('[data-feature="airport:SZX"]');
     await shenzhen.focus();
     const airportPanel = page.locator(".flightly-airport-panel");
-    assert.equal(await airportPanel.locator('[data-destination-id="SHA"]').count(), 1);
-    assert.equal(await airportPanel.locator('[data-destination-id="PVG"]').count(), 1);
-    assert.equal(await airportPanel.locator("h3").innerText(), lang === "zh" ? "旅行记录" : "Travel history");
-    assert.equal(await airportPanel.locator("section").count(), 1);
+    const shenzhenColumn = airportPanel.locator('[data-airport-id="SZX"]');
+    assert.equal(await shenzhenColumn.locator('[data-destination-id="SHA"]').count(), 1);
+    assert.equal(await shenzhenColumn.locator('[data-destination-id="PVG"]').count(), 1);
+    assert.equal(await airportPanel.locator(".flightly-airport-panel-heading").innerText(), lang === "zh" ? "旅行记录" : "Travel history");
+    assert.equal(await airportPanel.locator("section").count(), 3);
+    assert.equal(await airportPanel.locator('[data-airport-id="HKG"] [data-destination-id="PVG"]').count(), 1, "Shared destinations stay in each airport's own history");
+    assert.equal(await airportPanel.locator('[data-airport-id="HKG"] [data-destination-id="SHA"]').count(), 0, "No destination is attributed to another airport");
     assert.equal(await airportPanel.locator("[data-uncertain-destination-id]").count(), 0);
-    assert.equal(await airportPanel.locator('[data-destination-id="ICN"]').count(), 1);
-    assert((await airportPanel.locator('[data-destination-id="ICN"]').innerText()).includes(lang === "zh" ? "仁川" : "Incheon"));
-    for (const code of ["SHE", "KWE", "HGH"]) assert.equal(await airportPanel.locator(`[data-destination-id="${code}"]`).count(), 1);
-    assert((await airportPanel.locator('[data-destination-id="hohhot-baita"]').innerText()).includes(lang === "zh" ? "白塔" : "Baita"));
+    assert.equal(await shenzhenColumn.locator('[data-destination-id="ICN"]').count(), 1);
+    assert((await shenzhenColumn.locator('[data-destination-id="ICN"]').innerText()).includes(lang === "zh" ? "仁川" : "Incheon"));
+    for (const code of ["SHE", "KWE", "HGH"]) assert.equal(await shenzhenColumn.locator(`[data-destination-id="${code}"]`).count(), 1);
+    assert((await shenzhenColumn.locator('[data-destination-id="hohhot-baita"]').innerText()).includes(lang === "zh" ? "白塔" : "Baita"));
     assert(!(await airportPanel.innerText()).includes(lang === "zh" ? "机场待确认" : "Airport to confirm"));
     const panelBounds = await airportPanel.boundingBox();
     const mapBounds = await viewport.boundingBox();
-    assert(panelBounds.x >= mapBounds.x && panelBounds.y >= mapBounds.y &&
-      panelBounds.x + panelBounds.width <= mapBounds.x + mapBounds.width + 1 &&
-      panelBounds.y + panelBounds.height <= mapBounds.y + mapBounds.height + 1, "airport panel stays inside the map");
+    assert(panelBounds.x >= mapBounds.x - 1 && panelBounds.x + panelBounds.width <= mapBounds.x + mapBounds.width + 1,
+      "Airport panel stays within map width");
+    if (width === 390) assert(panelBounds.y >= mapBounds.y + mapBounds.height - 1, "Mobile columns sit below the short map");
+    else assert(panelBounds.y >= mapBounds.y && panelBounds.y + panelBounds.height <= mapBounds.y + mapBounds.height + 1,
+      "Desktop airport panel stays inside the map");
     await section.screenshot({ path: path.join(screenshots, `flightly-${lang}-${width}-destinations.png`) });
     await page.evaluate(() => document.documentElement.classList.add("dark"));
     await section.screenshot({ path: path.join(screenshots, `flightly-${lang}-${width}-destinations-dark.png`) });
     await page.evaluate(() => document.documentElement.classList.remove("dark"));
     if (width === 1440) {
-      const listBody = airportPanel.locator(".flightly-airport-panel-body");
+      const listBody = shenzhenColumn.locator(".flightly-airport-panel-body");
+      const neighborScroll = await airportPanel.locator('[data-airport-id="HKG"] .flightly-airport-panel-body').evaluate(el => el.scrollTop);
+      const headingTop = await shenzhenColumn.locator('h3').evaluate(el => el.getBoundingClientRect().top);
       await listBody.hover();
       await page.waitForTimeout(260);
       assert.equal(await airportPanel.count(), 1, "the list stays open while the pointer enters it");
       assert(await listBody.evaluate(el => el.scrollHeight > el.clientHeight), "long destination lists are scrollable");
       const pageScroll = await page.evaluate(() => scrollY);
       await page.mouse.wheel(0, 140);
-      await page.waitForFunction(() => document.querySelector(".flightly-airport-panel-body")?.scrollTop > 0);
+      await page.waitForFunction(() => document.querySelector('[data-airport-id="SZX"] .flightly-airport-panel-body')?.scrollTop > 0);
       assert.equal(await page.evaluate(() => scrollY), pageScroll, "scrolling the list does not scroll the page");
+      assert.equal(await airportPanel.locator('[data-airport-id="HKG"] .flightly-airport-panel-body').evaluate(el => el.scrollTop), neighborScroll, "Each column scrolls independently");
+      assert.equal(await shenzhenColumn.locator('h3').evaluate(el => el.getBoundingClientRect().top), headingTop, "The airport column heading stays visible");
     }
     await page.keyboard.press("Escape");
     await page.evaluate(() => { document.activeElement?.blur(); });
     if (width === 1440) {
       await page.locator('[data-feature="airport:ORD"]').hover();
       assert((await airportPanel.innerText()).includes("ORD"), "mouse hover opens the airport destination list");
-      const listBody = airportPanel.locator(".flightly-airport-panel-body");
+      const listBody = airportPanel.locator('[data-airport-id="ORD"] .flightly-airport-panel-body');
       await listBody.hover();
       await page.waitForTimeout(260);
       assert.equal(await airportPanel.count(), 1, "the list stays open while the pointer enters it");
@@ -221,6 +356,8 @@ try {
       await page.mouse.move(0, 0);
       await checkAirportHoverBridge(page);
     }
+    await checkSharedAirportRegions(page, width);
+    if (width === 390) await checkMobileColumns(page);
     const route = page.locator('[data-feature="route:CDG--ORD"]');
     assert.equal((await route.locator(".flightly-route-ink").getAttribute("d")).match(/M/g).length, 2);
     if (width === 1440) {
@@ -255,6 +392,8 @@ try {
     await page.mouse.down();
     await page.mouse.move(bounds.x + bounds.width / 2 + 55, bounds.y + bounds.height / 2 + 25, { steps: 8 });
     await page.mouse.up();
+    await page.waitForFunction(previous => document.querySelector('.flightly-world').getAttribute('transform') !== previous,
+      before, { timeout: 3000 });
     assert.notEqual(await page.locator(".flightly-world").getAttribute("transform"), before, "drag pans the zoomed map");
     await page.getByRole("button", { name: lang === "zh" ? "地图复位" : "Reset map", exact: true }).click();
     assert.equal(await viewport.getAttribute("data-zoomed"), "false");

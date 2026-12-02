@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Minus, Plus, RotateCcw } from "lucide-react";
 import { copy } from "@/lib/i18n";
-import type { FlightMapData } from "@/lib/travel/flight-map-types";
-import { isInAirportHoverRegion } from "@/lib/travel/flight-map-hover.mjs";
+import type { FlightMapAirport, FlightMapData } from "@/lib/travel/flight-map-types";
+import { isInAirportGroupHoverRegion } from "@/lib/travel/flight-map-hover.mjs";
+import { airportHoverMembers, createAirportHoverGroups } from "@/lib/travel/flight-map-groups.mjs";
 import "./flightly-map.css";
 
 type View = { k: number; x: number; y: number; animate?: boolean };
@@ -31,11 +32,13 @@ export function FlightlyMap({ data, lang }: { data: FlightMapData; lang: "en" | 
   const viewport = useRef<HTMLDivElement>(null);
   const feedback = useRef<HTMLDivElement>(null);
   const lastPointer = useRef<{ clientX: number; clientY: number } | null>(null);
+  const touchOrigin = useRef<{ clientX: number; clientY: number } | null>(null);
   const [view, setView] = useState<View>(HOME);
   const [unit, setUnit] = useState(1);
   const [hover, setHover] = useState<Selection | null>(null);
   const [pinned, setPinned] = useState<Selection | null>(null);
   const [dragging, setDragging] = useState(false);
+  const [panelContent, setPanelContent] = useState({ key: "", height: 0, mobile: false });
   const drag = useRef<{ pointer: number; x: number; y: number; view: View; moved: boolean } | null>(null);
   const suppressClick = useRef(false);
   const hoverExit = useRef<number | null>(null);
@@ -44,21 +47,77 @@ export function FlightlyMap({ data, lang }: { data: FlightMapData; lang: "en" | 
   const selection = hover ?? pinned;
   const selectedRoute = selection?.kind === "route" ? data.routes.find(route => route.id === selection.id) : null;
   const selectedAirport = selection?.kind === "airport" ? data.airports.find(airport => airport.id === selection.id) : null;
+  const airportIds = useMemo(() => data.airports.map(airport => airport.id), [data.airports]);
+  const hoverGroups = useMemo(() => createAirportHoverGroups(data.airports) as { id: string; ids: string[]; path: string }[], [data.airports]);
   const airport = (id: string) => data.airports.find(item => item.id === id)!;
   const name = (id: string) => `${airport(id).label[lang]} · ${airport(id).code ?? words.airportUnknown}`;
   const label = selectedAirport ? name(selectedAirport.id) : selectedRoute
-    ? `${selectedRoute.count === 0 ? `${words.routeMemory}: ` : ""}${name(selectedRoute.fromId)} ↔ ${name(selectedRoute.toId)}` : "";
+    ? `${name(selectedRoute.fromId)} ↔ ${name(selectedRoute.toId)}` : "";
   const byName = (ids: string[]) => ids.map(airport).sort((a, b) => a.label[lang].localeCompare(b.label[lang], lang));
-  const destinations = selectedAirport ? byName(selectedAirport.connections) : [];
+  const panelAirports: FlightMapAirport[] = selectedAirport ? airportHoverMembers(selectedAirport.id, airportIds).map(airport) : [];
+  const selectedIds = new Set(panelAirports.map(airport => airport.id));
+  const columns = panelAirports.map(airport => ({ airport, destinations: byName(airport.connections) }));
   const mapWidth = data.width / unit;
   const mapHeight = data.height / unit;
-  const panelWidth = Math.min(296, mapWidth - 24);
-  const panelHeight = Math.min(340, Math.max(96, mapHeight - 76));
+  const panelWidth = Math.min(panelAirports.length > 1 ? panelAirports.length * 232 : 296, mapWidth - 24);
   const anchor = selection?.anchor ?? { x: mapWidth / 2, y: mapHeight / 2 };
-  const panelLeft = Math.max(12, Math.min(mapWidth - panelWidth - 12,
-    anchor.x + panelWidth + 12 < mapWidth ? anchor.x + 12 : anchor.x - panelWidth - 12));
-  const estimatedHeight = Math.min(panelHeight, 72 + destinations.length * 26);
-  const panelTop = Math.max(56, Math.min(mapHeight - estimatedHeight - 12, anchor.y - 16));
+  const groupAnchors = selectedAirport ? panelAirports.map(airport => ({
+    x: anchor.x + (airport.x - selectedAirport.x) * view.k / unit,
+    y: anchor.y + (airport.y - selectedAirport.y) * view.k / unit,
+  })) : [anchor];
+  const minX = Math.min(...groupAnchors.map(p => p.x)), maxX = Math.max(...groupAnchors.map(p => p.x));
+  const minY = Math.min(...groupAnchors.map(p => p.y)), maxY = Math.max(...groupAnchors.map(p => p.y));
+  const contentKey = `${selectedAirport?.id}:${lang}:${panelWidth}:${mapWidth}`;
+  const naturalHeight = panelContent.key === contentKey ? panelContent.height : 0;
+  const centeredLeft = Math.max(12, Math.min(mapWidth - panelWidth - 12, anchor.x - panelWidth / 2));
+  const candidates = [
+    { side: "right", left: maxX + 12, space: mapHeight - 64, fits: maxX + panelWidth + 24 <= mapWidth },
+    { side: "left", left: minX - panelWidth - 12, space: mapHeight - 64, fits: minX - panelWidth - 24 >= 0 },
+    { side: "above", left: centeredLeft, space: minY - 64, fits: true },
+    { side: "below", left: centeredLeft, space: mapHeight - maxY - 24, fits: true },
+  ].filter(candidate => candidate.fits);
+  // Prefer a position that fits the complete list; otherwise use the most
+  // spacious position. All candidates leave the source markers unobstructed.
+  const placement = candidates.find(candidate => candidate.space >= naturalHeight)
+    ?? candidates.reduce((best, candidate) => candidate.space > best.space ? candidate : best);
+  const panelHeight = naturalHeight ? Math.min(naturalHeight, panelContent.mobile ? 260
+    : Math.min(340, Math.max(64, placement.space))) : undefined;
+  const panelLeft = placement.left;
+  const panelTop = placement.side === "above" ? minY - (panelHeight ?? 0) - 12
+    : placement.side === "below" ? maxY + 12
+      : Math.max(52, Math.min(mapHeight - (panelHeight ?? 0) - 12, anchor.y - 16));
+
+  useLayoutEffect(() => {
+    const panel = feedback.current;
+    if (!selectedAirport || !panel) return;
+    const heading = panel.querySelector<HTMLElement>(".flightly-airport-panel-heading")!;
+    const grid = panel.querySelector<HTMLElement>(".flightly-airport-panel-columns")!;
+    const sections = [...panel.querySelectorAll<HTMLElement>(".flightly-airport-column")];
+    const media = window.matchMedia("(max-width: 639px)");
+    function measure() {
+      const gridStyle = getComputedStyle(grid);
+      const panelStyle = getComputedStyle(panel!);
+      const columnsHeight = Math.max(0, ...sections.map(section => {
+        const header = section.querySelector("h3")!;
+        const list = section.querySelector(".flightly-airport-panel-body")!.firstElementChild!;
+        return header.getBoundingClientRect().height + list.getBoundingClientRect().height;
+      }));
+      // Measure full lists, never the constrained scroll regions. Account for
+      // borders, padding, native horizontal scrollbars and fractional pixels.
+      const height = Math.ceil(heading.getBoundingClientRect().height + columnsHeight
+        + parseFloat(gridStyle.paddingTop) + parseFloat(gridStyle.paddingBottom)
+        + grid.offsetHeight - grid.clientHeight
+        + parseFloat(panelStyle.borderTopWidth) + parseFloat(panelStyle.borderBottomWidth)) + 2;
+      setPanelContent(current => current.key === contentKey && current.height === height && current.mobile === media.matches
+        ? current : { key: contentKey, height, mobile: media.matches });
+    }
+    measure();
+    const observer = new ResizeObserver(measure);
+    [heading, grid, ...sections.flatMap(section => [section.querySelector("h3")!, section.querySelector(".flightly-airport-panel-body")!.firstElementChild!])]
+      .forEach(element => observer.observe(element));
+    media.addEventListener("change", measure);
+    return () => { observer.disconnect(); media.removeEventListener("change", measure); };
+  }, [contentKey, selectedAirport]);
 
   function holdHover() {
     if (hoverExit.current !== null) window.clearTimeout(hoverExit.current);
@@ -68,7 +127,11 @@ export function FlightlyMap({ data, lang }: { data: FlightMapData; lang: "en" | 
     if (!point || !selectedAirport || !selection?.anchor || !viewport.current || !feedback.current) return false;
     const frame = viewport.current.getBoundingClientRect();
     const panel = feedback.current.getBoundingClientRect();
-    return isInAirportHoverRegion({ x: point.clientX - frame.left, y: point.clientY - frame.top }, selection.anchor,
+    const anchors = panelAirports.map(airport => ({
+      x: selection.anchor!.x + (airport.x - selectedAirport.x) * view.k / unit,
+      y: selection.anchor!.y + (airport.y - selectedAirport.y) * view.k / unit,
+    }));
+    return isInAirportGroupHoverRegion({ x: point.clientX - frame.left, y: point.clientY - frame.top }, anchors,
       { left: panel.left - frame.left, right: panel.right - frame.left, top: panel.top - frame.top, bottom: panel.bottom - frame.top });
   }
   function endHover(point?: { clientX: number; clientY: number }) {
@@ -85,6 +148,26 @@ export function FlightlyMap({ data, lang }: { data: FlightMapData; lang: "en" | 
     const rect = viewport.current.getBoundingClientRect();
     const point = element.getBoundingClientRect();
     return { ...next, anchor: { x: point.x + point.width / 2 - rect.x, y: point.y + point.height / 2 - rect.y } };
+  }
+
+  function pointerAirportSelection(element: SVGGElement, pointer: { clientX: number; clientY: number }): Selection {
+    const matrix = element.closest<SVGGElement>("[data-world-copy]")!.getScreenCTM()!;
+    const frame = viewport.current!.getBoundingClientRect();
+    // Resolve overlapping transparent hits by physical distance, not SVG paint
+    // order (especially important for East Asian cities on a narrow screen).
+    const candidates = airportIds.map(id => {
+      const point = airport(id);
+      const x = matrix.a * point.x + matrix.c * point.y + matrix.e;
+      const y = matrix.b * point.x + matrix.d * point.y + matrix.f;
+      return { id, x, y, distance: Math.hypot(x - pointer.clientX, y - pointer.clientY) };
+    }).sort((a, b) => a.distance - b.distance);
+    const nearest = candidates[0];
+    return { kind: "airport", id: nearest.id, anchor: { x: nearest.x - frame.left, y: nearest.y - frame.top } };
+  }
+
+  function pointerSelection(next: Selection, element: SVGGElement, pointer: { clientX: number; clientY: number }) {
+    return next.kind === "airport"
+      ? pointerAirportSelection(element, pointer) : next;
   }
 
   useEffect(() => () => {
@@ -160,10 +243,10 @@ export function FlightlyMap({ data, lang }: { data: FlightMapData; lang: "en" | 
     setPinned(current => current?.kind === next.kind && current.id === next.id ? null : next);
   }
   function relatedRoute(from: string, to: string, id: string) {
-    return !selection || (selectedRoute ? id === selectedRoute.id : from === selection.id || to === selection.id);
+    return !selection || (selectedRoute ? id === selectedRoute.id : selectedIds.has(from) || selectedIds.has(to));
   }
   function relatedAirport(id: string) {
-    return !selection || (selectedRoute ? id === selectedRoute.fromId || id === selectedRoute.toId : id === selection.id);
+    return !selection || (selectedRoute ? id === selectedRoute.fromId || id === selectedRoute.toId : selectedIds.has(id));
   }
   // One tab stop for map features; arrows traverse the feature names without
   // making visitors Tab through every airport and route before reaching stories.
@@ -195,8 +278,8 @@ export function FlightlyMap({ data, lang }: { data: FlightMapData; lang: "en" | 
           lastPointer.current = { clientX: event.clientX, clientY: event.clientY };
           // Crossing another feature inside the corridor must not replace the
           // airport whose history the user is moving towards.
-          if (selectedAirport && next.id !== selectedAirport.id && inHoverRegion(event)) { holdHover(); return; }
-          holdHover(); setHover(anchored(next, event.currentTarget));
+          if (selectedAirport && inHoverRegion(event)) { holdHover(); return; }
+          holdHover(); setHover(pointerSelection(next, event.currentTarget, event));
         }
       },
       onPointerLeave: endHover,
@@ -220,7 +303,11 @@ export function FlightlyMap({ data, lang }: { data: FlightMapData; lang: "en" | 
       onClick: (event: React.MouseEvent<SVGGElement>) => {
         event.stopPropagation();
         if (suppressClick.current) return;
-        const target = anchored(next, event.currentTarget);
+        // Browsers may snap a touch click to another overlapping SVG target.
+        // Keep the physical touch location when resolving its nearest airport.
+        const pointer = touchOrigin.current ?? event;
+        touchOrigin.current = null;
+        const target = pointerSelection(next, event.currentTarget, pointer);
         holdHover(); setHover(target); choose(target);
       },
       onKeyDown: (event: React.KeyboardEvent<SVGGElement>) => featureKeys(event, next),
@@ -253,6 +340,7 @@ export function FlightlyMap({ data, lang }: { data: FlightMapData; lang: "en" | 
             y: current.y + (event.key === "ArrowUp" ? 70 : event.key === "ArrowDown" ? -70 : 0) }));
         }}
         onPointerDown={event => {
+          if (event.pointerType !== "touch") touchOrigin.current = null;
           suppressClick.current = false;
           if (event.button !== 0 || drag.current) return;
           drag.current = { pointer: event.pointerId, x: event.clientX, y: event.clientY, view, moved: false };
@@ -264,6 +352,7 @@ export function FlightlyMap({ data, lang }: { data: FlightMapData; lang: "en" | 
           const dy = event.clientY - current.y;
           if (!current.moved && Math.hypot(dx, dy) < 4) return;
           current.moved = true;
+          touchOrigin.current = null;
           event.currentTarget.setPointerCapture(event.pointerId);
           suppressClick.current = true;
           setDragging(true); setHover(null);
@@ -275,7 +364,11 @@ export function FlightlyMap({ data, lang }: { data: FlightMapData; lang: "en" | 
           drag.current = null; setDragging(false);
           if (event.currentTarget.hasPointerCapture(event.pointerId)) event.currentTarget.releasePointerCapture(event.pointerId);
         }}
-        onPointerCancel={() => { drag.current = null; setDragging(false); }}
+        onPointerCancel={() => { drag.current = null; touchOrigin.current = null; setDragging(false); }}
+        onTouchStart={event => {
+          touchOrigin.current = event.touches.length === 1
+            ? { clientX: event.touches[0].clientX, clientY: event.touches[0].clientY } : null;
+        }}
         onLostPointerCapture={event => {
           // Touch starts with implicit capture on the SVG child. Transferring
           // it to the viewport emits a bubbling loss event from that child;
@@ -303,6 +396,25 @@ export function FlightlyMap({ data, lang }: { data: FlightMapData; lang: "en" | 
                     <path className="flightly-route-hit" d={route.path} vectorEffect="non-scaling-stroke" />
                   </g>
                 ))}
+                {hoverGroups.map(group => (
+                  <g key={group.id} className="flightly-airport-group" data-hover-group={group.id} aria-hidden="true"
+                    onPointerEnter={event => {
+                      if (event.pointerType === "touch" || drag.current?.moved) return;
+                      lastPointer.current = { clientX: event.clientX, clientY: event.clientY };
+                      if (selectedAirport && inHoverRegion(event)) { holdHover(); return; }
+                      holdHover(); setHover(pointerAirportSelection(event.currentTarget, event));
+                    }} onPointerLeave={endHover}
+                    onClick={event => {
+                      event.stopPropagation();
+                      if (suppressClick.current) return;
+                      const pointer = touchOrigin.current ?? event;
+                      touchOrigin.current = null;
+                      const target = pointerAirportSelection(event.currentTarget, pointer);
+                      holdHover(); setHover(target); choose(target);
+                    }}>
+                    <path className="flightly-airport-group-hit" d={group.path} vectorEffect="non-scaling-stroke" />
+                  </g>
+                ))}
                 {data.airports.map(item => (
                   <g key={item.id} {...featureProps({ kind: "airport", id: item.id }, copyOffset)}
                     className="flightly-airport" aria-label={name(item.id)} transform={`translate(${item.x} ${item.y})`}
@@ -324,21 +436,22 @@ export function FlightlyMap({ data, lang }: { data: FlightMapData; lang: "en" | 
       <div ref={feedback} id={tooltipId} className={`flightly-caption${selectedAirport ? " flightly-airport-panel" : ""}`}
         role={selectedAirport ? "region" : "status"} aria-label={selectedAirport ? label : undefined}
         aria-live={selectedAirport ? "off" : "polite"} aria-atomic="true" data-visible={Boolean(label)}
-        style={selectedAirport ? { left: panelLeft, top: panelTop, width: panelWidth, maxHeight: panelHeight } : undefined}
+        style={selectedAirport ? { left: panelLeft, top: panelTop, width: panelWidth, height: panelHeight } : undefined}
         onPointerEnter={holdHover} onPointerLeave={endHover} onFocus={holdHover}
         onKeyDown={event => {
           if (event.key === "Escape") { setHover(null); setPinned(null); viewport.current?.focus({ preventScroll: true }); }
         }}>
         {selectedAirport ? <>
-          <div className="flightly-airport-panel-heading">{label}</div>
-          <div key={selectedAirport.id} className="flightly-airport-panel-body" tabIndex={0} aria-label={words.travelHistory}>
-            {destinations.length > 0 && <section>
-              <h3>{words.travelHistory}</h3>
-              <ul>{destinations.map(place => <li key={place.id} data-destination-id={place.id}>
-                <span>{place.label[lang]}</span><span className="flightly-destination-code">{place.code ?? words.airportUnknown}</span>
-              </li>)}</ul>
-            </section>}
-            {destinations.length === 0 && <p>{words.noConnections}</p>}
+          <div className="flightly-airport-panel-heading">{words.travelHistory}</div>
+          <div key={selectedAirport.id} className="flightly-airport-panel-columns" style={{ gridTemplateColumns: `repeat(${columns.length}, minmax(var(--flightly-column-min, 0px), 1fr))` }}>
+            {columns.map(({ airport, destinations }) => <section key={airport.id} className="flightly-airport-column" data-airport-id={airport.id}>
+              <h3><strong>{airport.code ?? words.airportUnknown}</strong><span>{airport.label[lang]}</span></h3>
+              <div className="flightly-airport-panel-body" tabIndex={0} role="region" aria-label={`${name(airport.id)}: ${words.travelHistory}`}>
+                {destinations.length > 0 ? <ul>{destinations.map(place => <li key={place.id} data-destination-id={place.id}>
+                  <span>{place.label[lang]}</span><span className="flightly-destination-code">{place.code ?? words.airportUnknown}</span>
+                </li>)}</ul> : <p>{words.noConnections}</p>}
+              </div>
+            </section>)}
           </div>
         </> : label}
       </div>

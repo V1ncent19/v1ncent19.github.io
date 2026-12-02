@@ -54,7 +54,6 @@ export interface Copy {
     flightly: {
       mapLabel: string;
       airportUnknown: string;
-      routeMemory: string;
       travelHistory: string;
       noConnections: string;
       instructions: string;
@@ -210,10 +209,9 @@ export const copy: Record<Lang, Copy> = {
       flightly: {
         mapLabel: "My flight routes",
         airportUnknown: "Airport to confirm",
-        routeMemory: "Recalled route; flight details pending",
         travelHistory: "Travel history",
         noConnections: "No connected places recorded yet.",
-        instructions: "Hover an airport to see connected places in my travel history; click or press Enter to keep the list open. Drag horizontally to circle the world; hold Ctrl and scroll to zoom at the pointer. With the map focused, use + or − to zoom, arrow keys to move, and 0 to reset. Tab to the routes, then use arrow keys to explore airports and routes, Enter to select, and Escape to clear.",
+        instructions: "Hover an airport or nearby airport group to see each airport's own travel history; click or press Enter to keep the panel open. Each column scrolls independently; on a narrow screen, swipe sideways between airport columns. Drag the map horizontally to circle the world; hold Ctrl and scroll to zoom at the pointer. With the map focused, use + or − to zoom, arrow keys to move, and 0 to reset. Tab to the routes, then use arrow keys to explore airports and routes, Enter to select, and Escape to clear.",
         zoomIn: "Zoom in",
         zoomOut: "Zoom out",
         reset: "Reset map",
@@ -367,10 +365,9 @@ export const copy: Record<Lang, Copy> = {
       flightly: {
         mapLabel: "我的飞行航线",
         airportUnknown: "机场待确认",
-        routeMemory: "回忆航线，航班信息待补",
         travelHistory: "旅行记录",
         noConnections: "暂无已记录的关联地点。",
-        instructions: "悬停机场查看旅行记录中相连的地点，点击或按 Enter 固定列表。水平拖动可循环浏览世界；按住 Ctrl 滚动滚轮，围绕鼠标位置缩放。地图获得焦点时，按 + 或 − 缩放、方向键移动、0 复位。Tab 进入航线后，可用方向键浏览机场和航线、Enter 选择、Escape 清除。",
+        instructions: "悬停机场或相邻机场组，分栏查看各机场独立的旅行记录；点击或按 Enter 固定弹窗。每栏可独立上下滚动，窄屏可左右滑动查看机场栏。水平拖动地图可循环浏览世界；按住 Ctrl 滚动滚轮，围绕鼠标位置缩放。地图获得焦点时，按 + 或 − 缩放、方向键移动、0 复位。Tab 进入航线后，可用方向键浏览机场和航线、Enter 选择、Escape 清除。",
         zoomIn: "放大",
         zoomOut: "缩小",
         reset: "地图复位",
