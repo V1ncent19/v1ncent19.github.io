@@ -67,7 +67,7 @@
     "Recorded fixes are restricted to Taiwan and the HKG airport rectangle within the trip window. Other annual records are excluded.",
     "The two airport great circles use previously confirmed flight records; they are illustrations, not recorded airborne paths.",
     "Flight intervals bracket GPS fixes, not verified takeoff or landing times.",
-    "Long recording gaps and implausible speeds remain gaps. No sightseeing route is invented.",
+    "Ground links are gaps only when fixes are more than 120 seconds and 300 meters apart. Speed alone does not indicate missing GPS; continuous high-speed rail remains recorded ground travel. No sightseeing route is invented.",
     "Coordinates are rounded to 5 decimal places. Narrative windows are approximate Asia/Taipei times."
   ]
 }

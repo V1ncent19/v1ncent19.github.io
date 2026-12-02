@@ -4,6 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { greatCirclePoint } from "../lib/travel/geodesic.mjs";
+import { recordedLinkKind } from "../lib/travel/recording-gap.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const tripId = process.argv[2];
@@ -45,10 +46,7 @@ function areaFor(lon, lat) {
 }
 
 function linkKind(a, b) {
-  const seconds = b.time - a.time;
-  const meters = distance(a, b);
-  if ((seconds > 900 && meters > 1000) || meters / seconds > 60) return "gap";
-  return "ground";
+  return recordedLinkKind(b.time - a.time, distance(a, b));
 }
 
 if (!Number.isFinite(from) || !Number.isFinite(to) || from >= to || !config.areas.length ||

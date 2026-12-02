@@ -3,6 +3,7 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { greatCirclePoint } from "../lib/travel/geodesic.mjs";
+import { recordedLinkKind } from "../lib/travel/recording-gap.mjs";
 
 const read = file => JSON.parse(fs.readFileSync(new URL(`../${file}`, import.meta.url), "utf8"));
 const content = "content/travel/taiwan-2026/", output = "generated/travel/taiwan-2026/";
@@ -21,6 +22,30 @@ assert.equal(card.distanceKm, trip.stats.distanceKm);
 assert.equal(diagnostics.recordedPoints + diagnostics.reconstructedPoints, track.points.length);
 assert.equal(trip.stats.points, track.points.length);
 assert.equal(trip.stats.distanceKm, Number((trip.days.reduce((sum, day) => sum + day.distanceM, 0) / 1000).toFixed(1)));
+// Continuous 300 km/h rail is still recorded GPS. Sparse displaced fixes are not.
+assert.equal(recordedLinkKind(6, 500), "ground");
+assert.equal(recordedLinkKind(8, 700), "ground");
+assert.equal(recordedLinkKind(120, 1000), "ground");
+assert.equal(recordedLinkKind(121, 300), "ground");
+assert.equal(recordedLinkKind(121, 301), "gap");
+assert.equal(recordedLinkKind(3600, 100), "ground");
+const metersBetween = (a, b) => {
+  const rad = Math.PI / 180;
+  const h = Math.sin((b.lat - a.lat) * rad / 2) ** 2 + Math.cos(a.lat * rad) * Math.cos(b.lat * rad) * Math.sin((b.lon - a.lon) * rad / 2) ** 2;
+  return 12742000 * Math.asin(Math.min(1, Math.sqrt(h)));
+};
+let fastRailLinks = 0;
+for (let i = 0; i < track.points.length - 1; i++) {
+  const a = track.points[i], b = track.points[i + 1];
+  if (a.k === "air") continue;
+  const seconds = (Date.parse(b.t) - Date.parse(a.t)) / 1000, meters = metersBetween(a, b);
+  assert.equal(a.k, recordedLinkKind(seconds, meters), `Stored and displayed gap rules agree at ${a.t}`);
+  if (["2026-08-11", "2026-08-14"].includes(a.t.slice(0, 10)) && seconds <= 120 && meters / seconds > 60) {
+    assert.equal(a.k, "ground", "Continuous rail must draw solid"); fastRailLinks++;
+  }
+}
+assert(fastRailLinks > 100, "Regression covers actual fast rail fixes");
+assert.equal(track.segments.length, diagnostics.gaps.length + 1);
 let prior = -Infinity;
 for (const p of track.points) {
   const time = Date.parse(p.t);

@@ -25,6 +25,7 @@ import type {
 } from "@/lib/travel/types";
 import { padBounds, localClockAt } from "@/lib/travel/gps";
 import { greatCircleHeading, greatCirclePoint } from "@/lib/travel/geodesic.mjs";
+import { recordedLinkKind } from "@/lib/travel/recording-gap.mjs";
 import type { StoryState } from "@/lib/travel/use-story-controller";
 import { applyTheme, readTheme } from "@/lib/theme";
 import type { Theme } from "@/lib/site";
@@ -169,10 +170,6 @@ interface Props {
   lang?: "en" | "zh";
 }
 // `scenes` kept in Props for the camera rebuild key ordering
-// a GPS recording hole this long AND this far apart would draw as a straight
-// chord slicing across streets - render it as a dotted `gap` instead
-const HOLE_DT_MS = 120_000;
-const HOLE_DIST_M = 300;
 
 function haversineM(a: TrackPoint, b: TrackPoint): number {
   const la1 = (a.lat * Math.PI) / 180;
@@ -234,8 +231,8 @@ function linkKindAt(pts: TrackPoint[], i: number): Kind {
   const p = pts[i];
   if (!p) return "ground";
   const q = pts[i + 1];
-  if (q && kindOf(p) === "ground" && q.ts - p.ts > HOLE_DT_MS && haversineM(p, q) > HOLE_DIST_M)
-    return "gap";
+  if (q && kindOf(p) === "ground")
+    return recordedLinkKind((q.ts - p.ts) / 1000, haversineM(p, q));
   return kindOf(p);
 }
 

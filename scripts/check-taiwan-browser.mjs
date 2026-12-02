@@ -9,6 +9,10 @@ import { fileURLToPath } from "node:url";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const shots = path.join(root, "output/taiwan-2026");
 await fs.mkdir(shots, { recursive: true });
+const snapshot = JSON.parse(await fs.readFile(path.join(root, "generated/travel/taiwan-2026/track.json"), "utf8"));
+const expectedGapLinks = snapshot.points.flatMap((point, i) => point.k === "gap" ? [JSON.stringify([
+  [point.lon, point.lat], [snapshot.points[i + 1].lon, snapshot.points[i + 1].lat],
+])] : []).sort();
 const mime = { ".html": "text/html", ".txt": "text/x-component", ".js": "application/javascript", ".css": "text/css", ".json": "application/json", ".woff2": "font/woff2", ".svg": "image/svg+xml", ".webp": "image/webp", ".png": "image/png" };
 const server = http.createServer(async (req, res) => {
   try {
@@ -74,6 +78,32 @@ try {
       await page.locator('.tnav-rail .tnav-tick[aria-label^="Day 10 ·"]').click();
     }
     await page.waitForFunction(() => document.querySelector('.timeline-day')?.textContent === "2026-08-17", null, { timeout: 12000 });
+    await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "instant" }));
+    await page.waitForFunction(() => document.querySelector('.timeline-day')?.textContent === "Finale");
+    // Poll an awaited source snapshot while the reading-time spring settles.
+    let gaps;
+    const deadline = Date.now() + 12000;
+    while (Date.now() < deadline) {
+      gaps = await page.evaluate(async () => {
+        const route = await window.__tmap.getSource("route").getData();
+        return {
+          full: route.features.length > 0 && route.features.every(feature => feature.properties.band === "full"),
+          lines: route.features.filter(feature => feature.properties.kind === "gap").flatMap(feature => feature.geometry.coordinates),
+          solidDash: window.__tmap.getPaintProperty("route-ground", "line-dasharray"),
+          gapDash: window.__tmap.getPaintProperty("route-gap", "line-dasharray"),
+        };
+      });
+      if (gaps.full && gaps.lines.reduce((n, line) => n + line.length - 1, 0) === expectedGapLinks.length) break;
+      await delay(80);
+    }
+    assert(gaps?.full, "Finale shows the completed route");
+    // Consecutive missing links share one polyline; compare actual pairs, not runs.
+    const drawnGapLinks = gaps.lines.flatMap(line => line.slice(1).map((point, i) => JSON.stringify([line[i], point]))).sort();
+    assert.equal(drawnGapLinks.length, 70);
+    assert.deepEqual(drawnGapLinks, expectedGapLinks, "Map draws exactly the stored recording holes");
+    assert(!gaps.solidDash, "Recorded ground/rail uses a solid line");
+    assert.deepEqual(gaps.gapDash, [.5, 2.5]);
+    await page.screenshot({ path: path.join(shots, `${lang}-${width}-route-corrected.png`) });
     assert.deepEqual(errors, []);
     results.push({ lang, width, map: [Math.round(box.width), Math.round(box.height)], days: 11, passages: 43, errors });
     await page.close();

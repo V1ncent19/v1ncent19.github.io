@@ -7,9 +7,13 @@
 
 ## 2026-12-01 Taiwan 2026 游記整理
 
+GPS gap 修正：移除以 216 km/h 判為缺測的條件，清洗與地圖共用 `lib/travel/recording-gap.mjs` 的「相隔 >120 秒且相距 >300 m」錄點稀疏規則。178 段連續高速軌跡恢復實線，66 段原本只在繪圖時補判的缺口納入快照，最終 70 段缺口／2,253.9 km。原始座標、時間與航線分類均不變。舊篇的繪圖缺口門檻保持原值，未重建其他旅行。工作仍限於 taiwan 分支。
+
+本次修正驗證通過：Taiwan 真實高速錄點與缺口邊界回歸、Egypt 快照檢查、TypeScript、81 頁靜態建置及六組瀏覽器測試。瀏覽器在閱讀進度穩定後核對全部 70 段缺口的座標與虛線樣式，確認 ground 圖層為實線，無 pageerror。改動檔案 lint 無 error；TravelMap 原有兩項 effect 依賴 warning 保留。修正只同步 taiwan，不觸發 main／Pages 部署。
+
 新增 `/travel/taiwan-2026/` 與 `/travel/zh/taiwan-2026/`，使用既有 journal 外殼。保留繁體原稿與 Day 0–10 編號，按 11 天整理為 38 個時段／43 個定位段；混排空格與明顯誤字修訂另記在 `content/travel/taiwan-2026/EDITORIAL.md`。作者確認最後一天的象山應為壽山 LOVE 觀景臺，正文已更正；未猜改 Kyra、Bocchi 或俚語。
 
-年度 CSV 只提取 8 月 7–17 日臺灣及香港機場範圍，公開 7,485 點、估算 2,270.3 km（包括兩段已確認航班的大圓示意，缺口不計入里程）。原稿備份與年度資料留在被忽略的 assets-src；派生快照入 generated，track 經 sync:data 單向鏡像。正文時段全部為近似值。照片未提供，卡片暫不設封面。管線 `taiwan:build`，快照檢查 `check:taiwan`，瀏覽器腳本 `scripts/check-taiwan-browser.mjs`。
+年度 CSV 只提取 8 月 7–17 日臺灣及香港機場範圍，公開 7,485 點、估算 2,253.9 km（包括兩段已確認航班的大圓示意，缺口不計入里程）。原稿備份與年度資料留在被忽略的 assets-src；派生快照入 generated，track 經 sync:data 單向鏡像。正文時段全部為近似值。照片未提供，卡片暫不設封面。管線 `taiwan:build`，快照檢查 `check:taiwan`，瀏覽器腳本 `scripts/check-taiwan-browser.mjs`。
 
 使用者已授權將本次 Taiwan 相關改動提交並推送到獨立的 `taiwan` 分支，供其他裝置編輯；不合併 main，也不手動執行 Pages 部署。現有工作流只對 main 的 push 自動部署。只提交本篇內容、公開派生 GPS、頁面／定義／清洗與檢查腳本、字體子集和相應文件；保留原有首頁、導航及博客等未提交改動。其他裝置依 generated 快照即可建置，無須年度私有來源。
 
