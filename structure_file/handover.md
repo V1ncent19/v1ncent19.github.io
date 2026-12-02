@@ -5,6 +5,18 @@
 
 ---
 
+## 2026-12-01 Taiwan 2026 游記整理
+
+新增 `/travel/taiwan-2026/` 與 `/travel/zh/taiwan-2026/`，使用既有 journal 外殼。保留繁體原稿與 Day 0–10 編號，按 11 天整理為 38 個時段／43 個定位段；混排空格與明顯誤字修訂另記在 `content/travel/taiwan-2026/EDITORIAL.md`。作者確認最後一天的象山應為壽山 LOVE 觀景臺，正文已更正；未猜改 Kyra、Bocchi 或俚語。
+
+年度 CSV 只提取 8 月 7–17 日臺灣及香港機場範圍，公開 7,485 點、估算 2,270.3 km（包括兩段已確認航班的大圓示意，缺口不計入里程）。原稿備份與年度資料留在被忽略的 assets-src；派生快照入 generated，track 經 sync:data 單向鏡像。正文時段全部為近似值。照片未提供，卡片暫不設封面。管線 `taiwan:build`，快照檢查 `check:taiwan`，瀏覽器腳本 `scripts/check-taiwan-browser.mjs`。
+
+使用者已授權將本次 Taiwan 相關改動提交並推送到獨立的 `taiwan` 分支，供其他裝置編輯；不合併 main，也不手動執行 Pages 部署。現有工作流只對 main 的 push 自動部署。只提交本篇內容、公開派生 GPS、頁面／定義／清洗與檢查腳本、字體子集和相應文件；保留原有首頁、導航及博客等未提交改動。其他裝置依 generated 快照即可建置，無須年度私有來源。
+
+分支提交前另由暫存區匯出獨立快照，未帶入其他本地修改或私有年度 CSV；Taiwan 資料檢查、資源／雙語檢查、TypeScript 與 81 頁完整靜態建置均通過。
+
+驗證已通過：快照／文字檢查、TypeScript、改動檔案 ESLint、81 頁靜態導出、sync:data 與資源／雙語形狀檢查。EN／ZH 各 1440、390 px，加上 ZH 1023／1024 px 共六組實際底圖測試，章節跳轉、手動探索／恢復均正常，無 pageerror；截圖位於被忽略的 `output/taiwan-2026/` 並已目視檢查。五檔 GenWanMin2 TC 各補 403 字形、Cactus 補 430 字形，舊 cmap 無丟字，繁體正文全覆蓋，靜態導出的六個字體檔與來源一致。現有 profile／gallery 缺譯提示未改。
+
 ## 2026-12-01 飞行记录恢复
 
 用户已验收并授权提交上线。本次发布仅包含 Flightly／Travel 相关实现、记录与文档；工作区原有首页、导航、博客等修改不纳入。原始票据截图由 .gitignore 排除，保留本地；发布前在干净检出中验证实际待提交版本，再由 main 的 GitHub Pages 工作流部署。干净暂存快照的完整静态构建、三组算法／数据检查和 EN/ZH 桌面／手机浏览器回归已通过，发布流程沿用现有 deploy.yml。

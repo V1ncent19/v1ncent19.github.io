@@ -67,6 +67,8 @@
 
 ## 新增一篇旅行日志
 
+Taiwan 2026 已按同一 journal 模型接入，保留繁體原稿與 Day 0–10，38 個顯示時段包含 43 個定位段。`journal-from-gps.ts` 在服務端把人工時間窗轉成小型場景範圍，瀏覽器仍獨立讀取清洗後的大軌跡；原年度 CSV 與手稿只在被忽略的 assets-src。顯式提取命令為 `npm run taiwan:build`，資料檢查為 `npm run check:taiwan`；細節見 [Taiwan 說明](../content/travel/taiwan-2026/README.md)。原有 Egypt 生成與內容不改。
+
 1. 创建 `content/travel/<id>/card.json`；目录名与卡片 `id` 一致。此后各索引自动发现它。旅行日志 `featured` 默认 true，与精选照片按返程日进入同一条时间线；`pinned` 默认 false，是高于精选带的独立最高优先级，当前没有游记使用；`showPinnedBadge` 默认 false，只控制可见图标。三个可选字段均校验为布尔值。
 2. 按现有 journal、pilgrimage、terrain 或 reconstructed 模型准备本篇内容。正文保留自己的创作语言；公共界面语言由路由传入。reconstructed 的地点精度单独标记，不从地点顺序自动补出地图轨迹。
 3. 创建 `lib/travel/log/definitions/<id>.ts`，直接导入本篇小文件、调用对应校验器并提供 `kind/id/card/wordmark`。journal 另提供 `trip/scenes/attractions/trackUrl`，pilgrimage 提供 `data`。浏览器标题不同于卡片标题时可提供 `pageTitles`。

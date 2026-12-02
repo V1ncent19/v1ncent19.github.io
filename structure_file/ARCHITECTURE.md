@@ -18,7 +18,7 @@
 | 站点身份（名字/站训/邮箱/GitHub） | `content/site/profile.json` | `lib/site.ts` 只是它的类型化出口，勿再硬编码 |
 | 游记 trip 注册表（标题/日期/统计行） | `content/travel/<trip>/card.json` | 每 trip 一个，`lib/travel/trips.ts` 扫描目录，无中央注册表 |
 | 访问量服务代号与旧站基线 | `content/site/profile.json` | `analytics.goatCounterCode` + `legacyStats.sitePvBaseline`；代号公开、无密钥 |
-| 游记叙事（每站文字） | PTES：`trip.json` + `scenes.json` + `attractions.json`<br>巡礼、Guatemala、France、Egypt：各自 `story.json` | 人工正文只在 `content/travel/<id>/`；地图派生数据在 `generated/travel/<id>/`，定义文件在构建时组合 |
+| 游记叙事（每站文字） | PTES：`trip.json` + `scenes.json` + `attractions.json`<br>巡礼、Guatemala、France、Egypt、Taiwan：各自 `story.json` | 人工正文只在 `content/travel/<id>/`；地图派生数据在 `generated/travel/<id>/`，定义文件在构建时组合 |
 | 界面文案（按钮/标题/图例/标签） | `lib/i18n.ts`（双语字典） | 全站 UI copy 唯一出处；发现组件内硬编码文案应收拢到这里 |
 | zh 首页文案 | `app/zh/page.tsx`（内嵌） | **有意保留**：手写翻译约定（zh 首页不走自动翻译，en/zh 是两个平行维护的页面） |
 | 照片/字体素材 | `public/assets/`（上网）＋ `assets-src/`（原始，勿放 public） | 内部**按页面归属**，见下方 § public/assets 布局 |
@@ -308,6 +308,8 @@ public/data/vendor/  ← 第三方：land-110m.json（Natural Earth）、worldOu
 巡礼全套见 `FEATURE_PILGRIMAGE.md`；相册见 `GALLERY_ADDING_PHOTOS.md`。
 
 ## 数据管线
+
+Taiwan 2026 的年度 CSV 位於被忽略的 `assets-src/travel-data/`，顯式執行 `npm run taiwan:build` 後只保留 8 月 7–17 日臺灣及香港機場的公開快照。`scripts/build-journal-gps.mjs` 依各篇 `gps.json` 提取、清洗並重建已確認機場間大圓；`generated/travel/taiwan-2026/` 保存 trip、track、diagnostics，track 經 sync:data 鏡像到被忽略的 public 路徑。`lib/travel/log/journal-from-gps.ts` 在服務端組合原稿時間窗與小型 GPS 場景範圍，沿用 journal 元件，年度資料不進 CI 或首屏 payload。編輯說明見 [Taiwan 2026](../content/travel/taiwan-2026/README.md)。
 
 - **相册**：`public/assets/photos/gallery/original/` 原图 → `npm run gallery:gen` → `public/assets/photos/gallery/{thumb,large}` + `content/travel/gallery/items.json`（人工字段保留）。详细流程见 `GALLERY_ADDING_PHOTOS.md`。**源目录 2026-10-25 移到树内**（原为仓库根 `GalleryPhoto/`，已不存在），脚本对源目录只读；该目录被 `.gitignore` 挡住，所以仍**不上线**（2026-10-18 决定）。灯箱下载入口保存当前展示的 `large` WebP。需要换源目录时用 `GALLERY_SRC=<dir>`，不改脚本。
 - **Badge**：`assets-src/gallery-badges/*.svg` 是入库的源图，`npm run badges`（prebuild/predev 自动）合成 `generated/gallery/badge-art.ts`；徽章按照片主题绘制并复用同一双圆环框。
