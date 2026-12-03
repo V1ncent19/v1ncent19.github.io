@@ -11,6 +11,7 @@ export const LOG_LAYOUTS = {
   pilgrimage: { defaultVh: 58 },
   terrain: { defaultVh: 62 },
   reconstructed: { defaultVh: 48 },
+  places: { defaultVh: 48 },
 } satisfies Record<LogKind, { defaultVh: number }>;
 
 export interface LogLayout {

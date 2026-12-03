@@ -225,7 +225,7 @@ public/data/vendor/  ← 第三方：land-110m.json（Natural Earth）、worldOu
 
 ## 地图旅行日志公共框架（2026-10-24）
 
-四篇日志及中英文镜像已接入 `components/travel/log/TravelLogPage.tsx` → 类型适配器 → `TravelLogShell.tsx`。公共外壳统一沉浸/返回/幕布、1024px 断点、地图分隔拖拽和工具栏；`ChapterNavigation.tsx` 共用章节目录、进度条和跳转。journal / pilgrimage / terrain / reconstructed 的正文与镜头策略独立，Guatemala 细节见 `FEATURE_GUATEMALA_TERRAIN_LOG.md`，France 手稿重建见 `PLAN_FRANCE_2024_LOG.md`。
+四篇日志及中英文镜像已接入 `components/travel/log/TravelLogPage.tsx` → 类型适配器 → `TravelLogShell.tsx`。公共外壳统一沉浸/返回/幕布、1024px 断点、地图分隔拖拽和工具栏；`ChapterNavigation.tsx` 共用章节目录、进度条和跳转。journal / pilgrimage / terrain / reconstructed / places 的正文与镜头策略独立，Guatemala 细节见 `FEATURE_GUATEMALA_TERRAIN_LOG.md`，France 手稿重建见 `PLAN_FRANCE_2024_LOG.md`。
 
 每篇的数据入口在 `lib/travel/log/definitions/<id>.ts`；`TravelLog` 不再导入 PTES JSON。`TravelNav` 只做日期→章节适配，巡礼不再有单独的 `PilgrimageRail`。原 PTES 的 styled-jsx 样式已移至 `app/travel-journal.css`、`app/travel-navigation.css`，公共样式为 `app/travel-log.css`。完整职责、接口、新增流程与验收见 `FEATURE_TRAVEL_LOG.md`。
 
@@ -243,6 +243,7 @@ public/data/vendor/  ← 第三方：land-110m.json（Natural Earth）、worldOu
 /travel/just-because(+/zh) 巡礼地图（MapLibre + 36 站滚动联动 + 可缩放相机）
 /travel/guatemala-2026(+/zh) 三维地形游记（DEM + 等高线 + GPS 路线 + 照片/章节滚动联动）
 /travel/france-2024(+/zh) 手稿重建游记（12 天正文、时刻表、地点及逐段路网候选；无当次 GPS）
+/travel/japan-kengaku(+/zh)  日本见学记录帖（地点章节、已访／想去标点；Travel 卡片）
 /playground/             浮空日晷与游记花窗（中英文导航、首页和旅行页共用入口）
 /guestbook, /guestbook/zh 留言板（giscus，term 固定 "index"，勿动）
 /zh/*                    双语镜像（`bilingualBases` 从中英文地址不同的导航项推导）
@@ -339,3 +340,5 @@ public/data/vendor/  ← 第三方：land-110m.json（Natural Earth）、worldOu
 - `npm run build`（prebuild 自动跑 badges）→ `out/`；构建被安全 shim 阻断时 `NODE_OPTIONS= npm run build`。
 - build 报 EBUSY rmdir out/ = 有静态服务器还在锁目录，先杀 4173。
 - 验证流水线与 CDP 探针用法见 `handover.md` §4。
+
+Japan Kengaku 的 `places` 类型从人工资料中投影 32 条公开地点，正文按核心圈／首都圈广域／京阪分大章，各章内再分已访／想去。进入大章才改变地图范围，章内只更新高亮；全部标点保留。`index.json.regions` 管理区域及地点归属，广域镜头显式合入核心圈。Travel 卡片使用作者指定的羽田机库照片及 2025-06-19 日期锚点。详见 [内容与页面说明](../content/travel/japan-kengaku/README.md)。

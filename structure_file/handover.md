@@ -1,9 +1,19 @@
 # Handover — 站点现状与新功能启动入口
 
-**最后更新：2026-12-02。** 这是 `structure_file/` 的主入口。接手时**先读这一份**，再按需查：
+**最后更新：2026-12-03。** 这是 `structure_file/` 的主入口。接手时**先读这一份**，再按需查：
 `ARCHITECTURE.md`（系统怎么搭的）、`CONVENTIONS.md`（该怎么做）、`FEATURE_TRAVEL_LOG.md`（公共日志）、`FEATURE_GUATEMALA_TERRAIN_LOG.md`（Guatemala 三维地形日志）、`FEATURE_PILGRIMAGE.md`（巡礼页）、`FEATURE_HOME_NAVIGATION.md`（首页、导航、标签与卡片）。
 
 ---
+
+## 2026-12-03 日本见学记录帖草稿
+
+在独立 `japan-tour` 分支／工作树制作，未改动原 `taiwan` 工作树。用户选定简单记录帖：复用公共游记开屏、地图／正文布局、工具栏、章节目录、返回和手机分屏。页面地址为 `/travel/japan-kengaku/` 与 `/travel/zh/japan-kengaku/`。32 个活动地点按核心圈 18 处／首都圈广域 12 处／京阪 2 处分大章，章内再分 Visited／To visit（共去过 12 处／想去 20 处），地图用实心／空心标点。进入大章才切换范围，章内保持镜头；广域包含核心圈，全部标点保留。点击标点或目录直接跳转目标，跨章滚动不触发途经地区的缩放。未写短评和推荐等级不显示，不代写作者经历。
+
+内容、官方链接与坐标来源位于 [Japan Kengaku](../content/travel/japan-kengaku/README.md)，未选候选留在该目录的 `archive/`，不进入页面数据。Travel 卡片使用 Gallery 的羽田机库照片 `img-2933`（Tokyo, Japan · Haneda Airport），日期按作者要求设为照片日期 `2025-06-19`。本帖没有连续行程，卡片事实改用已访／想去数量。沿用公共旅行索引，Blog／首页同步读取这张卡片。本次只推送 japan-tour 草稿分支，不随台湾批次上线。
+
+已通过目标 ESLint、资源引用／双语检查和 81 页 Webpack 静态构建。当前 Edge 区域回归覆盖中文 1440／390、英文 1440 减少动态：32 个地点唯一归属、广域包含核心圈、章内镜头不动、跨章直接跳转、所有标点保留，无 pageerror。跳转保护会忽略前一次滚动迟到的 scrollend，确认抵达目标或真实手势打断后再释放。前轮已验证开屏等待地图、中英文 Travel 卡片悬浮展开／新地址跳转及法国地图。CJK 五档字体子集已重建，大章标题没有缺字。
+
+区域回归脚本为 `scripts/check-japan-kengaku-browser.mjs`；本地需配置 `PLAYWRIGHT_MODULE` 和 `CHROME_PATH`，受控底图避免网络波动干扰。截图与临时诊断留在忽略的 `output/japan-kengaku/`、旧 `output/japan-tour/`；本工作树预览为 `http://127.0.0.1:4242/`。用户已授权提交本分支至 GitHub，暂不合入 main；台湾发布完成后同步最新 main 再推送。
 
 ## 2026-12-02 年份筛选、飞行记录与交互发布批次
 

@@ -1,0 +1,175 @@
+{
+  "schemaVersion": 1,
+  "id": "japan-kengaku",
+  "stage": "draft-page",
+  "title": "日本见学类景点测评",
+  "intro": "不知为何霓虹人很喜欢开放自己的企业和工厂这些东西给人参观，恰好这也是苯人在霓虹最爱的一类活动，这些见学活动基本都要提前预约，大大满足了本j人的预约癖（笑），所以在分享参观体验的同时也恰好作为一个预约指北。",
+  "editorial": {
+    "reviewFormat": "short-review-with-overall-recommendation",
+    "ratingScale": null,
+    "preserveOriginalProse": true,
+    "visitedDates": null,
+    "postDateAnchor": {
+      "date": "2025-06-19",
+      "galleryItemId": "img-2933",
+      "meaning": "Author-confirmed first participation in a kengaku visit; not a continuous itinerary."
+    },
+    "bookingLinkPreference": {
+      "language": "English when an official overseas channel is available",
+      "audience": "overseas visitors",
+      "articleUrlField": "official.bookingGuideUrl",
+      "respectAuthorSelectedUrl": true
+    }
+  },
+  "researchDate": "2026-12-03",
+  "placesFile": "places.json",
+  "published": false,
+  "note": "记录帖已复用旅行日志外壳，中英文页面与 Travel 卡片已接入；帖子日期采用作者确认的首次见学照片日期。在 japan-tour 草稿分支通过 GitHub 同步，尚未合入 main 上线。",
+  "categories": [
+    {
+      "id": "aviation",
+      "label": "航空"
+    },
+    {
+      "id": "manufacturing",
+      "label": "制造"
+    },
+    {
+      "id": "food-factory",
+      "label": "食品与饮料"
+    },
+    {
+      "id": "logistics",
+      "label": "物流"
+    },
+    {
+      "id": "infrastructure",
+      "label": "基础设施"
+    },
+    {
+      "id": "finance",
+      "label": "金融"
+    },
+    {
+      "id": "civic",
+      "label": "公共机构"
+    },
+    {
+      "id": "architecture",
+      "label": "建筑与迎宾馆"
+    },
+    {
+      "id": "craft",
+      "label": "手作体验"
+    },
+    {
+      "id": "museum",
+      "label": "博物馆"
+    },
+    {
+      "id": "museum-workshop",
+      "label": "博物馆与制作体验"
+    },
+    {
+      "id": "distillery",
+      "label": "蒸馏所"
+    }
+  ],
+  "sourcesFile": "RESEARCH.md",
+  "mapPolicy": {
+    "noInventedItinerary": true,
+    "coordinateOrder": "longitude-latitude",
+    "stableRegionCamera": true,
+    "focusBy": "region",
+    "allMarkersAlwaysVisible": true
+  },
+  "researchArchive": "archive/unselected-places-2026-12-03.json",
+  "pageRoutes": {
+    "en": "/travel/japan-kengaku/",
+    "zh": "/travel/zh/japan-kengaku/"
+  },
+  "regions": [
+    {
+      "id": "tokyo-yokohama",
+      "title": {
+        "en": "Tokyo–Yokohama Core",
+        "zh": "东京—横滨核心圈"
+      },
+      "mapBounds": [
+        [
+          139.48,
+          35.36
+        ],
+        [
+          139.88,
+          35.82
+        ]
+      ],
+      "placeIds": [
+        "jal-sky-museum",
+        "ana-blue-hangar",
+        "ghibli-museum",
+        "morinaga-morium-tsurumi",
+        "nissan-yokohama",
+        "ichigaya-memorial",
+        "bank-of-japan",
+        "ozu-washi",
+        "tokyo-stock-exchange",
+        "house-of-representatives",
+        "akasaka-palace",
+        "kirin-yokohama",
+        "npb-tokyo",
+        "ginzabashi",
+        "kiyoken-yokohama",
+        "ajinomoto-kawasaki",
+        "yamato-haneda-chronogate",
+        "cupnoodles-yokohama"
+      ]
+    },
+    {
+      "id": "greater-tokyo",
+      "title": {
+        "en": "Greater Tokyo & Surroundings",
+        "zh": "首都圈广域"
+      },
+      "mapIncludes": [
+        "tokyo-yokohama"
+      ],
+      "placeIds": [
+        "kirin-shonan",
+        "npb-odawara",
+        "metropolitan-outer-discharge-channel",
+        "yakult-ibaraki",
+        "glicopia-east",
+        "glicopia-chiba",
+        "meiji-sakado",
+        "meiji-moriya",
+        "coca-cola-tama",
+        "morinaga-milk-tone",
+        "suntory-hakushu",
+        "kirin-fuji-gotemba"
+      ]
+    },
+    {
+      "id": "keihan",
+      "title": {
+        "en": "Kyoto–Osaka",
+        "zh": "京阪"
+      },
+      "mapBounds": [
+        [
+          135.38,
+          34.6
+        ],
+        [
+          135.9,
+          35.13
+        ]
+      ],
+      "placeIds": [
+        "kyoto-state-guest-house",
+        "suntory-yamazaki"
+      ]
+    }
+  ]
+}

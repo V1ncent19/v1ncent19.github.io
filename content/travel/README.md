@@ -62,3 +62,7 @@ The common shell, layouts, transitions and mobile split are documented in
 `structure_file/FEATURE_TRAVEL_LOG.md`. Trip-specific generation and privacy
 rules are in `FEATURE_PILGRIMAGE.md`, `FEATURE_GUATEMALA_TERRAIN_LOG.md`, and
 `content/travel/france-2024/README.md`.
+
+## Research in progress
+
+[Japan Kengaku](japan-kengaku/README.md) stores the author’s outline, editable place records, official booking research and coordinate provenance. Its routes are `/travel/japan-kengaku/` and `/travel/zh/japan-kengaku/`, using the shared travel-log shell with a `places` adapter. Its Travel tile uses the Haneda Airport gallery photo (`img-2933`); the author chose that photo’s date, June 19, 2025, as the post date. Archived candidates do not enter the page.

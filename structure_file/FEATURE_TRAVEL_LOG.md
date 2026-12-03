@@ -126,3 +126,15 @@ Travel gallery 的 StoryTile 使用 Next Link/router.push，不再通过 window.
 
 - 蓝幕仍固定右边缘、从左向右揭开。单段缓动的两次尝试分别使末尾窄边停留过久、或让近乎匀速的边缘突然穿过屏幕。现用 0.58s 分段曲线：起步短暂加速，中段移动，进入最后一段前减速；边缘仅越过右缘 1% 后结束。
 - 末端颜色由较深的蓝色改为接近开场的浅蓝，减弱窄边的视觉重量；不使用末端透明度淡出。正常进入与无 JS 兜底采用相同曲线；返回幕布保持原方向与时长。逐帧验收允许结尾 `scaleX` 为负值，用于确认边缘已移出视口。
+
+## 地点记录帖（Japan Kengaku）
+
+`kind: places` 复用 journal/reconstructed 的外壳、48vh 移动端默认地图、开屏等待与章节目录，正文和公开数据形状独立，避免伪造日期或日程。`LogBase.card` 仅要求页面 metadata 所用的标题与简介，因此草稿可有页面而不必先注册带行程日期的 hub 卡片。
+
+入口为 `/travel/japan-kengaku/` 与 `/travel/zh/japan-kengaku/`；数据编辑与字段说明见 [Japan Kengaku](../content/travel/japan-kengaku/README.md)。大章为东京—横滨核心圈／首都圈广域／京阪，各章再按 Visited／To visit 分组。地点 ID 同时是正文锚点与地图选择 ID；目录跳转大章。实心／空心标点配文字图例，所有活动标点一直保留，不按章节筛选。
+
+`index.json.regions` 保存大章标题、顺序、`placeIds`、可选 `mapBounds` 与 `mapIncludes`。每个地点只归一个正文大章，镜头范围则可以包含其他区域；广域显式合入核心圈。适配器在构建时检查所有地点唯一归属和范围引用，派生公开区域 bounds。阅读跨大章才改变地图范围，同章内只更新高亮；镜头用直接缓动，不沿 flyTo 曲线先回拉。点击标点／目录跨章时锁定目标，跳过滚动途中的中间大章，完成或手动打断后恢复阅读跟随。`ChapterNavigation.onNavigate` 为可选入口，不改变其他游记默认行为。
+
+本帖通过 `card.json` 复用 Travel／Blog／首页的旅行索引，悬浮图为 Gallery 的羽田机场机库照片 `img-2933`。卡片日期 `2025-06-19` 是作者确认的首次见学照片日期，不能解释为全部记录的旅行起止；`cardFacts` 改用已访与想去数量。
+
+法国与地点记录帖共用 `lib/travel/log/basemaps.ts` 的底图样式和偏好读取；两类页面的镜头、图层、标点生命周期仍独立。新增记录帖不应把法国的天数、餐饮或特定城市字段带入公共模型。

@@ -1,0 +1,55 @@
+/* A place-by-place record inside the existing travel-log layout and controls. */
+[data-log-kind="places"] .map-pane { height: 100%; }
+.place-record-story { --record-left: clamp(1.5rem, 4.3vw, 3.5rem); --record-right: clamp(3.5rem, 7vw, 6.5rem); min-width: 0; padding-bottom: 55vh; background: var(--tl-paper); color: var(--tl-ink); }
+.place-record-hero { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding: clamp(4rem, 10vh, 8rem) max(var(--record-right), calc(50% - 313.5px + var(--record-right))) 4rem max(var(--record-left), calc(50% - 313.5px + var(--record-left))); }
+.place-record-hero h1 { margin: 0; max-width: 13ch; font: 600 clamp(2.3rem, 3.8vw, 4.1rem)/1.25 var(--font-serif), Georgia, serif; letter-spacing: -.02em; text-wrap: balance; }
+.place-record-intro { margin: 2rem 0 0; font: 400 clamp(1.07rem, 1.4vw, 1.25rem)/1.9 var(--font-serif), Georgia, serif; white-space: pre-line; }
+.place-record-hero .travel-log-scroll-cue { margin-top: 1.6rem; }
+.place-record-sections { max-width: 627px; margin: auto; padding: 0 var(--record-right) 0 var(--record-left); }
+.place-record-group { margin: 0 0 5rem; }
+.place-record-group h2 { display: flex; align-items: baseline; gap: .7rem; margin: 0 0 2.5rem; font: 600 clamp(1.7rem, 2.2vw, 2.4rem)/1.3 var(--font-serif), Georgia, serif; }
+.place-record-group h2 > span { color: var(--tl-muted); font: 400 .85rem var(--font-mono); }
+.place-record-status-group { margin: 0 0 3rem; }
+.place-record-status-group h3 { display: flex; align-items: center; gap: .55rem; margin: 0 0 1.8rem; color: var(--tl-muted); font: 500 .95rem/1.5 var(--font-ui); }
+.place-record-status-group h3 > span { margin-left: .15rem; font: 400 .8rem var(--font-mono); }
+.place-record-chapter { --record-color: var(--tl-accent); position: relative; padding-bottom: 2rem; margin-bottom: 2rem; scroll-margin-top: 3rem; }
+.place-record-chapter.wishlist { --record-color: var(--tl-attr); }
+.place-record-chapter::before { content: ""; position: absolute; top: 0; bottom: 2rem; left: -22px; width: 3px; border-radius: 2px; background: var(--record-color); opacity: 0; transition: opacity .25s ease; }
+.place-record-chapter.is-active::before { opacity: 1; }
+.place-record-meta { display: flex; align-items: center; flex-wrap: wrap; gap: .4rem 1rem; margin-bottom: .55rem; color: var(--tl-muted); font: 500 .75rem/1.6 var(--font-ui); }
+.place-record-status { display: inline-flex; align-items: center; gap: .4rem; }
+.place-record-recommendation { color: var(--tl-accent-strong); }
+.place-record-dot { display: inline-block; flex: 0 0 auto; width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid var(--tl-accent); background: var(--tl-accent); }
+.place-record-dot.wishlist { border-color: var(--tl-attr); background: transparent; }
+.place-record-chapter h4 { margin: 0 0 .8rem; font: 600 clamp(1.25rem, 1.6vw, 1.55rem)/1.5 var(--font-serif), Georgia, serif; overflow-wrap: anywhere; }
+.place-record-program { margin: 0 0 .9rem; color: var(--tl-muted); font: 400 .85rem/1.7 var(--font-ui); }
+.place-record-prose p { margin: 0 0 1rem; white-space: pre-line; overflow-wrap: anywhere; font: 400 clamp(1.07rem, 1.35vw, 1.22rem)/1.9 var(--font-serif), Georgia, serif; }
+.place-record-access { margin: 0 0 .7rem; color: var(--tl-muted); font: 400 .85rem/1.7 var(--font-ui); }
+.place-record-official { display: inline-flex; align-items: center; gap: .3rem; color: var(--tl-accent-strong); font: 500 .8rem/1.7 var(--font-ui); text-decoration: underline; text-underline-offset: 4px; transition: color .2s ease; }
+.place-record-official:hover { color: var(--tl-accent); }
+.place-record-footnote { margin: 0; color: var(--tl-muted); font: 400 .8rem/1.7 var(--font-ui); }
+.place-record-map-state { position: absolute; inset: 0; display: grid; place-content: center; padding: 3rem; z-index: 2; pointer-events: none; background: var(--tl-paper); color: var(--tl-muted); text-align: center; font: 400 .9rem/1.7 var(--font-ui); }
+.place-record-map-legend { position: absolute; left: 18px; bottom: calc(var(--tl-attrib-h, 26px) + 14px); display: flex; flex-wrap: wrap; gap: 1rem; padding: .45rem .7rem; border-radius: 999px; background: var(--tl-panel-strong); color: var(--tl-ink); z-index: 3; font: 500 .75rem/1.5 var(--font-ui); }
+.place-record-map-legend > span { display: inline-flex; align-items: center; gap: .4rem; }
+.place-record-marker { width: 26px; height: 26px; border: 0; padding: 0; background: transparent; color: var(--tl-ink); cursor: pointer; }
+.place-record-marker::before { content: ""; position: absolute; left: 50%; top: 50%; width: 9px; height: 9px; transform: translate(-50%, -50%); border: 1.6px solid var(--tl-accent-strong); border-radius: 50%; background: var(--tl-accent); box-shadow: 0 0 0 2px var(--tl-paper); transition: width .2s ease, height .2s ease, box-shadow .2s ease; }
+.place-record-marker.wishlist::before { border-color: var(--tl-attr); background: var(--tl-paper); }
+.place-record-marker.active { z-index: 3; }
+.place-record-marker.active::before, .place-record-marker:hover::before, .place-record-marker:focus-visible::before { width: 13px; height: 13px; box-shadow: 0 0 0 5px var(--tl-accent-soft); }
+.place-record-marker-label { position: absolute; top: 27px; left: 50%; transform: translateX(-50%); width: max-content; max-width: 240px; padding: .3rem .6rem; border-radius: 5px; background: var(--tl-paper); color: var(--tl-ink); box-shadow: 0 2px 12px #0002; font: 500 .75rem/1.5 var(--font-ui); pointer-events: none; opacity: 0; transition: opacity .2s ease; }
+.place-record-marker:hover .place-record-marker-label, .place-record-marker:focus-visible .place-record-marker-label { opacity: 1; }
+@media (max-width: 1023px) {
+  .place-record-story { --record-left: 1.6rem; --record-right: 3.5rem; width: 100%; }
+  .place-record-hero { min-height: calc(100svh - var(--log-map-height, var(--log-default-map-height))); padding: 2.8rem var(--record-right) 3rem var(--record-left); }
+  .place-record-hero h1 { font-size: clamp(2.1rem, 6vw, 3.2rem); }
+  .place-record-sections { padding-top: 1rem; }
+}
+@media (max-width: 560px) {
+  .place-record-story { --record-left: 1.45rem; --record-right: 3rem; }
+  .place-record-hero .travel-log-facts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .place-record-hero .travel-log-facts > div { padding: .75rem .5rem; }
+  .place-record-map-legend { left: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .place-record-chapter::before, .place-record-marker::before, .place-record-marker-label { transition: none; }
+}

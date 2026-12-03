@@ -1,0 +1,30 @@
+{
+  "id": "japan-kengaku",
+  "title": {
+    "en": "Japan · Kengaku Notes",
+    "zh": "日本见学类景点测评"
+  },
+  "blurb": {
+    "en": "Notes on visits, workshops and factory tours in Japan, with their official booking links.",
+    "zh": "记录日本的见学与体验场所，分享参观感受及官方预约入口。"
+  },
+  "start": "2025-06-19",
+  "end": "2025-06-19",
+  "days": 1,
+  "distanceKm": 0,
+  "gpsPoints": 0,
+  "beta": true,
+  "featured": true,
+  "pinned": false,
+  "showPinnedBadge": false,
+  "cover": "/assets/photos/gallery/large/img-2933.webp",
+  "coverPos": "center 60%",
+  "cardMeta": {
+    "en": "Interactive map · Kengaku notes",
+    "zh": "互动地图 · 见学记录"
+  },
+  "cardFacts": {
+    "en": ["12 visited", "20 on my list"],
+    "zh": ["去过 12 处", "想去 20 处"]
+  }
+}
