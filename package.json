@@ -21,6 +21,8 @@
     "pilgrimage:derive": "node scripts/pilgrimage-derive.mjs",
     "guatemala:build": "node scripts/guatemala-travel.mjs",
     "egypt:build": "node scripts/egypt-travel.mjs && npm run sync:data",
+    "taiwan:build": "node scripts/build-journal-gps.mjs taiwan-2026 && npm run sync:data",
+    "check:taiwan": "node scripts/check-taiwan-travel.mjs",
     "guatemala:terrain": "node scripts/guatemala-terrain.mjs && node scripts/guatemala-terrain-style.mjs && node scripts/guatemala-contours.mjs",
     "guatemala:contours": "node scripts/guatemala-contours.mjs",
     "prebuild": "npm run badges && npm run sync:data && npm run check:refs && npm run check:i18n",

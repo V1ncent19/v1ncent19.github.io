@@ -10,6 +10,7 @@
       }
     },
     { "id": "ptes-2025", "tripId": "ptes-2025", "assetId": "ptes", "slotId": "ring-1-03", "label": "Iberia 2025" },
+    { "id": "taiwan-2026", "tripId": "taiwan-2026", "assetId": "taiwan", "slotId": "ring-1-04", "label": "Taiwan 2026" },
     {
       "id": "guatemala-2026", "tripId": "guatemala-2026", "assetId": "guatemala", "slotId": "ring-1-05", "label": "Guatemala 2026",
       "summary": {

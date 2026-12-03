@@ -1,6 +1,6 @@
 # Atelier du vitrail 工程手册
 
-Atelier du vitrail 是游记的三维入口。樱花树、八个交错的哥特窗座和石盘组成可以自由探索的浮空日晷。现有 France、Egypt、Iberia、Guatemala、Anitabi 五扇游记花窗，另有三座预留空窗框。
+Atelier du vitrail 是游记的三维入口。樱花树、八个交错的哥特窗座和石盘组成可以自由探索的浮空日晷。现有 France、Egypt、Iberia、Taiwan、Guatemala、Anitabi 六扇游记花窗，另有两座预留空窗框。
 
 | 要改的内容 | 维护入口 |
 |---|---|

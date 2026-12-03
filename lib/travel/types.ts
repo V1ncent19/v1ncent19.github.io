@@ -44,6 +44,8 @@ export interface TripInfo {
   end: string;
   days: TripDay[];
   bounds: Bounds;
+  /** Optional geographic opening frame, independent of flight-inclusive trip bounds. */
+  openingBounds?: Bounds;
   stats: { points: number; distanceKm: number; segments: number };
 }
 
@@ -103,6 +105,8 @@ export interface TravelScene {
   approximateTime?: boolean;
   /** One visible period may retain several finer GPS reading intervals. */
   period?: { id: string; startTime: string; endTime: string; distanceM: number };
+  /** Shared town-scale frame; independent of the current narrative GPS position. */
+  mapView?: { id: string; bounds: Bounds; holdUntilEnd?: boolean; overview?: boolean };
   city?: string | null;
   /** journal day number (Day0-based), when the journal numbers days */
   dayNo?: number;

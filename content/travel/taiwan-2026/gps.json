@@ -1,0 +1,73 @@
+{
+  "title": "Taiwan 2026",
+  "source": "assets-src/travel-data/2026.01.01-2026.12.31.csv",
+  "timezone": "Asia/Taipei",
+  "start": "2026-08-07T10:00:00+08:00",
+  "end": "2026-08-17T21:00:00+08:00",
+  "areas": [
+    {
+      "id": "taiwan",
+      "bounds": [
+        120,
+        21.85,
+        122.05,
+        25.4
+      ]
+    },
+    {
+      "id": "hkg-airport",
+      "bounds": [
+        113.885,
+        22.285,
+        113.95,
+        22.335
+      ]
+    }
+  ],
+  "maxAccuracyM": 150,
+  "minIntervalS": 5,
+  "minDistanceM": 25,
+  "maxIntervalS": 120,
+  "airports": {
+    "HKG": {
+      "lon": 113.914603,
+      "lat": 22.308901,
+      "source": "https://ourairports.com/airports/VHHH/"
+    },
+    "TPE": {
+      "lon": 121.233002,
+      "lat": 25.0777,
+      "source": "https://ourairports.com/airports/RCTP/"
+    },
+    "KHH": {
+      "lon": 120.349998,
+      "lat": 22.577101,
+      "source": "https://ourairports.com/airports/RCKH/"
+    }
+  },
+  "flights": [
+    {
+      "id": "hkg-tpe",
+      "from": "HKG",
+      "to": "TPE",
+      "departureDate": "2026-08-07",
+      "arrivalDate": "2026-08-07"
+    },
+    {
+      "id": "khh-hkg",
+      "from": "KHH",
+      "to": "HKG",
+      "departureDate": "2026-08-17",
+      "arrivalDate": "2026-08-17"
+    }
+  ],
+  "airportRadiusM": 5000,
+  "flightStepM": 10000,
+  "notes": [
+    "Recorded fixes are restricted to Taiwan and the HKG airport rectangle within the trip window. Other annual records are excluded.",
+    "The two airport great circles use previously confirmed flight records; they are illustrations, not recorded airborne paths.",
+    "Flight intervals bracket GPS fixes, not verified takeoff or landing times.",
+    "Ground links are gaps only when fixes are more than 120 seconds and 300 meters apart. Speed alone does not indicate missing GPS; continuous high-speed rail remains recorded ground travel. No sightseeing route is invented.",
+    "Coordinates are rounded to 5 decimal places. Narrative windows are approximate Asia/Taipei times."
+  ]
+}
