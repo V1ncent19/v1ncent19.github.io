@@ -285,6 +285,7 @@ public/data/vendor/  ← 第三方：land-110m.json（Natural Earth）、worldOu
 | `check-flight-map-data.mjs` | `npm run check:flight-map-data` | 改航线数据／坐标后手动 | 历史筛选、机场身份、去重、公开白名单与真实跨洋路线 |
 | `check-flightly.mjs` | `node scripts/check-flightly.mjs` | 改 Flightly 后手动 | 中英文、桌面／手机、明暗、键盘／触控、缩放拖动、隐私与无 JS 首屏；环境变量指定浏览器运行时 |
 | `check-travel-log.mjs` | `node scripts/check-travel-log.mjs` | 改旅行日志后手动 | 四语言路由、布局、拖拽、导航、地图与错误兜底回归；需通过环境变量指定浏览器运行时 |
+| `check-journal-camera.mjs` | `node scripts/check-journal-camera.mjs [taiwan-2026\|egypt-2026]` | 改 journal 镜头后手动 | 台湾／埃及同城取景、抵达尺度不反转、指定段落离场边界、跨城两端可见、反向阅读及宽矮视口；默认台湾 |
 | `check-card-launch.mjs` | `node scripts/check-card-launch.mjs` | 改卡片导航/返回后手动 | 首页及两篇旅行日志重复进入/返回、悬浮复位、计时器；运行环境见 FEATURE 文档 |
 | `check-travel-entry.mjs` | `node scripts/check-travel-entry.mjs` | 改源页/目标幕布交接后手动 | 逐帧检查蓝幕覆盖、同文档导航与横向溢出；支持 `--dark`、`--reduced --smoke` |
 | `build-playground-glass.mjs`、`build-playground-pane-paths.mjs`、`build-playground-light-map.mjs` | [Playground 生成命令](AtelierDuVitrail/ASSETS.md) | 手动改资产时 | 更新显示图集、玻璃分片和世界地图衍生数据 |

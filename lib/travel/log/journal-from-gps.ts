@@ -7,6 +7,7 @@ import { indexAtTime, interpolatePosition } from "@/lib/travel/gps";
 import type { Bounds, TrackPoint, TravelScene, TripInfo, TripTrack } from "@/lib/travel/types";
 import type { JournalDefinition, LogLang } from "./types";
 import { loadJournal } from "./validate";
+import { applyJournalMapViews, type JournalMapViews } from "./journal-map-views";
 
 interface GpsStory {
   days: {
@@ -46,7 +47,8 @@ function frameForInterval(points: TrackPoint[], start: string, end: string) {
     start: [frame[0].lon, frame[0].lat] as [number, number], distanceM: Math.round(distanceM), firstT: start, lastT: end };
 }
 
-export function journalFromGps(card: TripCard, story: GpsStory, generated: unknown, lang: LogLang): JournalDefinition {
+export function journalFromGps(card: TripCard, story: GpsStory, generated: unknown, lang: LogLang,
+  mapViews?: JournalMapViews): JournalDefinition {
   const track = JSON.parse(readFileSync(join(process.cwd(), "generated/travel", card.id, "track.json"), "utf8")) as TripTrack;
   const points = track.points.map(point => ({ ...point, ts: Date.parse(point.t) }));
   const snapshot = generated as TripInfo;
@@ -55,6 +57,12 @@ export function journalFromGps(card: TripCard, story: GpsStory, generated: unkno
   });
   const trip: TripInfo = { ...snapshot, title: pick(card.title, lang),
     days: snapshot.days.map(day => ({ ...day, label: dates.format(new Date(day.date + "T12:00:00Z")) })) };
+  if (mapViews?.openingBounds) {
+    const [w, s, e, n] = mapViews.openingBounds;
+    if (mapViews.openingBounds.length !== 4 || ![w, s, e, n].every(Number.isFinite) || w >= e || s >= n)
+      throw new Error("Invalid journal opening bounds");
+    trip.openingBounds = [w, s, e, n];
+  }
   const scenes: TravelScene[] = story.days.flatMap(day => day.sections.flatMap(section => {
     const startTime = section.passages[0].timing.start, endTime = section.passages.at(-1)!.timing.end;
     const period = { id: section.id, startTime, endTime, distanceM: frameForInterval(points, startTime, endTime).distanceM };
@@ -68,5 +76,6 @@ export function journalFromGps(card: TripCard, story: GpsStory, generated: unkno
     }));
   }));
   return { kind: "journal", id: card.id, card, wordmark: pick(card.title, "en"),
-    ...loadJournal(trip, { scenes }, { attractions: [] }), trackUrl: `/data/travel/${card.id}/track.json` };
+    ...loadJournal(trip, { scenes: mapViews ? applyJournalMapViews(scenes, mapViews) : scenes }, { attractions: [] }),
+    trackUrl: `/data/travel/${card.id}/track.json` };
 }

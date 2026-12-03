@@ -34,6 +34,8 @@
 | `lib/travel/log/reading-geometry.ts` | 地图遮挡后的正文可见区域、导航阅读线、文档进度与连续拖拽 |
 | `lib/travel/log/navigation.ts` | 正文元素查询与 `navigateToChapter()`；支持 journal 阅读线落点和 pilgrimage CSS 落点策略 |
 | `lib/travel/log/camera.ts` | `follow / overview / manual` 镜头所有权语义；真实手势进入 manual |
+| `lib/travel/log/journal-camera.ts` | journal 固定范围之间的平滑交接；包含／重叠范围只单向缩放，指定段落结束后才开始离场，分离区域才经共同全景过渡 |
+| `lib/travel/log/journal-map-views.ts` | 根据 content 中的城镇分组，在服务端合成跨时段／跨天共用的固定范围 |
 | `lib/travel/map-split.tsx` | 分隔条手势与尺寸发布；不认识具体旅行的 class 或 CSS 变量 |
 | `lib/travel/log/validate.ts` | 两种数据形状的构建期校验 |
 
@@ -47,6 +49,7 @@
 - reconstructed：无 GPS 手稿的逐日正文、时刻表与二维地点标点。公开地点坐标和私有手稿/住址分离；核对账本只供构建标点顺序，归档路线形状不导入页面。地图不绘连接线，标点可点击定位正文。
 - 文档阅读百分比不等于旅行时间或路线百分比。导航按文档滚动范围计算，地图位置由各类型适配器计算。
 - PTES 的光标与镜头继续使用同一条缓动阅读线。正文日期进度通过实例内 `readTime()` 读取，已移除 `window.__ttime` 内部通信；原地图调试接口不参与正文通信。
+- journal 的已知 GPS 场景均以固定 bounds 取景，包括普通时段；可通过可选 `TravelScene.mapView` 共用同城范围，不再用实时标点的圆形可见范围强拉镜头。Taiwan 通过 `content/travel/taiwan-2026/map-views.json` 分组，服务端合成范围；同城跨段／跨天的镜头完全一致，未配置的其他游记仍按本段范围。若交通全景已包含目的地，进城只平移后收近，离城只拉远后平移，避免多余的缩放反转。相互分离的区域在较紧镜头下相距较远时，才经能容纳两段路线的共同全景平移；小范围相邻段直接柔和插值。`journal-camera.ts` 的过渡只依赖阅读线与范围，反向阅读可逆。只在没有已知范围的后备场景中保留标点跟随；原 GPS 与时段时间不因此改写。
 - 巡礼导航直接消费正文 observer 得出的当前章节，不再自行运行第二套章节评分。
 - 手动探索不因后续滚动恢复；显式恢复回到当前阅读位置；巡礼查看全程后保持 overview。
 - 入场幕布完整加载时由解析期脚本设置 body 类，Next Link 导航由 `useLayoutEffect` 在绘制前补齐；统一通过 `body::before` 绘制。禁止水合前插入真实 DOM 幕布。动画监听同时检查名称与 `pseudoElement`，卸载须清理类。
@@ -67,7 +70,7 @@
 
 ## 新增一篇旅行日志
 
-Taiwan 2026 已按同一 journal 模型接入，保留繁體原稿與 Day 0–10，38 個顯示時段包含 43 個定位段。`journal-from-gps.ts` 在服務端把人工時間窗轉成小型場景範圍，瀏覽器仍獨立讀取清洗後的大軌跡；原年度 CSV 與手稿只在被忽略的 assets-src。顯式提取命令為 `npm run taiwan:build`，資料檢查為 `npm run check:taiwan`；細節見 [Taiwan 說明](../content/travel/taiwan-2026/README.md)。原有 Egypt 生成與內容不改。
+Taiwan 2026 已按同一 journal 模型接入，保留繁體原稿與 Day 0–10，35 個顯示時段包含 42 個定位段。Transit 通常無正文，作者指定的嘉義故宮南院經停為例外：原 24–26 格合成 `day-07-02`，全段共用全景。臺南返高雄的時間空檔另留空 Transit；最後航程從機場抵達錄點 15:16:27 起算。`map-views.json` 可設定封面的 `openingBounds`、各組尺度與 `holdUntilEndScenes`；阿里山採景區尺度，指定參觀段離開時才開始退鏡，不套用到所有城市的交通。`journal-from-gps.ts` 在服務端把人工時間窗轉成小型場景範圍，瀏覽器仍獨立讀取清洗後的大軌跡；原年度 CSV 與手稿只在被忽略的 assets-src。顯式提取命令為 `npm run taiwan:build`，資料檢查為 `npm run check:taiwan`；細節見 [Taiwan 說明](../content/travel/taiwan-2026/README.md)。原有 Egypt 生成與內容不改。
 
 1. 创建 `content/travel/<id>/card.json`；目录名与卡片 `id` 一致。此后各索引自动发现它。旅行日志 `featured` 默认 true，与精选照片按返程日进入同一条时间线；`pinned` 默认 false，是高于精选带的独立最高优先级，当前没有游记使用；`showPinnedBadge` 默认 false，只控制可见图标。三个可选字段均校验为布尔值。
 2. 按现有 journal、pilgrimage、terrain 或 reconstructed 模型准备本篇内容。正文保留自己的创作语言；公共界面语言由路由传入。reconstructed 的地点精度单独标记，不从地点顺序自动补出地图轨迹。
@@ -80,6 +83,8 @@ Taiwan 2026 已按同一 journal 模型接入，保留繁體原稿與 Day 0–10
 
 Egypt 2026 复用 journal。人工 `story.json → days[].sections[].passages[]` 保存原文、定位时间和核对问题 ID；`sections[].unit` 合并相邻同类时段，当前为 30 个显示时段、38 个定位段。服务端生成小型 GPS 范围与 `TravelScene.period` 分组信息，正文每组只显示一次编号、时段胶囊和总时间范围，不自动补充时段标题；组内段落仍各自注册原 ID 和时间，地图跟随不因视觉合并而变粗。跨夜巴士、航班归出发日；`approximateTime` 用 `≈` 区分暂定时刻。journal 可选的 `ending` 由内容定义提供。轨迹提取显式运行 `npm run egypt:build`，CI 只镜像公开快照；改文字和时段无需私有年度 GPS。正文、时间核对与 Playground 接口见 [Egypt 项目说明](../content/travel/egypt-2026/README.md) 和 [时段疑问](../content/travel/egypt-2026/TIMING_REVIEW.md)。
 
+Egypt 运镜也通过本篇 `map-views.json` 接入 `applyJournalMapViews`：31 个非 Transit 定位段加去程航班分成 8 组，开罗—吉萨、阿斯旺、卢克索、亚历山大跨段／跨天共用固定取景；机场接送独立。开头 Evanston／ORD 短段与去程航班共用 `overview: true` 的洲际全景，避免一次多余的近景放大；该标记不使用城市倍率下限。7 个交通段保留全程框。GEM 等指定参观段结束后才退镜，候机段允许提前展开长途航线；`openingBounds` 显示埃及区域，原始全球旅程 bounds 不变。正文、时段与 GPS 不因取景分组而改写。
+
 已确认的 Egypt 三段航班由 `gps.json → airports/flights` 配置，生成器用机场间大圆替换空中的不可靠 GPS；跨夜航段完整归出发日。`lib/travel/geodesic.mjs` 统一生成、球面位置插值和沿弧线前进的飞机朝向；航线不使用地面路径的折角平滑。机场附近记录只确定时间区间，不声称是准确起降时刻。
 
 France 的 reconstructed 页面只绘地点标点。`routes.json` 的 135 段核对账本仅在构建时提供每日地点顺序；路线和地铁几何文件是未导入页面的归档候选。景点为无编号蓝色圆点，餐饮为陶土色方点，交通为中性点；餐馆评论从既有博客原文构建，按到访顺序嵌入每日正文，以陶土色激活条与景点区分，原博客链接集中在文末。正文按同一地点或事件合章，中法双语原题进入章节标题；来源 ID 留在数据中供追溯，不显示于正文。详见 `content/travel/france-2024/README.md`。
@@ -89,6 +94,8 @@ France 的 reconstructed 页面只绘地点标点。`routes.json` 的 135 段核
 ## 验收方法
 
 每阶段执行类型、改动文件 lint、静态构建，保留阶段截图；最终浏览器回归脚本为 `scripts/check-travel-log.mjs`。需要可用的 `playwright-core` 和 Chromium，通过 `PLAYWRIGHT_MODULE`（file URL）及 `CHROME_PATH` 指定；测试自行启动仅限 loopback 的静态服务器，读取 `out/`，不访问线上站点。
+
+`node scripts/check-journal-camera.mjs` 使用台湾实际 GPS 与城镇分组，检查同城所有取景数值完全一致、故宫南院入城不再回拉、离城不再反复收近、跨城交接、返程航线、反向阅读及窄视口；跨城平移的整个中段必须同时容纳两段路线。浏览器再以固定捲动速度记录实际相机逐帧位移，覆盖地图手动探索／恢复跟随，避免只验证静态范围而漏掉标点纠偏造成的跳动。
 
 统一开屏等待的专项回归使用 `node scripts/check-travel-log.mjs --loading`（相同环境变量）。四篇日志分别检查英文桌面和中文手机：将地图资源暂停超过 4 秒，验证幕布完整覆盖及本地化提示，再放行资源并等待地图绘制后揭幕。二维底图使用本地 raster 测试瓦片，Guatemala 读取实际 DEM；另验数据失败、脚本无法运行时的 15 秒兜底，以及减少动态效果。
 

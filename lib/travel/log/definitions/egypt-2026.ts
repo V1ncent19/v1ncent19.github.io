@@ -1,5 +1,6 @@
 import card from "@/content/travel/egypt-2026/card.json";
 import story from "@/content/travel/egypt-2026/story.json";
+import mapViews from "@/content/travel/egypt-2026/map-views.json";
 import generated from "@/generated/travel/egypt-2026/trip.json";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -8,6 +9,7 @@ import { indexAtTime, interpolatePosition } from "@/lib/travel/gps";
 import type { Bounds, TrackPoint, TravelScene, TripInfo, TripTrack } from "@/lib/travel/types";
 import type { JournalDefinition, LogLang } from "../types";
 import { loadJournal } from "../validate";
+import { applyJournalMapViews } from "../journal-map-views";
 
 /** Server-only extraction: the full track stays out of the initial client payload. */
 function frameForInterval(points: TrackPoint[], start: string, end: string) {
@@ -49,6 +51,7 @@ export function egypt2026(lang: LogLang = "en"): JournalDefinition {
     ...generated,
     title: pick(card.title, lang),
     bounds: generated.bounds as TripInfo["bounds"],
+    openingBounds: mapViews.openingBounds as Bounds,
     days: generated.days.map(day => {
       const date = new Date(day.date + "T12:00:00Z");
       return { ...day, bounds: day.bounds as TripInfo["bounds"],
@@ -73,7 +76,7 @@ export function egypt2026(lang: LogLang = "en"): JournalDefinition {
   }));
   return {
     kind: "journal", id: card.id, card, wordmark: "Egypt 2026",
-    ...loadJournal(trip, { scenes }, { attractions: [] }),
+    ...loadJournal(trip, { scenes: applyJournalMapViews(scenes, mapViews) }, { attractions: [] }),
     trackUrl: "/data/travel/egypt-2026/track.json",
     ending: { title: pick(story.ending.title, lang), body: pick(story.ending.body, lang) },
   };

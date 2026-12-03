@@ -17,6 +17,8 @@
   "featured": true,
   "pinned": false,
   "showPinnedBadge": false,
+  "cover": "/assets/photos/travel/taiwan-2026/cover.webp",
+  "coverPos": "center 42%",
   "stops": {
     "en": [
       "Taipei",

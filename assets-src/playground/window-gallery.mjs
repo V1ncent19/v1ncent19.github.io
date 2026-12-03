@@ -26,6 +26,18 @@ const nileBounds = [
   [600, 102, 772], [650, 101, 773], [750, 100, 774], [900, 101, 775],
   [1200, 100, 776], [1500, 100, 776], [1700, 100, 777], [1732, 100, 777],
 ];
+// Taiwan B, approved 2026-12-02 (exec-12fba97d): its lancet fills almost the
+// whole source, unlike the withdrawn inset artwork. Stay inside the painted
+// metal rim so the Gothic stone reveal remains the only outer frame.
+const templeBounds = [
+  [20, 423, 460], [39, 394, 489], [60, 366, 517],
+  [100, 316, 564], [150, 264, 614], [200, 220, 655],
+  [250, 184, 691], [300, 151, 723], [350, 123, 752],
+  [400, 98, 777], [450, 77, 797], [500, 59, 815],
+  [550, 46, 829], [600, 37, 840], [650, 31, 848],
+  [750, 28, 854], [900, 28, 854], [1200, 28, 854],
+  [1500, 28, 854], [1700, 28, 854], [1750, 28, 854],
+];
 
 /** @param {number[][]} rows @param {number} y */
 function interpolateBounds(rows, y) {
@@ -57,6 +69,10 @@ export const windows = [
   {
     id: "egypt",
     file: "egypt-nile.png", top: 39, bottom: 1732, bounds: (y) => interpolateBounds(nileBounds, y),
+  },
+  {
+    id: "taiwan",
+    file: "taiwan-temple.png", top: 20, bottom: 1750, bounds: (y) => interpolateBounds(templeBounds, y),
   },
 ];
 

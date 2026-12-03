@@ -81,15 +81,28 @@ for (const [i, day] of story.days.entries()) {
       assert(Date.parse(start) >= Date.parse(track.startTime) && Date.parse(end) <= Date.parse(track.endTime));
       assert.equal(start.slice(0, 10), day.date);
       assert.equal(end.slice(0, 10), day.date);
-      assert(passage.body.trim().length > 0);
+      if (section.unit === "transit" && passage.id !== "day-07-02") assert.equal(passage.body, "", `Transit has no prose: ${passage.id}`);
+      else assert(passage.body.trim().length > 0);
       assert(!/[\u3400-\u9fff][A-Za-z0-9]|[A-Za-z0-9][\u3400-\u9fff]/u.test(passage.body), `Mixed spacing: ${passage.id}`);
       assert(!/\S[+&/]\S/u.test(passage.body));
       previousEnd = Date.parse(end); bodies += passage.body;
     }
   }
 }
-assert.equal(periods, 38);
-assert.equal(passages, 43);
+assert.equal(periods, 35);
+assert.equal(passages, 42);
+const chiayi = story.days[7].sections.find(section => section.id === "day-07-02");
+assert.equal(chiayi.unit, "transit");
+assert.equal(chiayi.passages.length, 1);
+assert(chiayi.passages[0].body.includes("故宮南院"));
+assert(!ids.has("day-07-03") && !ids.has("day-07-04"));
+assert.equal(story.days[7].sections.at(-1).unit, "evening");
+const returnLeg = story.days[8].sections.find(section => section.id === "day-08-return");
+assert.equal(returnLeg.unit, "transit");
+assert.equal(returnLeg.passages[0].timing.start, "2026-08-15T18:10:00+08:00");
+const airportStart = story.days[10].sections.at(-1).passages[0].timing.start;
+assert.equal(airportStart, "2026-08-17T15:16:27+08:00");
+assert(track.points.some(point => point.t === airportStart && point.lon > 120.33 && point.lat < 22.58));
 assert(bodies.includes("壽山 LOVE 觀景臺") && !bodies.includes("象山觀景臺"));
 assert(bodies.includes("叉燒") && bodies.includes("圖書館") && bodies.includes("鳳梨酥"), "Traditional Chinese stays intact");
 assert(bodies.includes("Kyra") && bodies.includes("溝槽的 OA") && bodies.includes("Bocchi"), "Author voice stays intact");

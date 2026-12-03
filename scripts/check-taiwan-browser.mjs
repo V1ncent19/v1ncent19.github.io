@@ -44,8 +44,16 @@ try {
     await page.waitForFunction(() => window.__tpoints?.length === 7485);
     await page.evaluate(() => document.fonts.ready);
     assert.equal(await page.locator(".day-block").count(), 11);
-    assert.equal(await page.locator("[data-period-block]").count(), 38);
-    assert.equal(await page.locator("[data-scene-id]").count(), 45); // 43 + intro/finale
+    assert.equal(await page.locator("[data-period-block]").count(), 35);
+    assert.equal(await page.locator(".unit-transit .scene-body").count(), 1);
+    assert((await page.locator('[data-scene-id="day-07-02"] .scene-body').innerText()).includes("故宮南院"));
+    assert.equal(await page.locator(".unit-transit .scene-note").count(), 0);
+    for (const id of ["day-04-04", "day-06-02"]) {
+      const period = page.locator(`[data-period-block="${id}"]`);
+      assert.equal(await period.locator(".scene-head").count(), 1);
+      assert.equal(await period.locator("[data-scene-id]").count(), 2);
+    }
+    assert.equal(await page.locator("[data-scene-id]").count(), 44); // 42 + intro/finale
     assert.equal(await page.locator(".day-capsule .dc-label").first().innerText(), "Day 0");
     assert((await page.locator(".story-pane").innerText()).includes("壽山 LOVE 觀景臺"));
     assert.equal(await page.locator('.intro h1').innerText(), lang === "zh" ? "台灣遊記 2026" : "Taiwan 2026");
@@ -105,7 +113,7 @@ try {
     assert.deepEqual(gaps.gapDash, [.5, 2.5]);
     await page.screenshot({ path: path.join(shots, `${lang}-${width}-route-corrected.png`) });
     assert.deepEqual(errors, []);
-    results.push({ lang, width, map: [Math.round(box.width), Math.round(box.height)], days: 11, passages: 43, errors });
+    results.push({ lang, width, map: [Math.round(box.width), Math.round(box.height)], days: 11, passages: 42, errors });
     await page.close();
   }
   console.log(JSON.stringify(results, null, 2));

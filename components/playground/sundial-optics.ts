@@ -18,6 +18,7 @@ export const nightSkyDirection = new THREE.Vector3(7, 6, 4).normalize();
 const paneWidth = panel.width * WINDOW_SCALE;
 const windowTints: Record<string, string> = {
   france: "#e19eb7", ptes: "#afcfca", guatemala: "#b8a8df", anitabi: "#9ac9e2", egypt: "#d9c18c",
+  taiwan: "#d6b884",
 };
 
 export const atlas = /* glsl */ `
