@@ -25,6 +25,110 @@ const base = process.env.FLIGHTLY_BASE_URL?.replace(/\/$/, "") || `http://127.0.
 const browser = await chromium.launch({ headless: true, executablePath: process.env.CHROME_PATH,
   args: ["--no-proxy-server", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"] });
 const results = [];
+async function checkYearRange(page, width, lang) {
+  const bar = page.locator('.flightly-year-bar');
+  const button = id => bar.locator(`[data-flight-year="${id}"]`);
+  const pressed = () => bar.locator('[aria-pressed="true"]').evaluateAll(nodes => nodes.map(node => node.dataset.flightYear));
+  const routeIds = () => page.locator('[data-world-copy="0"] .flightly-route[data-year-visible="true"]').evaluateAll(nodes => nodes.map(node => node.dataset.feature));
+  const unions = [];
+  for (const year of ['2026', '2025', '2024']) { await button(year).click(); unions.push(...await routeIds()); }
+  const expected = [...new Set(unions)].sort();
+  await page.keyboard.press('Escape');
+  const mapView = await page.locator('.flightly-world').getAttribute('transform');
+  if (width === 1440) {
+    for (const [from, to] of [['2026', '2024'], ['2024', '2026']]) {
+      const start = await button(from).boundingBox(), end = await button(to).boundingBox();
+      await page.mouse.move(start.x + start.width / 2, start.y + start.height / 2);
+      await page.mouse.down();
+      await page.mouse.move(end.x + end.width / 2, end.y + end.height / 2, { steps: 12 });
+      await page.mouse.up();
+      assert.deepEqual(await pressed(), ['2026', '2025', '2024'], 'Dragging either direction selects a continuous range');
+      assert.deepEqual((await routeIds()).sort(), expected);
+    }
+  } else {
+    const cdp = await page.context().newCDPSession(page);
+    const frame = await bar.boundingBox(), y = frame.y + frame.height / 2;
+    const scrollY = await page.evaluate(() => window.scrollY);
+    const touch = x => [{ x, y, id: 1 }];
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: touch(frame.x + frame.width * .85) });
+    for (let i = 1; i <= 8; i++) await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: touch(frame.x + frame.width * (.85 - .65 * i / 8)) });
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    await page.waitForFunction(() => document.querySelector('.flightly-year-bar').scrollLeft > 20);
+    assert.deepEqual(await pressed(), ['2026', '2025', '2024', '2019-2023', 'before-2019'], 'An ordinary mobile swipe keeps the default full selection');
+    await bar.evaluate(el => { el.scrollLeft = 0; });
+    const start = await button('2026').boundingBox(), end = await button('2024').boundingBox();
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: touch(start.x + start.width / 2) });
+    await page.waitForTimeout(450);
+    for (let i = 1; i <= 6; i++) await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: touch(start.x + start.width / 2 + (end.x + end.width / 2 - start.x - start.width / 2) * i / 6) });
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    assert.deepEqual(await pressed(), ['2026', '2025', '2024'], 'Long-press and drag selects a range without collapsing on release');
+    assert.deepEqual((await routeIds()).sort(), expected);
+    await page.locator('[data-flightly-section]').screenshot({ path: path.join(screenshots, `flightly-${lang}-${width}-year-range.png`) });
+    await bar.evaluate(el => { el.scrollLeft = 0; });
+    const again = await button('2026').boundingBox();
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: touch(again.x + again.width / 2) });
+    await page.waitForTimeout(450);
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: touch(frame.x + frame.width - 2) });
+    await page.waitForTimeout(650);
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    assert.deepEqual(await pressed(), ['2026', '2025', '2024', '2019-2023', 'before-2019'], 'Holding near an edge scrolls to previously hidden year groups');
+    assert.equal(await page.evaluate(() => window.scrollY), scrollY, 'Range selection does not scroll the page');
+    await cdp.detach();
+  }
+  assert.equal(await page.locator('.flightly-world').getAttribute('transform'), mapView, 'Range selection never pans or zooms the map');
+  await button('2026').click();
+  await button('2026').focus();
+  await page.keyboard.press('Shift+ArrowRight');
+  await page.keyboard.press('Shift+ArrowRight');
+  assert.deepEqual(await pressed(), ['2026', '2025', '2024'], 'Keyboard users can extend the range');
+  await page.keyboard.press('Shift+ArrowLeft');
+  assert.deepEqual(await pressed(), ['2026', '2025'], 'Keyboard range shrinks when moving back');
+  if (width === 1440) await page.locator('[data-flightly-section]').screenshot({ path: path.join(screenshots, `flightly-${lang}-${width}-year-range.png`) });
+  if (width === 390) { await button('2026').tap(); assert.deepEqual(await pressed(), ['2026']); }
+  await button('2026').focus();
+  await page.keyboard.press('Escape');
+  assert.deepEqual(await pressed(), ['2026', '2025', '2024', '2019-2023', 'before-2019']);
+  assert.equal((await routeIds()).length, 57);
+}
+async function checkYearFilters(page, lang, width) {
+  const bar = page.locator('.flightly-year-bar');
+  assert.equal(await bar.getAttribute('aria-label'), lang === 'zh' ? '年份筛选' : 'Filter by year');
+  assert.deepEqual(await bar.locator('button').evaluateAll(nodes => nodes.map(node => node.dataset.flightYear)),
+    ['2026', '2025', '2024', '2019-2023', 'before-2019']);
+  assert.equal(await bar.locator('[data-flight-year="all"]').count(), 0);
+  assert.equal(await bar.locator('[aria-pressed="true"]').count(), 5, 'All year groups are selected initially');
+  assert(await bar.locator('button').evaluateAll(nodes => nodes.every(node => Math.abs(node.getBoundingClientRect().top - nodes[0].getBoundingClientRect().top) < 1)), 'Year selector remains a single strip');
+  const routeIds = () => page.locator('[data-world-copy="0"] .flightly-route[data-year-visible="true"]').evaluateAll(nodes => nodes.map(node => node.dataset.feature.slice(6)));
+  await page.locator('[data-feature="airport:SZX"]').focus();
+  await page.keyboard.press('Enter');
+  const before = await page.locator('.flightly-world').getAttribute('transform');
+  const frame = await page.locator('.flightly-map').boundingBox();
+  const capsule = await bar.boundingBox();
+  const tools = await page.locator('.flightly-tools').boundingBox();
+  assert(capsule.x > frame.x && capsule.y > frame.y && capsule.y + capsule.height < frame.y + frame.height);
+  assert(capsule.x + capsule.width <= tools.x - 4, 'Capsule stays left of the zoom controls');
+  assert.equal(await bar.locator('[data-flight-year="2026"]').innerText(), '2026');
+  for (const filter of ['before-2019', '2019-2023', '2024', '2025', '2026']) {
+    await bar.locator(`[data-flight-year="${filter}"]`).click();
+    await page.waitForFunction(filter => document.querySelector(`[data-flight-year="${filter}"]`)?.getAttribute('aria-pressed') === 'true', filter);
+    assert.equal(await page.locator('.flightly-airport-panel').count(), 0, 'Changing years clears the old airport popup');
+    assert.equal(await page.locator('.flightly-world').getAttribute('transform'), before, 'Changing years preserves the current map view');
+    assert.equal(await page.locator('.flightly-airport[tabindex="0"], .flightly-route[tabindex="0"]').count(), 1);
+    const routes = await routeIds();
+    assert(!routes.includes('PVG--SZX'));
+    if (filter === 'before-2019') {
+      for (const id of ['HKG--SIN', 'HKG--KUL', 'ICN--SZX', 'FCO--HKG', 'HKG--SVO', 'CDG--SVO', 'HGH--SZX', 'SHE--SZX', 'KWE--SZX', 'SZX--hohhot-baita', 'HKG--TPE', 'HKG--KHH']) assert(routes.includes(id), `${id}: recalled year belongs before 2019`);
+      assert(!routes.includes('CDG--ORD'));
+    }
+    if (filter === '2024') assert(routes.includes('CDG--ORD') && !routes.includes('FCO--HKG'));
+    if (filter === '2026') assert(routes.includes('HKG--PVG'));
+
+    if (filter === 'before-2019' || filter === '2024') await page.locator('[data-flightly-section]').screenshot({ path: path.join(screenshots, `flightly-${lang}-${width}-years-${filter}.png`) });
+  }
+  await page.keyboard.press('Escape');
+  assert.equal((await routeIds()).length, 57);
+  await page.evaluate(() => document.activeElement?.blur());
+}
 async function checkContentHeight(page, width) {
   await page.mouse.move(0, 0);
   // Revisit a short list after a long one to catch stale measured heights.
@@ -276,8 +380,9 @@ try {
     await page.waitForFunction(() => document.querySelector(".flightly-airport-hit")?.getAttribute("r") !== "10");
     assert.equal(await section.locator("h2").innerText(), "§\nFlightly");
     assert.equal(await page.locator("[data-travel-section-heading]").count(), 3);
+    assert.equal(await page.locator('[data-gallery-sort-divider]').count(), 1, 'The Stories sort controls have one divider');
     assert(await page.locator("[data-travel-section-heading]").evaluateAll(headings => headings.every(heading => parseFloat(getComputedStyle(heading).borderBottomWidth) === 1)), "all Travel chapter headings have the same divider");
-    assert.equal(await page.locator('[data-world-copy="0"] .flightly-route').count(), 58);
+    assert.equal(await page.locator('[data-world-copy="0"] .flightly-route').count(), 57);
     assert.equal(await page.locator('[data-world-copy="0"] .flightly-airport').count(), 51);
     assert.equal(await page.locator('[data-world-copy]').count(), 3);
     assert.equal(await page.locator('.flightly-airport[tabindex="0"], .flightly-route[tabindex="0"]').count(), 1);
@@ -286,7 +391,7 @@ try {
     await checkContentHeight(page, width);
     assert(await page.locator(".flightly-route-ink").first().evaluate(el => parseFloat(getComputedStyle(el).strokeWidth) >= 1.3), "route ink is slightly thicker");
     assert.equal(await page.locator('[data-feature="route:FCO--HKG"]').count(), 1);
-    assert.equal(await page.locator('[data-feature="route:PVG--SZX"]').count(), 1);
+    assert.equal(await page.locator('[data-feature="route:PVG--SZX"]').count(), 0);
     assert.equal(await page.locator('[data-feature="airport:hohhot-baita"]').count(), 1);
     assert.equal(await page.locator('[data-feature="airport:hohhot-shengle"]').count(), 0);
     assert.equal(await page.locator('[data-feature^="airport:city-"]').count(), 0, "researched airports replace the recalled city placeholders");
@@ -304,7 +409,7 @@ try {
     const airportPanel = page.locator(".flightly-airport-panel");
     const shenzhenColumn = airportPanel.locator('[data-airport-id="SZX"]');
     assert.equal(await shenzhenColumn.locator('[data-destination-id="SHA"]').count(), 1);
-    assert.equal(await shenzhenColumn.locator('[data-destination-id="PVG"]').count(), 1);
+    assert.equal(await shenzhenColumn.locator('[data-destination-id="PVG"]').count(), 0);
     assert.equal(await airportPanel.locator(".flightly-airport-panel-heading").innerText(), lang === "zh" ? "旅行记录" : "Travel history");
     assert.equal(await airportPanel.locator("section").count(), 3);
     assert.equal(await airportPanel.locator('[data-airport-id="HKG"] [data-destination-id="PVG"]').count(), 1, "Shared destinations stay in each airport's own history");
@@ -426,16 +531,46 @@ try {
       await cdp.detach();
     }
     await page.evaluate(() => { document.activeElement?.blur(); });
+    await checkYearFilters(page, lang, width);
+    await checkYearRange(page, width, lang);
     await section.screenshot({ path: path.join(screenshots, `flightly-${lang}-${width}-light.png`) });
     await page.evaluate(() => document.documentElement.classList.add("dark"));
     await section.screenshot({ path: path.join(screenshots, `flightly-${lang}-${width}-dark.png`) });
     assert.deepEqual(errors, []);
-    results.push({ width, lang, routes: 58, airports: 51, errors });
+    results.push({ width, lang, routes: 57, airports: 51, errors });
     await page.close();
   }
   // Ordinary motion remains restrained and no animation timer or aircraft exists.
-  const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
+  const page = await browser.newPage({ viewport: { width: 1440, height: 1000 }, reducedMotion: "no-preference" });
   await page.goto(`${base}/travel/`, { waitUntil: "networkidle" });
+  const exiting = page.locator('[data-world-copy="0"] [data-flight-route="FCO--HKG"]');
+  await exiting.evaluate(el => { el.dataset.continuityCheck = 'same-node'; });
+  await page.evaluate(() => {
+    const route = document.querySelector('[data-world-copy="0"] [data-flight-route="FCO--HKG"]');
+    window.flightlyFadeSample = new Promise(resolve => {
+      function capture(event) {
+        if (event.propertyName !== 'opacity' || route.dataset.yearVisible !== 'false') return;
+        route.removeEventListener('transitionrun', capture);
+        // Sample a real browser transition at a deterministic point rather
+        // than relying on wall-clock timing across parallel Chrome processes.
+        for (const animation of route.getAnimations()) { animation.pause(); animation.currentTime = 80; }
+        resolve({ opacity: Number(getComputedStyle(route).opacity), visibility: getComputedStyle(route).visibility,
+          interactive: route.hasAttribute('data-feature'), aria: route.getAttribute('aria-hidden'), hit: getComputedStyle(route.querySelector('.flightly-route-hit')).pointerEvents });
+      }
+      route.addEventListener('transitionrun', capture);
+    });
+  });
+  await page.locator('[data-flight-year="2024"]').click();
+  const fade = await page.evaluate(() => window.flightlyFadeSample);
+  assert(fade.opacity > 0 && fade.opacity < 1 && fade.visibility === 'visible', 'Outgoing routes remain painted during their fade');
+  assert(!fade.interactive && fade.aria === 'true' && fade.hit === 'none', 'Fading routes immediately stop receiving pointer and keyboard input');
+  await exiting.evaluate(el => { for (const animation of el.getAnimations()) animation.play(); });
+  await page.locator('[data-flight-year="before-2019"]').click();
+  await page.waitForFunction(() => getComputedStyle(document.querySelector('[data-world-copy="0"] [data-flight-route="FCO--HKG"]')).opacity === '1');
+  assert.equal(await exiting.getAttribute('data-continuity-check'), 'same-node', 'Rapid changes reuse the same SVG node');
+  assert.equal(await exiting.evaluate(el => getComputedStyle(el).opacity), '1');
+  await page.locator('[data-flight-year="2026"]').focus();
+  await page.keyboard.press('Escape');
   await page.getByRole("button", { name: "Zoom in", exact: true }).click();
   assert.equal(await page.locator(".flightly-world").evaluate(el => getComputedStyle(el).transitionDuration), "0.22s");
   assert.equal(await page.locator(".flightly-map animate, .flightly-map animateMotion, .flightly-map canvas").count(), 0);
@@ -444,7 +579,7 @@ try {
   const context = await browser.newContext({ javaScriptEnabled: false });
   const staticPage = await context.newPage();
   await staticPage.goto(`${base}/travel/`, { waitUntil: "domcontentloaded" });
-  assert.equal(await staticPage.locator('[data-world-copy="0"] .flightly-route-ink').count(), 58);
+  assert.equal(await staticPage.locator('[data-world-copy="0"] .flightly-route-ink').count(), 57);
   await context.close();
   console.log(JSON.stringify({ base, checks: results, staticMap: true, screenshots }, null, 2));
 } finally {

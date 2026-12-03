@@ -1,3 +1,5 @@
+export type FlightYearSelection = string | string[];
+
 export type FlightMapAirport = {
   id: string;
   code: string | null;
@@ -12,5 +14,6 @@ export type FlightMapData = {
   height: number;
   landPath: string;
   airports: FlightMapAirport[];
-  routes: { id: string; fromId: string; toId: string; path: string; count: number }[];
+  routes: { id: string; fromId: string; toId: string; path: string; count: number;
+    periods: { year: number | null; count: number }[] }[];
 };

@@ -1,11 +1,13 @@
 "use client";
 
-import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Minus, Plus, RotateCcw } from "lucide-react";
 import { copy } from "@/lib/i18n";
-import type { FlightMapAirport, FlightMapData } from "@/lib/travel/flight-map-types";
+import type { FlightMapAirport, FlightMapData, FlightYearSelection } from "@/lib/travel/flight-map-types";
 import { isInAirportGroupHoverRegion } from "@/lib/travel/flight-map-hover.mjs";
 import { airportHoverMembers, createAirportHoverGroups } from "@/lib/travel/flight-map-groups.mjs";
+import { filterFlightMapYears, flightYearFilters } from "@/lib/travel/flight-map-years.mjs";
+import { FlightlyYears } from "./flightly-years";
 import "./flightly-map.css";
 
 type View = { k: number; x: number; y: number; animate?: boolean };
@@ -24,8 +26,11 @@ function zoomView(current: View, factor: number, x: number, y: number, height: n
   return constrainView({ k, x: x - (x - current.x) * ratio, y: y - (y - current.y) * ratio }, height);
 }
 
-export function FlightlyMap({ data, lang }: { data: FlightMapData; lang: "en" | "zh" }) {
+export function FlightlyMap({ data: allData, lang }: { data: FlightMapData; lang: "en" | "zh" }) {
   const words = copy[lang].travel.flightly;
+  const [yearFilter, setYearFilter] = useState<FlightYearSelection>("all");
+  const yearFilters = useMemo(() => flightYearFilters(allData) as string[], [allData]);
+  const data: FlightMapData = useMemo(() => filterFlightMapYears(allData, yearFilter), [allData, yearFilter]);
   const descriptionId = useId();
   const tooltipId = useId();
   const landId = useId();
@@ -42,14 +47,24 @@ export function FlightlyMap({ data, lang }: { data: FlightMapData; lang: "en" | 
   const drag = useRef<{ pointer: number; x: number; y: number; view: View; moved: boolean } | null>(null);
   const suppressClick = useRef(false);
   const hoverExit = useRef<number | null>(null);
+
+  const changeYears = useCallback((next: FlightYearSelection) => {
+    if (hoverExit.current !== null) window.clearTimeout(hoverExit.current);
+    hoverExit.current = null; lastPointer.current = null; touchOrigin.current = null;
+    setHover(null); setPinned(null);
+    setYearFilter(current => JSON.stringify(current) === JSON.stringify(next) ? current : next);
+  }, []);
+
   const worldIndex = Math.floor((data.width / 2 - view.x) / (data.width * view.k));
   const atHome = view.k === 1 && view.x === 0 && view.y === 0;
   const selection = hover ?? pinned;
   const selectedRoute = selection?.kind === "route" ? data.routes.find(route => route.id === selection.id) : null;
   const selectedAirport = selection?.kind === "airport" ? data.airports.find(airport => airport.id === selection.id) : null;
   const airportIds = useMemo(() => data.airports.map(airport => airport.id), [data.airports]);
+  const visibleAirports = useMemo(() => new Set(airportIds), [airportIds]);
+  const visibleRoutes = useMemo(() => new Map(data.routes.map(route => [route.id, route])), [data.routes]);
   const hoverGroups = useMemo(() => createAirportHoverGroups(data.airports) as { id: string; ids: string[]; path: string }[], [data.airports]);
-  const airport = (id: string) => data.airports.find(item => item.id === id)!;
+  const airport = (id: string) => allData.airports.find(item => item.id === id)!;
   const name = (id: string) => `${airport(id).label[lang]} · ${airport(id).code ?? words.airportUnknown}`;
   const label = selectedAirport ? name(selectedAirport.id) : selectedRoute
     ? `${name(selectedRoute.fromId)} ↔ ${name(selectedRoute.toId)}` : "";
@@ -59,7 +74,7 @@ export function FlightlyMap({ data, lang }: { data: FlightMapData; lang: "en" | 
   const columns = panelAirports.map(airport => ({ airport, destinations: byName(airport.connections) }));
   const mapWidth = data.width / unit;
   const mapHeight = data.height / unit;
-  const panelWidth = Math.min(panelAirports.length > 1 ? panelAirports.length * 232 : 296, mapWidth - 24);
+  const panelWidth = Math.min(panelAirports.length > 1 ? panelAirports.length * 216 : 296, mapWidth - 24);
   const anchor = selection?.anchor ?? { x: mapWidth / 2, y: mapHeight / 2 };
   const groupAnchors = selectedAirport ? panelAirports.map(airport => ({
     x: anchor.x + (airport.x - selectedAirport.x) * view.k / unit,
@@ -67,13 +82,13 @@ export function FlightlyMap({ data, lang }: { data: FlightMapData; lang: "en" | 
   })) : [anchor];
   const minX = Math.min(...groupAnchors.map(p => p.x)), maxX = Math.max(...groupAnchors.map(p => p.x));
   const minY = Math.min(...groupAnchors.map(p => p.y)), maxY = Math.max(...groupAnchors.map(p => p.y));
-  const contentKey = `${selectedAirport?.id}:${lang}:${panelWidth}:${mapWidth}`;
+  const contentKey = `${yearFilter}:${selectedAirport?.id}:${lang}:${panelWidth}:${mapWidth}`;
   const naturalHeight = panelContent.key === contentKey ? panelContent.height : 0;
   const centeredLeft = Math.max(12, Math.min(mapWidth - panelWidth - 12, anchor.x - panelWidth / 2));
   const candidates = [
-    { side: "right", left: maxX + 12, space: mapHeight - 64, fits: maxX + panelWidth + 24 <= mapWidth },
-    { side: "left", left: minX - panelWidth - 12, space: mapHeight - 64, fits: minX - panelWidth - 24 >= 0 },
-    { side: "above", left: centeredLeft, space: minY - 64, fits: true },
+    { side: "right", left: maxX + 12, space: mapHeight - 88, fits: maxX + panelWidth + 24 <= mapWidth },
+    { side: "left", left: minX - panelWidth - 12, space: mapHeight - 88, fits: minX - panelWidth - 24 >= 0 },
+    { side: "above", left: centeredLeft, space: minY - 88, fits: true },
     { side: "below", left: centeredLeft, space: mapHeight - maxY - 24, fits: true },
   ].filter(candidate => candidate.fits);
   // Prefer a position that fits the complete list; otherwise use the most
@@ -85,7 +100,7 @@ export function FlightlyMap({ data, lang }: { data: FlightMapData; lang: "en" | 
   const panelLeft = placement.left;
   const panelTop = placement.side === "above" ? minY - (panelHeight ?? 0) - 12
     : placement.side === "below" ? maxY + 12
-      : Math.max(52, Math.min(mapHeight - (panelHeight ?? 0) - 12, anchor.y - 16));
+      : Math.max(76, Math.min(mapHeight - (panelHeight ?? 0) - 12, anchor.y - 16));
 
   useLayoutEffect(() => {
     const panel = feedback.current;
@@ -93,7 +108,7 @@ export function FlightlyMap({ data, lang }: { data: FlightMapData; lang: "en" | 
     const heading = panel.querySelector<HTMLElement>(".flightly-airport-panel-heading")!;
     const grid = panel.querySelector<HTMLElement>(".flightly-airport-panel-columns")!;
     const sections = [...panel.querySelectorAll<HTMLElement>(".flightly-airport-column")];
-    const media = window.matchMedia("(max-width: 639px)");
+    const media = window.matchMedia("(max-width: 959px)");
     function measure() {
       const gridStyle = getComputedStyle(grid);
       const panelStyle = getComputedStyle(panel!);
@@ -252,6 +267,7 @@ export function FlightlyMap({ data, lang }: { data: FlightMapData; lang: "en" | 
   // making visitors Tab through every airport and route before reaching stories.
   const featureIds = [...data.airports.map(item => `airport:${item.id}`), ...data.routes.map(item => `route:${item.id}`)];
   const [focusId, setFocusId] = useState(featureIds[0]);
+  const activeFocusId = featureIds.includes(focusId) ? focusId : featureIds[0];
   function featureKeys(event: React.KeyboardEvent<SVGGElement>, next: Selection) {
     if (event.key === "Enter" || event.key === " ") {
       event.preventDefault(); event.stopPropagation(); choose(anchored(next, event.currentTarget), true);
@@ -270,7 +286,7 @@ export function FlightlyMap({ data, lang }: { data: FlightMapData; lang: "en" | 
     return {
       "data-feature": copyOffset === 0 ? id : undefined,
       "data-copy-feature": id,
-      tabIndex: copyOffset === 0 ? (focusId === id ? 0 : -1) : undefined,
+      tabIndex: copyOffset === 0 ? (activeFocusId === id ? 0 : -1) : undefined,
       role: copyOffset === 0 ? "button" as const : undefined,
       "aria-pressed": pinned?.id === next.id && pinned.kind === next.kind,
       onPointerEnter: (event: React.PointerEvent<SVGGElement>) => {
@@ -316,6 +332,7 @@ export function FlightlyMap({ data, lang }: { data: FlightMapData; lang: "en" | 
 
   return (
     <div className="flightly-map" data-flightly-map>
+      <FlightlyYears filters={yearFilters} value={yearFilter} onChange={changeYears} lang={lang} />
       <p id={descriptionId} className="sr-only">{words.instructions}</p>
       <div
         ref={viewport}
@@ -386,13 +403,14 @@ export function FlightlyMap({ data, lang }: { data: FlightMapData; lang: "en" | 
               <g key={copyOffset} data-world-copy={copyOffset} transform={`translate(${(worldIndex + copyOffset) * data.width} 0)`}
                 aria-hidden={copyOffset !== 0 ? true : undefined}>
                 <use href={`#${landId}`} aria-hidden="true" />
-                {data.routes.map(route => (
-                  <g key={route.id} {...featureProps({ kind: "route", id: route.id }, copyOffset)}
+                {allData.routes.map(route => (
+                  <g key={route.id} {...(visibleRoutes.has(route.id) ? featureProps({ kind: "route", id: route.id }, copyOffset) : { "aria-hidden": true as const })}
+                    data-flight-route={route.id} data-year-visible={visibleRoutes.has(route.id)}
                     className="flightly-route" aria-label={`${name(route.fromId)} ↔ ${name(route.toId)}`}
                     data-active={Boolean(selection) && relatedRoute(route.fromId, route.toId, route.id)}
                     data-muted={!relatedRoute(route.fromId, route.toId, route.id)}>
                     <path className="flightly-route-ink" d={route.path} vectorEffect="non-scaling-stroke"
-                      style={{ strokeWidth: 1.3 + Math.min(4, Math.max(0, route.count - 1)) * 0.18 }} />
+                      style={{ strokeWidth: 1.3 + Math.min(4, Math.max(0, (visibleRoutes.get(route.id)?.count ?? route.count) - 1)) * 0.18 }} />
                     <path className="flightly-route-hit" d={route.path} vectorEffect="non-scaling-stroke" />
                   </g>
                 ))}
@@ -415,8 +433,9 @@ export function FlightlyMap({ data, lang }: { data: FlightMapData; lang: "en" | 
                     <path className="flightly-airport-group-hit" d={group.path} vectorEffect="non-scaling-stroke" />
                   </g>
                 ))}
-                {data.airports.map(item => (
-                  <g key={item.id} {...featureProps({ kind: "airport", id: item.id }, copyOffset)}
+                {allData.airports.map(item => (
+                  <g key={item.id} {...(visibleAirports.has(item.id) ? featureProps({ kind: "airport", id: item.id }, copyOffset) : { "aria-hidden": true as const })}
+                    data-flight-airport={item.id} data-year-visible={visibleAirports.has(item.id)}
                     className="flightly-airport" aria-label={name(item.id)} transform={`translate(${item.x} ${item.y})`}
                     data-active={Boolean(selection) && relatedAirport(item.id)} data-muted={!relatedAirport(item.id)}>
                     <circle className="flightly-airport-hit" r={10 * unit / view.k} />
@@ -443,7 +462,7 @@ export function FlightlyMap({ data, lang }: { data: FlightMapData; lang: "en" | 
         }}>
         {selectedAirport ? <>
           <div className="flightly-airport-panel-heading">{words.travelHistory}</div>
-          <div key={selectedAirport.id} className="flightly-airport-panel-columns" style={{ gridTemplateColumns: `repeat(${columns.length}, minmax(var(--flightly-column-min, 0px), 1fr))` }}>
+          <div key={`${yearFilter}:${selectedAirport.id}`} className="flightly-airport-panel-columns" style={{ gridTemplateColumns: `repeat(${columns.length}, minmax(var(--flightly-column-min, 0px), 1fr))` }}>
             {columns.map(({ airport, destinations }) => <section key={airport.id} className="flightly-airport-column" data-airport-id={airport.id}>
               <h3><strong>{airport.code ?? words.airportUnknown}</strong><span>{airport.label[lang]}</span></h3>
               <div className="flightly-airport-panel-body" tabIndex={0} role="region" aria-label={`${name(airport.id)}: ${words.travelHistory}`}>

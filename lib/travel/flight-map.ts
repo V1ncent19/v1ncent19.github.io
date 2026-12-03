@@ -5,7 +5,7 @@ import { cache } from "react";
 import { buildFlightMapData } from "./flight-map-data.mjs";
 import type { FlightMapData } from "./flight-map-types";
 
-// This module stays on the server. The browser receives display geometry only.
+// The browser receives display geometry and year aggregates, never raw records.
 export const getFlightMap = cache((): FlightMapData => {
   const directory = path.join(process.cwd(), "content/travel/flights");
   const read = (name: string) => JSON.parse(fs.readFileSync(path.join(directory, name), "utf8"));
