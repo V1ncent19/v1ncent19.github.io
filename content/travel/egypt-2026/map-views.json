@@ -1,0 +1,94 @@
+{
+  "minimumSpanKm": 6,
+  "paddingRatio": 0.12,
+  "openingBounds": [
+    24.5,
+    21.7,
+    36.8,
+    32
+  ],
+  "holdUntilEndScenes": [
+    "day-03-gallery",
+    "day-06-west-bank",
+    "day-08-church",
+    "day-09-market"
+  ],
+  "regions": [
+    {
+      "id": "outbound-journey",
+      "scenes": [
+        "day-01",
+        "day-01-flight"
+      ],
+      "paddingRatio": 0.3,
+      "overview": true
+    },
+    {
+      "id": "cairo-arrival",
+      "scenes": [
+        "day-02"
+      ]
+    },
+    {
+      "id": "cairo-giza",
+      "scenes": [
+        "day-02-giza",
+        "day-02-museum",
+        "day-02-nile",
+        "day-03",
+        "day-03-boat",
+        "day-03-gallery",
+        "day-08-cairo",
+        "day-09",
+        "day-09-citadel",
+        "day-09-market"
+      ]
+    },
+    {
+      "id": "aswan-arrival",
+      "scenes": [
+        "day-03-aswan"
+      ],
+      "minimumSpanKm": 14
+    },
+    {
+      "id": "aswan",
+      "scenes": [
+        "day-04",
+        "day-04-philae",
+        "day-04-felucca",
+        "day-04-dinner"
+      ]
+    },
+    {
+      "id": "luxor",
+      "scenes": [
+        "day-05-lunch",
+        "day-05-karnak",
+        "day-05-luxor",
+        "day-06",
+        "day-06-kings",
+        "day-06-west-bank"
+      ]
+    },
+    {
+      "id": "alexandria",
+      "scenes": [
+        "day-07-qaitbay",
+        "day-07-coast",
+        "day-07-night",
+        "day-08",
+        "day-08-library",
+        "day-08-church"
+      ]
+    },
+    {
+      "id": "cairo-airport-transfer",
+      "scenes": [
+        "day-09-mall",
+        "day-09-airport"
+      ],
+      "minimumSpanKm": 36
+    }
+  ]
+}

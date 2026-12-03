@@ -1,0 +1,100 @@
+{
+  "minimumSpanKm": 6,
+  "paddingRatio": 0.12,
+  "regions": [
+    {
+      "id": "taoyuan-taipei-arrival",
+      "scenes": [
+        "day-00-02"
+      ],
+      "minimumSpanKm": 18
+    },
+    {
+      "id": "taipei",
+      "scenes": [
+        "day-00-03",
+        "day-01",
+        "day-01-02",
+        "day-01-03",
+        "day-01-04",
+        "day-01-05",
+        "day-02",
+        "day-02-02",
+        "day-02-03",
+        "day-02-04",
+        "day-03",
+        "day-03-02",
+        "day-03-03",
+        "day-03-04"
+      ]
+    },
+    {
+      "id": "hsinchu",
+      "scenes": [
+        "day-04-02"
+      ]
+    },
+    {
+      "id": "taichung",
+      "scenes": [
+        "day-04-04",
+        "day-04-05"
+      ]
+    },
+    {
+      "id": "sun-moon-lake",
+      "scenes": [
+        "day-05-02",
+        "day-05-03",
+        "day-05-04"
+      ]
+    },
+    {
+      "id": "alishan",
+      "scenes": [
+        "day-06-02",
+        "day-06-03",
+        "day-07"
+      ],
+      "minimumSpanKm": 2.8,
+      "paddingRatio": 0.08
+    },
+    {
+      "id": "alishan-chiayi-kaohsiung",
+      "scenes": [
+        "day-07-02"
+      ],
+      "paddingRatio": 0.3
+    },
+    {
+      "id": "tainan",
+      "scenes": [
+        "day-08-02"
+      ]
+    },
+    {
+      "id": "kaohsiung",
+      "scenes": [
+        "day-07-05",
+        "day-08-03",
+        "day-09",
+        "day-09-02",
+        "day-09-03",
+        "day-09-04",
+        "day-10",
+        "day-10-02"
+      ]
+    }
+  ],
+  "openingBounds": [
+    119.8,
+    21.8,
+    122.15,
+    25.5
+  ],
+  "holdUntilEndScenes": [
+    "day-07-02",
+    "day-08-02",
+    "day-10-02"
+  ]
+}

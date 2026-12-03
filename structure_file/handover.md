@@ -1,10 +1,109 @@
 # Handover — 站点现状与新功能启动入口
 
-**最后更新：2026-12-02。** 这是 `structure_file/` 的主入口。接手时**先读这一份**，再按需查：
+**最后更新：2026-12-03。** 这是 `structure_file/` 的主入口。接手时**先读这一份**，再按需查：
 `ARCHITECTURE.md`（系统怎么搭的）、`CONVENTIONS.md`（该怎么做）、`FEATURE_TRAVEL_LOG.md`（公共日志）、`FEATURE_GUATEMALA_TERRAIN_LOG.md`（Guatemala 三维地形日志）、`FEATURE_PILGRIMAGE.md`（巡礼页）、`FEATURE_HOME_NAVIGATION.md`（首页、导航、标签与卡片）。
 
 ---
 
+## 2026-12-03 台湾及运镜修订发布批次
+
+用户已授权整理台湾分支并合入 main 上线。本批包含台湾正文与城镇镜头、花窗定稿及封面、字体子集，以及埃及依城镇固定取景与开头长途全景；不包含 Japan Kengaku 草稿。已通过台湾数据、台湾／埃及镜头、Playground、资源引用与双语检查。独立发布检出的 81 页静态构建与 TypeScript 通过；Edge 覆盖中英文 1440／390，以及中文 1023／1024，验证地图加载、章节跳转、阿里山、手动探索／恢复、终章与完整路线，六组无 pageerror。经 main 现有 GitHub Pages 工作流部署。japan-tour 独立推送至 GitHub，供其他设备继续编辑；未合入这次发布。
+
+## 2026-12-03 Egypt 依城鎮固定取景
+
+依作者要求套用 Taiwan 的運鏡規範，新增 `content/travel/egypt-2026/map-views.json`，並在既有 Egypt 服務端定義呼叫 `applyJournalMapViews`。31 個非 Transit 定位段分成 8 組：開羅—吉薩、阿斯旺、盧克索東西岸、亞歷山大跨段／跨天固定，機場接送與 ORD 出發另成獨立範圍；7 個跨城、夜巴與航班仍保留全程框。開篇另顯示埃及區域，全球旅程 bounds 和三段大圓不改。
+
+作者追加要求開頭 Evanston 短段不再放大：`day-01` 與 `day-01-flight` 改共用 `outbound-journey` 航線全景。區域可設 `overview: true`，讓普通正文段也能使用長途全景的倍率範圍，避免城市 7 級倍率下限裁掉洲際路線。實際為 31 個非 Transit 加 1 個 Transit 共用 8 組；埃及開篇仍保留，開頭不再先收近到 ORD 又退回。臺灣配置無此標記，維持原效果。
+
+GEM 館藏、盧克索西岸、亞歷山大教堂／返回酒店、開羅市場段走完才開始離場；候機段允許提前準備跨洲全景。最後開羅機場接送至少 36 km，完整包含來源市區，避免稀疏錄點的車輛在退鏡期間先出畫面。正文、時段、結語與 GPS 快照均未改，原 10 天／30 個時段／38 個定位段保留。
+
+鏡頭回歸已支援 `node scripts/check-journal-camera.mjs egypt-2026`；所有同組固定、機場尺度、全相鄰交接、反向閱讀及四種取景尺寸通過，Taiwan 回歸仍通過。Edge 1440 中文／390 英文完整檢查全部城鎮及 15 次跨區交接，1023 中文補查寬矮地圖；最初僅末段機場交通有短暫標點出界，放寬範圍後在三種寬度複測該段與返程航線，出界／頁面錯誤均 0。手動探索／恢復及開篇範圍通過；已目視桌面、手機截圖。資料檢查、ESLint、TypeScript、81 頁靜態建置通過，原文與 GPS 的執行前後雜湊完全一致。驗收在被忽略的 `output/egypt-2026/camera/`；本地預覽 `http://127.0.0.1:4234/travel/zh/egypt-2026/`，留在 taiwan 分支，未提交或發布。
+
+## 2026-12-03 中文字體子集重編譯
+
+依作者要求重新執行 `subset-cjk-fonts.py` 與 `subset-cactus.py`，更新 GenWanMin2 TC 的 EL／L／R／M／SB 五檔及 Cactus 後備，共六個 WOFF2；每檔較執行前增加 35 個字形、沒有丟失舊 cmap。五檔主字體字元集一致，臺灣游記 925 個不同漢字全部涵蓋；其他現有 story.json 游記亦無缺漢字。未改字體家族、字重映射或公開 URL。
+
+完整 81 頁建置與 TypeScript 通過，六個 `out/fonts/` 檔案逐位元組等於 `public/fonts/`。Edge 390 × 844 手機模擬分別檢查中英文頁，關閉本機字體與快取後，925 個漢字在五檔及 Cactus 都實際由自託管字體繪製，沒有系統字體混入；六檔下載皆 200，無頁面錯誤。執行前備份、字形差異、覆蓋與手機截圖在被忽略的 `output/fonts-2026-12-03/`。預覽伺服器已重啟於 4234，仍留在 taiwan 分支，未提交或發布。
+
+## 2026-12-02 Taiwan 指定時段與取景修訂
+
+本節是最新規則，取代下節對嘉義的獨立近景與「所有原 passage 均保留」的歷史狀態。原顯示格 24–26 依作者要求合成 `day-07-02` 單一 Transit（09:50–19:00），內含故宮南院參觀與離館前往高雄的原文，之後直接接高雄 Evening。刪去獨立 `day-07-03`／`day-07-04`，不再對博物館收近；其餘交通通常無正文。臺南 18:10–19:00 返回高雄的既有空檔另列 `day-08-return`，共 35 個顯示時段、42 個定位段；逐日正文去空白後逐字及順序一致。
+
+`map-views.json` 新增 `openingBounds`，封面顯示臺灣全景。區域可覆寫最小尺度：阿里山每軸 2.8 km、8% 邊距（取景約 3.25 km），抵達臺北段至少 18 km，避免寬而矮的地圖先放大超過市區倍率、隨後又退回。`journal-camera.ts` 對重疊範圍只單向調整縮放，修正第 2 格反轉。
+
+`holdUntilEndScenes` 只保護嘉義合併段、臺南下午段與最後的高雄下午段，離場窗口從段末開始，並限制長度避免與下一次轉場重疊。不要整組城市都套用：測試發現高鐵會在鏡頭尚未拉遠時離開畫面，已限縮到指定 ID。最後 Transit 改從抵達機場的公開錄點 15:16:27 起算，前段結束時間同步延後；GPS 錄點、航線、總里程不改。
+
+Edge 1440／390／1023 px 定點與連續捲動驗證第 2 格無縮放反轉、嘉義全景不變、臺南／機場退鏡不提前、封面含完整臺灣；中英文六組版面走查、資料／鏡頭回歸、ESLint（僅原兩條 warning）、TypeScript 與 81 頁靜態建置通過。最終 Day 8–10 桌面／手機慢捲最大單幀平移 12.3／5.3 px，標點出界與頁面錯誤 0 次，手動／恢復正常；PTES、Egypt 抽查通過。截圖與驗收在被忽略的 `output/taiwan-2026/camera-refinements/`。預覽仍為 `http://127.0.0.1:4234/travel/zh/taiwan-2026/`；未提交或發布。
+
+## 2026-12-02 Taiwan 以城鎮共用固定取景
+
+依作者最新要求減少連續 zoom in／out，新增可編輯的 `content/travel/taiwan-2026/map-views.json`，以城鎮歸組全部 34 個非 transit passage。臺北 Day 0 晚間至 Day 3、高雄 Day 7／8 晚間與 Day 9–10 跨天共用固定中心／縮放；新竹、臺中、日月潭、阿里山、嘉義各自固定，桃園抵達範圍獨立。`journal-map-views.ts` 在服務端合成組內 GPS 範圍，每軸至少 6 km、兩側各 12% 邊距；缺漏與重複 ID 會報錯。未改軌跡、時間或正文。
+
+交通格保留整段全景；`journal-camera.ts` 對已包含目的地的全景只平移後收近，離城反向處理，消除故宮南院原第 27 格（現第 25 格）的額外回拉。相互分離的城市才經共同全景銜接，反向閱讀可逆。未配置 mapView 的其他游記沿用原逐段範圍。
+
+資料／鏡頭回歸、目標 ESLint（僅原兩條 warning）、TypeScript 與 81 頁靜態建置通過。Edge 中文 1440 px、英文 390 px 實測臺北／高雄同城跨天取景完全相同，故宮南院入城 182／200 筆相機取樣皆無反向縮放；Day 8–10 慢捲最大單幀平移 15.3／7.9 px、標點出界 0 次，手動探索／恢復均正常。另抽查 PTES、Egypt 前六段，無頁面錯誤。詳見 [交互走查](INTERACTION_AUDIT.md)。本地預覽仍是 `http://127.0.0.1:4234/travel/zh/taiwan-2026/`；留在 taiwan 分支，未提交或發布。
+
+## 2026-12-02 Taiwan 交通正文與短時段整理
+
+依作者最新要求先處理文本分劃，9 個 transit 的正文全部移入同一天相鄰、敘事合適的非交通時段，交通格只留標籤／時間／GPS。臺中與阿里山的一句晚間收尾併入前一 afternoon section。可見時段由 38 減至 36，43 個定位 passage 的 ID、時間、順序全部保留；逐日全文除分段空白外逐字、順序一致。詳細移動表見 [Taiwan 編輯紀錄](../content/travel/taiwan-2026/EDITORIAL.md)。
+
+作者追加要求每日標題客觀列行程，已同步中英文，取消「另一種返校」「走入森林」等創作型副標題，改列清華大學／美術館、沼平／神木、臺南古蹟等實際地點與活動。正文不改寫。
+
+原第 27 格為故宮南院 `day-07-03`，本輪重排後是第 25 格。文本整理當時暫停其鏡頭調查；後續已由上方「以城鎮共用固定取景」修正額外回拉，請以上方驗收為準。未提交或發布。
+
+## 2026-12-02 Taiwan Day 8 起鏡頭跳動修正
+
+作者回報 Day 8 起鏡頭隨標點劇烈移動。已復現臺南→高雄交界：正文直接跨過約 50 分鐘返程，城市近景的標點可見半徑糾偏令相機單幀移動約 3,195 px。已將有 GPS bounds 的 journal 場景固定取景，跨區改由 `lib/travel/log/journal-camera.ts` 拉遠、平移、收近；以較緊鏡頭判斷距離，涵蓋最後一天市區→返程航線。正文與 GPS 不改。
+
+新回歸 `node scripts/check-journal-camera.mjs`、Taiwan 資料、目標 lint（僅原兩條 warning）、TypeScript 與 81 頁靜態建置通過；Edge 1440 px 中文與 390 px 英文慢捲 Day 8–10，最大單幀位移約 22.5／9.7 px，標點全程在視口內，手動探索／恢復通過。另抽查 PTES、Egypt 前六個場景，無頁面錯誤。結果見 [交互走查](INTERACTION_AUDIT.md)；預覽仍是 `http://127.0.0.1:4234/travel/zh/taiwan-2026/`，未提交或發布。
+
+## 2026-12-02 同步 main 與臺灣花窗定稿
+
+依作者要求，已 fetch 遠端，將本機 `main` 快轉至 `af117b5`，再以 `972d913` 合併進 `taiwan`。遠端新增的 Flightly 年份篩選與機場互動、文件全部保留；合併時僅 `handover.md` 兩邊新增章節衝突，已並存保留。同步前暫存的所有本機工作已還原，`story.json` 與暫存內容核對一致；未將臺灣分支併入 main，未推送／發布。
+
+作者已選定下述兩版中的 B（`exec-12fba97d-5080-4778-8fc9-49c96ad258fb.png`）。原圖已無改動保存為 `assets-src/playground/taiwan-temple.png`，重新測量繪製邊框內側配準，源圖範圍 20–1750 px。四張圖集與鄰接資料已同步重建為 705 個臺灣分片；原五扇窗的無損光學／編號像素及鄰接資料核對不變。窗位仍為 `ring-1-04`、圖集索引 5，沿用既有玻璃物理材質、裝飾格、分片接力、懸停與同步地面／空氣彩光。Playground、資源／雙語、ESLint、TypeScript、81 頁靜態建置、同步後 Flightly 資料／懸浮檢查均通過；Edge 驗收日間／斜照／月光、背面、持續分片動態、懸停、左右切窗、進入游記再返回原窗，無頁面錯誤或失敗資源。本地預覽 `http://127.0.0.1:4234/playground/`，細節見 [交互走查](INTERACTION_AUDIT.md)。花窗改動尚未提交或發布。
+
+## 2026-12-01 Taiwan 2026 游記整理
+
+作者已提供金橙屋頂、朱紅立柱與藍瓦亭的照片，Travel 卡片懸浮封面接入 `public/assets/photos/travel/taiwan-2026/cover.webp`，取景位置在 `card.json → coverPos`。原照片保存在被忽略的同主題 `original/`；同時用作玻璃花窗的構圖參考。**2026-12-01 作者棄用此前的臺灣生成結果，要求研究原照透視並重做預覽；以下保留選稿過程，最終狀態以上方 2026-12-02 B 版接入為準。** 圖集索引 5、窗位 `ring-1-04`，場景為六扇實窗與兩扇空框。維護介面見 [花窗資料手冊](AtelierDuVitrail/ASSETS.md)；目前仍在 taiwan 分支，花窗改動未提交或發布。
+
+花窗首版（782 片）驗收：Playground／Taiwan／引用／雙語檢查、修改程式 ESLint、TypeScript 與 81 頁靜態匯出通過。瀏覽器驗證正反面配準、約 54° 日間／32° 斜照／43° 月光、主窗與裝飾格明暗接力及共用地面／空氣狀態、黃銅懸停、前後切窗、進入本篇後返回原窗，無頁面錯誤或失敗資源。本地 Turbopack 出現 PostCSS 子程序連線錯誤，驗收靜態匯出使用 `npm run build -- --webpack`，未改預設編譯設定。詳細紀錄見 [交互走查](INTERACTION_AUDIT.md)。
+
+透視重新研究：僅使用原照與其放大裁切，沒有沿用任何舊生成圖。藍頂寶頂接近右前轉角上方，正面向左展開，側面向右退入樹後；以直線橫梁／門窗邊讀取局部立面透視，不把曲線屋檐或扶手當作直線消失點。正面挑檐用外瓦緣到後退梁柱之間的檐底平面表現。左側扶手屬於獨立的較高弧形台階，亭子門口在較低地面，避免新增環亭螺旋梯。門樓為窄—寬—窄三開間，橫窗與側屏均為深藍；作者明確指出右柱內側也有深藍屏，只是被前景樹遮住，不能當成白牆。照片讀取屬近似視覺分析，未聲稱標定相機或精確求出消失點。
+
+重做的三版獨立預覽：A 清晰分片 `exec-c1034868-3302-4652-a77e-23be66b3a86b.png`；B 柔和流動 `exec-cb44a587-2994-428c-b4fe-a26cb9f21b6b.png`；C 較大片玻璃 `exec-a26562f8-fd93-4250-a8e9-a2c95f0e39c5.png`。作者已選第二張 B 的構圖，但要求玻璃紋理與整體曲線語言改回其新附的舊版風格；舊版只重新授權作風格參考，不能沿用其門樓結構或構圖。
+
+風格轉換稿 `exec-094d651e-d2e7-4b8b-bc54-19d783bd83bb.png` 鎖定 B 的構圖、亭子與台階透視及遮擋，參照附件增加流動曲線分片、細長波紋與透亮的寶石色玻璃，收弱木紋／不透明石雕感。作者風格附件已保存在本機可視化目錄的 `taiwan-author-style-reference.png`，提示詞紀錄為 `taiwan-B-author-style-preview-prompt.json`。
+
+屋頂交界的 `42b89cc4…`、`4027f6a7…`、`4c24a981…` 與 `1efbd0e0…` 均未獲採用；先前「改成短屋脊」的推論有誤，勿沿用。作者明確說副頂應插入主頂帶祥雲的正立面，不應畫成游離長脊、金色槽狀曲面或凸出平台。新增大範圍原照 `0574941671e8959798ffee222482d693.jpg` 已另存本機可視化目錄為 `taiwan-wide-layout-reference.jpg`，其屋頂裁切為 `taiwan-wide-roof-layout-study.png`。
+
+**作者已確認 `exec-dec8c8ee-6e43-40c3-b2ea-74a664b30fce.png` 的穿插關係正確，要求記住並按此前畫風／精細度生成三版。** 已將此圖固定保存為 `assets-src/playground/references/taiwan-roof-layout-approved.png`，指定舊版玻璃畫風附件為同目錄 `taiwan-glass-style-reference.png`。前者只定幾何與遮擋，後者只定中等曲線分片、透亮細波紋及適中精細度，不能把舊版錯誤幾何帶回。主／後屋小藍色祥雲正立面與前／副屋的大藍色山牆保持各自平面，中間金色斜屋面高端接入後方立面。此圖下半部的亭子、台階與樹木關係一併保留。
+
+已以固定穿插圖與指定玻璃畫風各作參考，完成三版風格預覽：A 均衡透光 `exec-a196b819-3cce-44b8-af9b-bb01458395dc.png`；B 流動曲線 `exec-3d8ea692-47cc-4684-a18b-5e182f4a9356.png`；C 細紋層次 `exec-162b8572-a21f-4ed7-bf40-6fbe9dcbb178.png`。三版共用已確認的屋面結構，只調整分片與玻璃表現，尚待作者選擇。並排對照與完整提示詞在本機可視化目錄的 `taiwan-locked-geometry-style-ABC.png`、`taiwan-locked-geometry-style-ABC-prompts.json`。尚未替換 `taiwan-temple.png` 或重建圖集；定稿後須重新配準並重建光學／透光／編號圖與鄰接資料，再驗收同步彩光及交互。
+
+作者追加要求：最上層屋頂應更高聳，斗拱由綠色改為偏冷青藍色。預覽 `exec-86f8a8d4-416e-4398-9272-d2a51cb754f2.png` 先以 B 為底，加高主頂坡面與屋峰、減少天空留白，仍保留可見上緣，並固定副頂接入後方祥雲立面的關係；只將建築斗拱／配套梁板改青藍，真實樹葉仍為綠色。提示詞紀錄 `taiwan-lofty-roof-cyan-dougong-preview-prompt.json`。此為預覽，未替換三維繪稿或已確認的參考檔；固定參考現以穿插拓撲為準，主頂高度允許依本項新要求調整。
+
+作者指出 `86f8a8d4…` 的建築細節仍太多、斗拱青藍過亮，另附舊稿局部為準，已保存 `assets-src/playground/references/taiwan-dougong-detail-reference.png`。基底稿 `exec-deb2ea74-86ab-4fb8-b1f7-0267472fad36.png` 將斗拱收成較少的深暗青／藏藍／藍紫疊壓塊面、梁板改灰青，去掉鮮亮電藍與逐層雕刻感；祥雲等次要建築紋樣也簡化為較大的流動玻璃形。保留高聳主頂、已確認穿插、亭子與樹葉。作者對此評為「差不多可以」，後續只需改善玻璃紋路的自然感，勿重新增加建築細節或改配色。該稿提示詞紀錄為 `taiwan-subdued-dougong-detail-preview-prompt.json`。
+
+前輪玻璃紋路三版：A 清透細波紋 `exec-99f2284d-e2f6-478f-9c8d-8da543dad402.png`；B 交錯流紋 `exec-4b049b31-5763-46d9-94fc-48ac341eced8.png`；C 柔和雲絮紋 `exec-499a9098-4542-49bf-9402-97b73f09a3c6.png`。作者認為三版均不理想，要求先對照其他現有花窗再重做兩版；勿採用這三版作為新底圖。全幅與局部對照仍保存在本機可視化目錄的 `taiwan-natural-glass-texture-ABC.png`、`taiwan-natural-glass-texture-details-ABC.png`，提示詞為 `taiwan-natural-glass-texture-ABC-prompts.json`。
+
+2026-12-02 對照 France、PTES、Guatemala、Anitabi、Egypt 的實際源圖與玻璃局部後，以 `deb2ea74…` 保留構圖重新製作兩版：A 參照 France／Anitabi 的不規則分片與片內色差，`exec-4c36d689-35a8-43c8-9d53-807a14c9e6d2.png`；B 參照 Egypt／PTES 的較長曲線片與流動紋理，`exec-12fba97d-5080-4778-8fc9-49c96ad258fb.png`。兩版均保留高聳主頂、屋頂穿插、亭子與遮擋，以及深暗青藍斗拱；仍是待作者挑選的預覽。對照及提示詞在本機可視化目錄的 `existing-window-style-study.png`、`existing-window-glass-detail-study.png`、`taiwan-existing-series-glass-AB.png`、`taiwan-existing-series-glass-details-AB.png`、`taiwan-existing-series-glass-AB-prompts.json`。生成使用內建 image_gen，未改運行繪稿、圖集或光學資料，未提交／發布。
+
+此前暫緩的 transit 正文調整，已於 2026-12-02 按最新要求完成，見本文件最上方的文本分劃記錄；原 13→14、15→16 及其後同類移動均已處理。
+
+GPS gap 修正：移除以 216 km/h 判為缺測的條件，清洗與地圖共用 `lib/travel/recording-gap.mjs` 的「相隔 >120 秒且相距 >300 m」錄點稀疏規則。178 段連續高速軌跡恢復實線，66 段原本只在繪圖時補判的缺口納入快照，最終 70 段缺口／2,253.9 km。原始座標、時間與航線分類均不變。舊篇的繪圖缺口門檻保持原值，未重建其他旅行。工作仍限於 taiwan 分支。
+
+本次修正驗證通過：Taiwan 真實高速錄點與缺口邊界回歸、Egypt 快照檢查、TypeScript、81 頁靜態建置及六組瀏覽器測試。瀏覽器在閱讀進度穩定後核對全部 70 段缺口的座標與虛線樣式，確認 ground 圖層為實線，無 pageerror。改動檔案 lint 無 error；TravelMap 原有兩項 effect 依賴 warning 保留。修正只同步 taiwan，不觸發 main／Pages 部署。
+
+新增 `/travel/taiwan-2026/` 與 `/travel/zh/taiwan-2026/`，使用既有 journal 外殼。保留繁體原稿與 Day 0–10 編號，按 11 天整理為 38 個時段／43 個定位段；混排空格與明顯誤字修訂另記在 `content/travel/taiwan-2026/EDITORIAL.md`。作者確認最後一天的象山應為壽山 LOVE 觀景臺，正文已更正；未猜改 Kyra、Bocchi 或俚語。
+
+年度 CSV 只提取 8 月 7–17 日臺灣及香港機場範圍，公開 7,485 點、估算 2,253.9 km（包括兩段已確認航班的大圓示意，缺口不計入里程）。原稿備份與年度資料留在被忽略的 assets-src；派生快照入 generated，track 經 sync:data 單向鏡像。正文時段全部為近似值。正文照片尚未編入，卡片封面已使用作者提供的花窗參考照片。管線 `taiwan:build`，快照檢查 `check:taiwan`，瀏覽器腳本 `scripts/check-taiwan-browser.mjs`。
+
+使用者已授權將本次 Taiwan 相關改動提交並推送到獨立的 `taiwan` 分支，供其他裝置編輯；不合併 main，也不手動執行 Pages 部署。現有工作流只對 main 的 push 自動部署。只提交本篇內容、公開派生 GPS、頁面／定義／清洗與檢查腳本、字體子集和相應文件；保留原有首頁、導航及博客等未提交改動。其他裝置依 generated 快照即可建置，無須年度私有來源。
+
+分支提交前另由暫存區匯出獨立快照，未帶入其他本地修改或私有年度 CSV；Taiwan 資料檢查、資源／雙語檢查、TypeScript 與 81 頁完整靜態建置均通過。
+
+驗證已通過：快照／文字檢查、TypeScript、改動檔案 ESLint、81 頁靜態導出、sync:data 與資源／雙語形狀檢查。EN／ZH 各 1440、390 px，加上 ZH 1023／1024 px 共六組實際底圖測試，章節跳轉、手動探索／恢復均正常，無 pageerror；截圖位於被忽略的 `output/taiwan-2026/` 並已目視檢查。五檔 GenWanMin2 TC 各補 403 字形、Cactus 補 430 字形，舊 cmap 無丟字，繁體正文全覆蓋，靜態導出的六個字體檔與來源一致。現有 profile／gallery 缺譯提示未改。
 ## 2026-12-02 年份筛选、飞行记录与交互发布批次
 
 用户验收并授权提交上线。本批只纳入 Flightly 年份／连续区间筛选、2017 港龙回忆与其他年份更正、路线退场／进入动效、地图比例与紧凑胶囊、指针焦点圈修复，以及 Stories & frames 的单分隔线。混合 i18n 文件只暂存 Flightly 部分，首页、导航、博客、Playground 及其他本地修改保留，不纳入。发布前从暂存树导出隔离快照构建／浏览器验证，再推送 main 由现有 Pages 工作流部署。

@@ -134,3 +134,4 @@ __pycache__/
 # committed under generated/ because private/historical inputs may be absent.
 /public/data/travel/ptes-2025/
 /public/data/travel/egypt-2026/
+/public/data/travel/taiwan-2026/

@@ -1,0 +1,42 @@
+{
+  "id": "taiwan-2026",
+  "title": {
+    "en": "Taiwan 2026",
+    "zh": "台灣遊記 2026"
+  },
+  "blurb": {
+    "en": "Eleven days from Taipei to Kaohsiung, through Sun Moon Lake and the forests of Alishan.",
+    "zh": "從臺北到高雄，途經日月潭與阿里山，11 天的吃吃喝喝與山海漫遊。"
+  },
+  "start": "2026-08-07",
+  "end": "2026-08-17",
+  "days": 11,
+  "distanceKm": 2253.9,
+  "gpsPoints": 7485,
+  "beta": true,
+  "featured": true,
+  "pinned": false,
+  "showPinnedBadge": false,
+  "cover": "/assets/photos/travel/taiwan-2026/cover.webp",
+  "coverPos": "center 42%",
+  "stops": {
+    "en": [
+      "Taipei",
+      "Sun Moon Lake",
+      "Alishan",
+      "Tainan",
+      "Kaohsiung"
+    ],
+    "zh": [
+      "臺北",
+      "日月潭",
+      "阿里山",
+      "臺南",
+      "高雄"
+    ]
+  },
+  "cardMeta": {
+    "en": "Interactive map log",
+    "zh": "互動旅行誌"
+  }
+}

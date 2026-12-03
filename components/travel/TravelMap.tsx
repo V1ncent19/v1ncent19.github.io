@@ -24,7 +24,9 @@ import type {
   TravelScene,
 } from "@/lib/travel/types";
 import { padBounds, localClockAt } from "@/lib/travel/gps";
+import { blendJournalFrames, journalCameraWindows } from "@/lib/travel/log/journal-camera";
 import { greatCircleHeading, greatCirclePoint } from "@/lib/travel/geodesic.mjs";
+import { recordedLinkKind } from "@/lib/travel/recording-gap.mjs";
 import type { StoryState } from "@/lib/travel/use-story-controller";
 import { applyTheme, readTheme } from "@/lib/theme";
 import type { Theme } from "@/lib/site";
@@ -169,10 +171,6 @@ interface Props {
   lang?: "en" | "zh";
 }
 // `scenes` kept in Props for the camera rebuild key ordering
-// a GPS recording hole this long AND this far apart would draw as a straight
-// chord slicing across streets - render it as a dotted `gap` instead
-const HOLE_DT_MS = 120_000;
-const HOLE_DIST_M = 300;
 
 function haversineM(a: TrackPoint, b: TrackPoint): number {
   const la1 = (a.lat * Math.PI) / 180;
@@ -234,8 +232,8 @@ function linkKindAt(pts: TrackPoint[], i: number): Kind {
   const p = pts[i];
   if (!p) return "ground";
   const q = pts[i + 1];
-  if (q && kindOf(p) === "ground" && q.ts - p.ts > HOLE_DT_MS && haversineM(p, q) > HOLE_DIST_M)
-    return "gap";
+  if (q && kindOf(p) === "ground")
+    return recordedLinkKind((q.ts - p.ts) / 1000, haversineM(p, q));
   return kindOf(p);
 }
 
@@ -546,7 +544,12 @@ function openingFrame(
   scenes: TravelScene[],
   width: number,
   height: number
-): { center: [number, number]; zoom: number } {
+): { center: [number, number]; zoom: number; bounds: Bounds } {
+  if (trip.openingBounds) {
+    const bounds = trip.openingBounds;
+    return { bounds, center: [(bounds[0] + bounds[2]) / 2, (bounds[1] + bounds[3]) / 2],
+      zoom: zoomForBounds(bounds, width, height, 40) };
+  }
   const firstScene = scenes.find(
     (scene) => scene.gps && scene.segment !== "title" && scene.segment !== "transit"
   );
@@ -554,12 +557,14 @@ function openingFrame(
     return {
       center: [(trip.bounds[0] + trip.bounds[2]) / 2, (trip.bounds[1] + trip.bounds[3]) / 2],
       zoom: Math.min(6, zoomForBounds(trip.bounds, width, height, 40)),
+      bounds: trip.bounds,
     };
   }
-  const bounds = padBounds(firstScene.gps.bounds, 0.18);
+  const bounds = firstScene.mapView?.bounds ?? padBounds(firstScene.gps.bounds, 0.18);
   return {
-    center: firstScene.gps.center,
+    center: [(bounds[0] + bounds[2]) / 2, (bounds[1] + bounds[3]) / 2],
     zoom: Math.min(14.5, Math.max(7, zoomForBounds(bounds, width, height, 50))),
+    bounds,
   };
 }
 
@@ -945,12 +950,12 @@ export default function TravelMap({
   //   - intro / transit / finale: STATIC frame (bounds fit)
   //   - GPS scenes: a stable frame around that scene's route bounds
   // The camera target blends one neighbouring key pair across each complete
-  // transition window. Bounds-fit keys (intro, transit, finale) release the
-  // marker-visibility clamp so their entire route frames remain stable.
+  // transition window. All bounds-fit keys release the marker clamp; distant
+  // handoffs fit both route footprints before panning between the centers.
   type CamSpec =
     | { kind: "static"; lng: number; lat: number; zoom: number }
     | { kind: "follow"; zoom: number | null };
-  type CamKey = { y: number; spec: CamSpec; h?: number; noClamp?: boolean; wide?: boolean };
+  type CamKey = { y: number; spec: CamSpec; bounds?: Bounds; h?: number; noClamp?: boolean; wide?: boolean; holdUntilEnd?: boolean };
   const camRef = useRef<{ lng: number; lat: number; zoom: number } | null>(null);
   const camKeysRef = useRef<CamKey[]>([]);
   const camViewportRef = useRef({ vw: 900, vh: 800 });
@@ -982,6 +987,7 @@ export default function TravelMap({
         y: introEl ? introEl.getBoundingClientRect().top + window.scrollY : 0,
         noClamp: true,
         wide: true,
+        bounds: opening.bounds,
         spec: {
           kind: "static",
           lng: opening.center[0],
@@ -997,8 +1003,8 @@ export default function TravelMap({
         const rect = sec.getBoundingClientRect();
         if (rect.height <= 0) continue;
         const y = rect.top + window.scrollY;
-        if (scene.gps && scene.segment === "transit") {
-          const b = padBounds(scene.gps.bounds, 0.3);
+        if (scene.gps && ((scene.segment === "transit" && !scene.mapView) || scene.mapView?.overview)) {
+          const b = scene.mapView?.bounds ?? padBounds(scene.gps.bounds, 0.3);
           keys.push({
             y,
             // The complete leg is fitted into this frame. Letting the marker
@@ -1006,6 +1012,7 @@ export default function TravelMap({
             // drift and hunt around transit handoffs.
             noClamp: true,
             wide: true,
+            bounds: b,
             spec: {
               kind: "static",
               lng: (b[0] + b[2]) / 2,
@@ -1022,9 +1029,12 @@ export default function TravelMap({
           // Keep the camera anchored to the scene's route footprint instead
           // of chasing every GPS sample. At city scale, a marker-following
           // center exposes every small turn and GPS wobble as camera shake.
-          const b = padBounds(scene.gps.bounds, 0.18);
+          const b = scene.mapView?.bounds ?? padBounds(scene.gps.bounds, 0.18);
           keys.push({
             y,
+            noClamp: true,
+            bounds: b,
+            holdUntilEnd: scene.mapView?.holdUntilEnd,
             spec: {
               kind: "static",
               lng: (b[0] + b[2]) / 2,
@@ -1045,6 +1055,7 @@ export default function TravelMap({
           y: fy,
           noClamp: true,
           wide: true,
+          bounds: trip.bounds,
           spec: {
             kind: "static",
             lng: (bx0 + bx1) / 2,
@@ -1059,12 +1070,7 @@ export default function TravelMap({
       // per-key blend half-width, capped by the gap to each neighbour so the
       // windows of short sections never overlap (overlaps made the target
       // zoom pulse up then down at tight boundaries)
-      for (let i = 0; i < keys.length; i++) {
-        const gapUp = i > 0 ? keys[i].y - keys[i - 1].y : Infinity;
-        const gapDown = i < keys.length - 1 ? keys[i + 1].y - keys[i].y : Infinity;
-        keys[i].h = Math.min(CAM_BLEND_VH * vh, 0.45 * Math.min(gapUp, gapDown), 600);
-      }
-      camKeysRef.current = keys;
+      camKeysRef.current = journalCameraWindows(keys, vh);
     };
     rebuild();
     const ro = new ResizeObserver(rebuild);
@@ -1092,7 +1098,7 @@ export default function TravelMap({
     const fin = (v: { lng: number; lat: number; zoom: number | null } | null, clamp: number) =>
       v ? { lng: v.lng, lat: v.lat, zoom: v.zoom ?? 12, clamp } : null;
     const clampOf = (k: CamKey) => (k.noClamp === true ? 0 : 1);
-    const { vh } = camViewportRef.current;
+    const { vw, vh } = camViewportRef.current;
     if (bandY <= keys[0].y) return fin(specOf(keys[0]), clampOf(keys[0]));
     let lo = 0;
     let hi = keys.length - 1;
@@ -1130,15 +1136,20 @@ export default function TravelMap({
     const sBlend = t >= 1 ? 1 : t * t * (3 - 2 * t);
     const a = specOf(keys[from]);
     const b = specOf(keys[to]);
-    // Keep the marker inside the viewport for the entire handoff whenever
-    // either camera key is a narrative scene. Fading the clamp toward zero at
-    // the transit key let the marker slip offscreen during the final part of
-    // the zoom-out, even though the transit frame itself fits the full route.
-    // Pure overview-to-overview blends (intro/finale) can stay unclamped.
+    // Only an unbounded fallback needs live marker correction. Known route
+    // frames handle visibility through their geographic transition envelope.
     const clamp = clampOf(keys[from]) === 0 && clampOf(keys[to]) === 0 ? 0 : 1;
     if (!a || !b) return fin(a ?? b, clamp);
     const zA = a.zoom ?? b.zoom ?? 12;
     const zB = b.zoom ?? a.zoom ?? 12;
+    const fromBounds = keys[from].bounds;
+    const toBounds = keys[to].bounds;
+    if (fromBounds && toBounds) {
+      return {
+        ...blendJournalFrames({ ...a, zoom: zA }, { ...b, zoom: zB }, fromBounds, toBounds, t, vw, vh),
+        clamp,
+      };
+    }
     let centerBlend = sBlend;
     let zoomBlend = sBlend;
     if (keys[from].wide || keys[to].wide) {
@@ -1191,11 +1202,8 @@ export default function TravelMap({
       const cam = camRef.current;
       if (map && ev && cam) {
         const tgt = { lng: ev.lng, lat: ev.lat, zoom: ev.zoom };
-        // keep the marker inside the viewport while the camera crosses scales:
-        // entering a continent-scale transit the target center can run ahead
-        // of the zoom-out — pull it toward the marker so readers do not lose
-        // the dot. The influence fades across the same transition as the
-        // camera target. Released for intro/finale overviews.
+        // Unbounded scenes still need a marker-based fallback. Bounds-fitted
+        // scenes never enter this correction, including during handoffs.
         const m = posRef.current;
         const merc = (lat: number) => {
           const phi = (Math.max(-85.05, Math.min(85.05, lat)) * Math.PI) / 180;
@@ -1203,10 +1211,8 @@ export default function TravelMap({
         };
         const targetScale = 512 * Math.pow(2, tgt.zoom);
         const R = 0.38 * Math.min(camViewportRef.current.vw, camViewportRef.current.vh);
-        // Keep the marker in the visible region while ordinary scene bounds
-        // are active; transit route frames are already fitted and opt out.
-        // A fixed radius avoids switching clamp thresholds as the marker
-        // crosses an offscreen test, which made the camera center twitch.
+        // Use a fixed radius for the fallback to avoid offscreen threshold
+        // switches. Stable scene frames are independent of GPS sample noise.
         const Rc = R;
         if (ev.clamp > 0) {
           const dx = ((tgt.lng - m.lng) / 360) * targetScale;
