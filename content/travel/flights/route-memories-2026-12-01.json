@@ -2,12 +2,12 @@
   "schemaVersion": 1,
   "id": "route-memories-2026-12-01",
   "kind": "route_memory",
-  "updatedOn": "2026-12-01",
+  "updatedOn": "2026-12-02",
   "label": {
     "en": "Recalled routes, flight details pending",
     "zh": "回忆航线，航班细节待恢复"
   },
-  "note": "航线与具体航段分开：按用户指示核对主要机场，仁川及呼和浩特白塔由本人进一步确认；日期、航班号、航司、中转及次数留空。上海机场对的每段方向仍未确认。",
+  "note": "航线与具体航段分开：2026-12-02 本人补充七条回忆年份，并更正深圳只飞过上海虹桥；只保存年份，不虚构具体日期、班次、次数或直飞情况。",
   "routes": [
     {
       "id": "memory-rome-hong-kong",
@@ -65,15 +65,18 @@
       "sourceIds": [
         "user-route-memories-2026-12-01",
         "user-airport-mapping-2026-12-01",
-        "airport-check-icn"
+        "airport-check-icn",
+        "user-route-years-2026-12-02"
       ],
       "sourceText": "深圳往返首尔",
       "fieldStatus": {
-        "destinationIata": "self_reported_airport"
+        "destinationIata": "self_reported_airport",
+        "departureYear": "self_reported"
       },
       "previousAirportMapping": {
         "destinationPlaceId": "city-seoul"
-      }
+      },
+      "departureYear": 2015
     },
     {
       "id": "memory-hong-kong-singapore",
@@ -97,15 +100,18 @@
       "sourceIds": [
         "user-route-memories-2026-12-01",
         "user-airport-mapping-2026-12-01",
-        "airport-check-sin"
+        "airport-check-sin",
+        "user-route-years-2026-12-02"
       ],
       "sourceText": "香港去新加坡",
       "fieldStatus": {
-        "destinationIata": "mapped_from_city_to_primary_airport_by_user_instruction"
+        "destinationIata": "mapped_from_city_to_primary_airport_by_user_instruction",
+        "departureYear": "self_reported"
       },
       "previousAirportMapping": {
         "destinationPlaceId": "city-singapore"
-      }
+      },
+      "departureYear": 2010
     },
     {
       "id": "memory-kuala-lumpur-hong-kong",
@@ -129,15 +135,18 @@
       "sourceIds": [
         "user-route-memories-2026-12-01",
         "user-airport-mapping-2026-12-01",
-        "airport-check-kul"
+        "airport-check-kul",
+        "user-route-years-2026-12-02"
       ],
       "sourceText": "吉隆坡飞香港",
       "fieldStatus": {
-        "originIata": "mapped_from_city_to_primary_airport_by_user_instruction"
+        "originIata": "mapped_from_city_to_primary_airport_by_user_instruction",
+        "departureYear": "self_reported"
       },
       "previousAirportMapping": {
         "originPlaceId": "city-kuala-lumpur"
-      }
+      },
+      "departureYear": 2010
     },
     {
       "id": "memory-shenzhen-shenyang",
@@ -161,15 +170,18 @@
       "sourceIds": [
         "user-route-memories-2026-12-01",
         "user-airport-mapping-2026-12-01",
-        "airport-check-she"
+        "airport-check-she",
+        "user-route-years-2026-12-02"
       ],
       "sourceText": "深圳往返沈阳",
       "fieldStatus": {
-        "destinationIata": "mapped_from_city_to_primary_airport_by_user_instruction"
+        "destinationIata": "mapped_from_city_to_primary_airport_by_user_instruction",
+        "departureYear": "self_reported"
       },
       "previousAirportMapping": {
         "destinationPlaceId": "city-shenyang"
-      }
+      },
+      "departureYear": 2012
     },
     {
       "id": "memory-shenzhen-guiyang",
@@ -193,15 +205,18 @@
       "sourceIds": [
         "user-route-memories-2026-12-01",
         "user-airport-mapping-2026-12-01",
-        "airport-check-kwe"
+        "airport-check-kwe",
+        "user-route-years-2026-12-02"
       ],
       "sourceText": "深圳往返贵阳",
       "fieldStatus": {
-        "destinationIata": "mapped_from_city_to_primary_airport_by_user_instruction"
+        "destinationIata": "mapped_from_city_to_primary_airport_by_user_instruction",
+        "departureYear": "self_reported"
       },
       "previousAirportMapping": {
         "destinationPlaceId": "city-guiyang"
-      }
+      },
+      "departureYear": 2016
     },
     {
       "id": "memory-shenzhen-shanghai-hongqiao",
@@ -223,58 +238,32 @@
       "actualArrivalLocal": null,
       "nonstop": null,
       "sourceIds": [
-        "user-route-memories-2026-12-01"
+        "user-route-memories-2026-12-01",
+        "user-route-years-2026-12-02",
+        "user-shenzhen-hongqiao-year-2026-12-02"
       ],
       "sourceText": "深圳往返上海（两个机场都飞过）",
-      "note": "用户确认上海两个机场均飞过；按机场对保留回忆，不推定每个机场各有一次去程和回程。",
+      "note": "用户更正深圳仅飞过虹桥，删除浦东路线回忆，并确认虹桥航线年份为 2009；往返各段方向仍未确认。",
       "tripGroupId": "memory-shenzhen-shanghai",
       "groupJourneyType": "round_trip",
       "airportPairDirection": null,
       "airportIataPair": [
         "SZX",
         "SHA"
-      ]
-    },
-    {
-      "id": "memory-shenzhen-shanghai-pudong",
-      "status": "self_reported",
-      "completionStatus": "user_confirmed_flown",
-      "originPlaceId": "SZX",
-      "destinationPlaceId": "PVG",
-      "originIata": null,
-      "destinationIata": null,
-      "journeyType": "airport_pair",
-      "localDepartureDate": null,
-      "localArrivalDate": null,
-      "flightNumber": null,
-      "flightCarrierIata": null,
-      "operatingCarrierIata": null,
-      "scheduledDepartureLocal": null,
-      "scheduledArrivalLocal": null,
-      "actualDepartureLocal": null,
-      "actualArrivalLocal": null,
-      "nonstop": null,
-      "sourceIds": [
-        "user-route-memories-2026-12-01"
       ],
-      "sourceText": "深圳往返上海（两个机场都飞过）",
-      "note": "用户确认上海两个机场均飞过；往返细节及每段方向待恢复，不生成具体航段。",
-      "tripGroupId": "memory-shenzhen-shanghai",
-      "groupJourneyType": "round_trip",
-      "airportPairDirection": null,
-      "airportIataPair": [
-        "SZX",
-        "PVG"
-      ]
+      "departureYear": 2009,
+      "fieldStatus": {
+        "departureYear": "self_reported"
+      }
     },
     {
       "id": "memory-hong-kong-shanghai",
       "status": "self_reported",
       "completionStatus": "user_confirmed_flown",
       "originPlaceId": "HKG",
-      "destinationPlaceId": "city-shanghai",
+      "destinationPlaceId": "PVG",
       "originIata": "HKG",
-      "destinationIata": null,
+      "destinationIata": "PVG",
       "journeyType": "round_trip",
       "localDepartureDate": null,
       "localArrivalDate": null,
@@ -287,10 +276,23 @@
       "actualArrivalLocal": null,
       "nonstop": null,
       "sourceIds": [
-        "user-route-memories-2026-12-01"
+        "user-route-memories-2026-12-01",
+        "user-hong-kong-pudong-confirmation-2026-12-02"
       ],
       "sourceText": "香港往返上海",
-      "note": "未指定上海机场。已有 HKG-PVG 票据覆盖该城市对，地图可沿用该线；本条回忆不据此补成浦东航班。"
+      "note": "本人确认本条回忆对应已有 2026-07-29 MU510 HKG-PVG、2026-08-02 MU509 PVG-HKG；年份归 2026，关联原航段，不重复计数。",
+      "previousAirportMapping": {
+        "destinationPlaceId": "city-shanghai"
+      },
+      "departureYear": 2026,
+      "relatedLegIds": [
+        "umetrip-2026-08-02-mu509-pvg-hkg",
+        "umetrip-2026-07-29-mu510-hkg-pvg"
+      ],
+      "fieldStatus": {
+        "destinationIata": "self_reported_airport",
+        "departureYear": "self_reported"
+      }
     },
     {
       "id": "memory-shenzhen-hangzhou",
@@ -314,15 +316,18 @@
       "sourceIds": [
         "user-route-memories-2026-12-01",
         "user-airport-mapping-2026-12-01",
-        "airport-check-hgh"
+        "airport-check-hgh",
+        "user-route-years-2026-12-02"
       ],
       "sourceText": "深圳飞杭州",
       "fieldStatus": {
-        "destinationIata": "mapped_from_city_to_primary_airport_by_user_instruction"
+        "destinationIata": "mapped_from_city_to_primary_airport_by_user_instruction",
+        "departureYear": "self_reported"
       },
       "previousAirportMapping": {
         "destinationPlaceId": "city-hangzhou"
-      }
+      },
+      "departureYear": 2013
     },
     {
       "id": "memory-shenzhen-hohhot",
@@ -348,7 +353,8 @@
         "user-airport-mapping-2026-12-01",
         "user-hohhot-baita-confirmation-2026-12-01",
         "hohhot-airport-transfer-notice",
-        "hohhot-baita-historical-code"
+        "hohhot-baita-historical-code",
+        "user-route-years-2026-12-02"
       ],
       "sourceText": "深圳飞呼和浩特",
       "previousAirportMapping": {
@@ -357,13 +363,91 @@
       "destinationAirportIdentity": "hohhot-baita",
       "fieldStatus": {
         "destinationIata": "self_reported_airport_period_with_verified_airport_mapping",
-        "destinationAirportIdentity": "user_confirmed_pre_transfer_period"
+        "destinationAirportIdentity": "user_confirmed_pre_transfer_period",
+        "departureYear": "self_reported"
       },
       "departureDateConstraint": {
         "beforeLocalDate": "2026-11-26",
         "status": "user_confirmed_period",
         "exactDate": null
-      }
+      },
+      "departureYear": 2014
+    },
+    {
+      "id": "memory-hong-kong-taipei-2017",
+      "status": "self_reported",
+      "completionStatus": "user_confirmed_flown",
+      "originPlaceId": "HKG",
+      "destinationPlaceId": "TPE",
+      "originIata": "HKG",
+      "destinationIata": "TPE",
+      "journeyType": "one_way",
+      "departureYear": 2017,
+      "localDepartureDate": null,
+      "localArrivalDate": null,
+      "flightNumber": null,
+      "flightCarrierIata": "KA",
+      "operatingCarrierIata": null,
+      "scheduledDepartureLocal": null,
+      "scheduledArrivalLocal": null,
+      "actualDepartureLocal": null,
+      "actualArrivalLocal": null,
+      "nonstop": null,
+      "sourceIds": [
+        "user-taiwan-2017-dragonair-2026-12-02"
+      ],
+      "sourceText": "2017 年香港飞台北桃园，港龙航空，可能在晚间。",
+      "fieldStatus": {
+        "departureYear": "self_reported",
+        "flightCarrierIata": "self_reported_airline_with_historical_iata_mapping"
+      },
+      "timeMemory": {
+        "localPeriod": "evening_or_night",
+        "event": "flight_period_unspecified",
+        "status": "uncertain_recollection",
+        "sourceIds": [
+          "user-taiwan-2017-dragonair-2026-12-02"
+        ]
+      },
+      "note": "仅确认年份、机场对及港龙航空记忆；不把候选班号、时刻或他人的旅行日期当作本人航班。"
+    },
+    {
+      "id": "memory-kaohsiung-hong-kong-2017",
+      "status": "self_reported",
+      "completionStatus": "user_confirmed_flown",
+      "originPlaceId": "KHH",
+      "destinationPlaceId": "HKG",
+      "originIata": "KHH",
+      "destinationIata": "HKG",
+      "journeyType": "one_way",
+      "departureYear": 2017,
+      "localDepartureDate": null,
+      "localArrivalDate": null,
+      "flightNumber": null,
+      "flightCarrierIata": "KA",
+      "operatingCarrierIata": null,
+      "scheduledDepartureLocal": null,
+      "scheduledArrivalLocal": null,
+      "actualDepartureLocal": null,
+      "actualArrivalLocal": null,
+      "nonstop": null,
+      "sourceIds": [
+        "user-taiwan-2017-dragonair-2026-12-02"
+      ],
+      "sourceText": "2017 年高雄飞香港，港龙航空，可能在晚间。",
+      "fieldStatus": {
+        "departureYear": "self_reported",
+        "flightCarrierIata": "self_reported_airline_with_historical_iata_mapping"
+      },
+      "timeMemory": {
+        "localPeriod": "evening_or_night",
+        "event": "flight_period_unspecified",
+        "status": "uncertain_recollection",
+        "sourceIds": [
+          "user-taiwan-2017-dragonair-2026-12-02"
+        ]
+      },
+      "note": "仅确认年份、机场对及港龙航空记忆；不把候选班号、时刻或他人的旅行日期当作本人航班。"
     }
   ],
   "sources": [
@@ -450,6 +534,56 @@
       "kind": "airline_reference",
       "url": "https://webresource.airchina.com.cn/zh-CN/content/c/2026-03-17/28801.shtml",
       "finding": "国航 2026-03-17 公告将呼和浩特白塔机场明确标为 HET。"
+    },
+    {
+      "id": "user-route-years-2026-12-02",
+      "kind": "user_message",
+      "quote": "SZX—ICN是2015，新加坡吉隆坡是2010，沈阳是2012，贵阳是2016，深圳飞浦东可以先删掉，我应该从深圳只飞过虹桥，杭州是2013，呼和浩特是2014。"
+    },
+    {
+      "id": "user-shenzhen-hongqiao-year-2026-12-02",
+      "kind": "user_message",
+      "quote": "szx飞虹桥可以填2009。"
+    },
+    {
+      "id": "user-hong-kong-pudong-confirmation-2026-12-02",
+      "kind": "user_message",
+      "quote": "香港飞浦东是2026.7.29的MU510和2026.8.2的MU509。"
+    },
+    {
+      "id": "user-taiwan-2017-dragonair-2026-12-02",
+      "kind": "user_message",
+      "quote": "我在2017年也飞过一次hkg-tpe, khh-hkg，都是港龙航空，但是时间我不记得时间了，不过应该都是晚上。"
+    },
+    {
+      "id": "ka-tpe-fare-2017",
+      "kind": "historical_travel_agency_offer",
+      "url": "https://www.mytouragent.com/CX-TPE-SUMMER2-4D3N-Monkey31AUG17-v1.pdf",
+      "checkedOn": "2026-12-02",
+      "finding": "2017 夏季旅行产品列出 HKG-TPE 的港龙 KA486／KA482，只证明当期航班名单，不提供个人飞行证据。"
+    },
+    {
+      "id": "ka482-log-2017-september",
+      "kind": "public_traveler_log",
+      "url": "https://my.flightradar24.com/oranker/flights/from/asc",
+      "checkedOn": "2026-12-02",
+      "access": "search_index_excerpt; direct page not verified",
+      "finding": "他人记录 2017-09-30 KA482 HKG-TPE，18:35-20:15。时刻性质未标明；不是本人日期或班次。"
+    },
+    {
+      "id": "ka455-log-2017-march",
+      "kind": "public_traveler_log",
+      "url": "https://my.flightradar24.com/tcpdavid/flights/reg/asc",
+      "checkedOn": "2026-12-02",
+      "access": "search_index_excerpt; direct page unavailable",
+      "finding": "他人记录 2017-03-27 KA455 KHH-HKG，19:20-20:50。时刻性质未标明；同年其他记录存在不同时间版本，不能全年套用。"
+    },
+    {
+      "id": "ka457-tour-2017-september",
+      "kind": "historical_tour_organizer_schedule",
+      "url": "https://www.fotobeginner.com/fototrip-tw-island-2017/",
+      "checkedOn": "2026-12-02",
+      "finding": "主办方 2017 摄影团列 9 月 26 日 KA457 KHH-HKG 21:25-22:55，为该日期计划班表，不证明本人乘坐。"
     }
   ],
   "research": {
@@ -460,6 +594,55 @@
       "newAirportIdentity": "hohhot-shengle",
       "sourceUrl": "https://global.ceair.com/global/static/Announcement/AnnouncementMessage/notices/202611/t20261119_30722.html",
       "status": "user_confirmed_baita_pre_transfer"
+    },
+    "taiwan2017": {
+      "status": "candidates_only_not_user_flight_identification",
+      "checkedOn": "2026-12-02",
+      "note": "缺少月份与具体日期，无法锁定季节班表；晚上只是本人不确定回忆，班号和实际时刻继续为空。",
+      "scheduleCandidates": [
+        {
+          "routeMemoryId": "memory-hong-kong-taipei-2017",
+          "flightNumber": "KA482",
+          "referenceLocalDeparture": "18:35",
+          "referenceLocalArrival": "20:15",
+          "referenceDate": "2017-09-30",
+          "timeBasis": "public_traveler_log_unspecified_time_type",
+          "sourceIds": [
+            "ka482-log-2017-september",
+            "ka-tpe-fare-2017"
+          ]
+        },
+        {
+          "routeMemoryId": "memory-kaohsiung-hong-kong-2017",
+          "flightNumber": "KA455",
+          "referenceLocalDeparture": "19:20",
+          "referenceLocalArrival": "20:50",
+          "referenceDate": "2017-03-27",
+          "timeBasis": "public_traveler_log_unspecified_time_type",
+          "sourceIds": [
+            "ka455-log-2017-march"
+          ]
+        },
+        {
+          "routeMemoryId": "memory-kaohsiung-hong-kong-2017",
+          "flightNumber": "KA457",
+          "referenceLocalDeparture": "21:25",
+          "referenceLocalArrival": "22:55",
+          "referenceDate": "2017-09-26",
+          "timeBasis": "tour_organizer_planned_schedule",
+          "sourceIds": [
+            "ka457-tour-2017-september"
+          ]
+        }
+      ]
     }
-  }
+  },
+  "corrections": [
+    {
+      "date": "2026-12-02",
+      "removedRouteId": "memory-shenzhen-shanghai-pudong",
+      "reason": "用户更正从深圳只飞过虹桥，撤销深圳—浦东的路线回忆。",
+      "sourceId": "user-route-years-2026-12-02"
+    }
+  ]
 }

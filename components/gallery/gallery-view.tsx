@@ -1113,12 +1113,6 @@ export function GalleryView({
                   are two separate axes — a hairline separates them so the
                   direction toggle reads as its own control group, not a
                   fourth sort key. */}
-              {mode !== "shuffle" ? (
-                <span
-                  aria-hidden
-                  className="mx-0.5 hidden h-5 w-px shrink-0 bg-line sm:block"
-                />
-              ) : null}
               {/* Direction toggle (date/place only — shuffle has no order).
                   Icon + label mirror the current direction; place uses the
                   neutral A→Z / Z→A shorthand.
@@ -1133,6 +1127,7 @@ export function GalleryView({
                 <div className="flex w-full items-center gap-2 sm:contents">
                   <span
                     aria-hidden
+                    data-gallery-sort-divider
                     className="mx-0.5 hidden h-5 w-px shrink-0 bg-line sm:block"
                   />
                   <button

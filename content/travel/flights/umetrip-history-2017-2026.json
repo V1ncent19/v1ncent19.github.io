@@ -6,7 +6,7 @@
     "en": "Umetrip flight history, 2017–2026",
     "zh": "2017—2026 年航旅纵横历史行程"
   },
-  "updatedOn": "2026-12-01",
+  "updatedOn": "2026-12-02",
   "dateRange": {
     "firstLocalDepartureDate": "2017-08-14",
     "lastLocalDepartureDate": "2026-08-02"
@@ -59,7 +59,8 @@
             "arrivalTimeZone": "airport_airline_time_zone_mapping"
           },
           "sourceIds": [
-            "umetrip-screenshot-01"
+            "umetrip-screenshot-01",
+            "user-hong-kong-pudong-confirmation-2026-12-02"
           ],
           "sourceRecords": [
             {
@@ -128,7 +129,8 @@
             "arrivalTimeZone": "airport_airline_time_zone_mapping"
           },
           "sourceIds": [
-            "umetrip-screenshot-01"
+            "umetrip-screenshot-01",
+            "user-hong-kong-pudong-confirmation-2026-12-02"
           ],
           "sourceRecords": [
             {
@@ -3060,6 +3062,12 @@
       "accessMethod": "search_index_excerpt",
       "scope": "搜索索引列 2026-03-21 至 2026-03-28，周二／周三／周五至周日 NGB 16:50 → CAN T3 19:10、2h20m，China Eastern、Airbus A320；覆盖周二 2026-03-24，与原截图一致。",
       "limitation": "历史区间依据搜索索引摘录。直接打开页面返回未注明适用日期的 17:05-19:15／CAN T1 版本，与索引历史季节表不同；该无日期版本不覆盖本人记录。未取得该日航司原始计划或实际运行日志。"
+    },
+    {
+      "id": "user-hong-kong-pudong-confirmation-2026-12-02",
+      "kind": "user_message",
+      "quote": "香港飞浦东是2026.7.29的MU510和2026.8.2的MU509。",
+      "note": "本人确认对应已有 2026-07-29 MU510 HKG-PVG 和 2026-08-02 MU509 PVG-HKG 记录，不另增航段。"
     }
   ]
 }
