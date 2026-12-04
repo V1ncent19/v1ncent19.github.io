@@ -107,6 +107,23 @@ body:has(.playground-page) .route-fade {
   display: grid;
   place-items: center;
   background: var(--sundial-veil-fill);
+  will-change: opacity;
+}
+
+/* Keep the original opening drawable during hidden prewarm; a fully opaque
+   cover would let the browser cull the work and defer it until the real entry. */
+.sundial-loading-cover {
+  --opening-text-fade: .28s;
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  display: grid;
+  place-items: center;
+  background: var(--sundial-veil-fill);
+  opacity: .999;
+  pointer-events: none;
+  color: #584334;
+  font: 500 13px/1.4 var(--font-ui), Arial, sans-serif;
 }
 
 .sundial-opening-actions {
@@ -718,6 +735,22 @@ body:has(.playground-page) .route-fade {
 
 @media (max-width: 470px) {
   .sundial-menu-logs { display: grid; grid-template-columns: repeat(2, max-content); text-align: center; }
+}
+
+/* Keep these after the visible entrance rules so the hidden rehearsal actually
+   paints every layer. The real entrance retains its original appearance. */
+.playground-sundial[data-preparing-iris] { --sundial-entry-duration: .72s; }
+.playground-sundial[data-preparing-iris][data-iris-started]:not([data-closing])::after {
+  animation: sundial-afterglow .26s .46s ease-out both;
+}
+.playground-sundial[data-preparing-iris] .sundial-title-spark::before {
+  animation: sundial-opening-spark .24s .48s ease-out both;
+}
+.playground-sundial[data-preparing-iris] .sundial-heading em {
+  animation: sundial-title-glint .4s .12s ease-in-out both;
+}
+.playground-sundial[data-preparing-iris]:not([data-closing]) .sundial-interface {
+  animation: sundial-interface-in .3s .04s ease-out both;
 }
 
 @media (prefers-reduced-motion: reduce) {

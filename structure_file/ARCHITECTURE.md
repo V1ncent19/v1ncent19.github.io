@@ -339,6 +339,7 @@ Taiwan 2026 的年度 CSV 位於被忽略的 `assets-src/travel-data/`，顯式�
 
 ## 构建与环境
 
+- Playground 启动：环境／后处理安装 → 正确离屏变体 `compileAsync` 与图集分步上传 → 完整管线三帧＋非阻塞 GPU fence → 加载盖层下原动画与控件实际预热 → 两帧重置 → 提供入口。实现为 `sundial-preparation.ts`、SceneCamera 和入口状态，公开视觉沿用原径向收光；烧纸试验未合入 main。
 - `npm run build`（prebuild 自动跑 badges）→ `out/`；构建被安全 shim 阻断时 `NODE_OPTIONS= npm run build`。
 - build 报 EBUSY rmdir out/ = 有静态服务器还在锁目录，先杀 4173。
 - 验证流水线与 CDP 探针用法见 `handover.md` §4。

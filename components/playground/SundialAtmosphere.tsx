@@ -253,7 +253,7 @@ export class SundialScatterPass extends Pass {
   });
   readonly ready = { value: false };
   readonly sampleSize = { value: new THREE.Vector2(1, 1) };
-  private readonly material: THREE.ShaderMaterial;
+  readonly material: THREE.ShaderMaterial;
   private readonly quad: FullScreenQuad;
   private readonly select = { value: -1 };
 

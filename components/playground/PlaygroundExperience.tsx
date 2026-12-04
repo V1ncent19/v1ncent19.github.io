@@ -18,6 +18,7 @@ const SundialScene = dynamic(() => import("./SundialScene"), { ssr: false });
 const RETURN_WINDOW = "playgroundReturnWindow";
 type Status = "loading" | "ready" | "unavailable";
 type Opening = "waiting" | "revealing" | "done";
+type RevealPreparation = "idle" | "warming" | "settling" | "done";
 type Closing = "controls" | "iris" | "covered";
 interface LightingState { clock: SundialClock; location: MapLightLocation }
 
@@ -57,6 +58,7 @@ export default function PlaygroundExperience({ entries }: { entries: TravelWindo
   const [flight, setFlight] = useState<PortalFlight | null>(null);
   const [musicState, setMusicState] = useState<"paused" | "loading" | "primed" | "playing" | "failed">("paused");
   const [opening, setOpening] = useState<Opening>("waiting");
+  const [revealPreparation, setRevealPreparation] = useState<RevealPreparation>("idle");
   const [closing, setClosing] = useState<Closing | null>(null);
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [irisStarted, setIrisStarted] = useState(false);
@@ -82,8 +84,25 @@ export default function PlaygroundExperience({ entries }: { entries: TravelWindo
     setFlight(null);
     setHoverIndex(-1);
   }, []);
-  const onReady = useCallback(() => setStatus("ready"), []);
-  const onUnavailable = useCallback(() => setStatus("unavailable"), []);
+  const onReady = useCallback(() => {
+    setStatus("ready");
+    setRevealPreparation(reduced || selectedIndex >= 0 || !anchorIris(sundial.current, titleLight.current) ? "done" : "warming");
+  }, [reduced, selectedIndex]);
+  const onUnavailable = useCallback(() => { setRevealPreparation("done"); setStatus("unavailable"); }, []);
+
+  useEffect(() => {
+    if (revealPreparation !== "warming") return;
+    // Animation completion normally starts settling; retain a hidden-stage fallback.
+    const timer = window.setTimeout(() => setRevealPreparation("settling"), 1200);
+    return () => window.clearTimeout(timer);
+  }, [revealPreparation]);
+  useEffect(() => {
+    if (revealPreparation !== "settling") return;
+    let frame = window.requestAnimationFrame(() => {
+      frame = window.requestAnimationFrame(() => setRevealPreparation("done"));
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [revealPreparation]);
 
   useEffect(() => {
     // Run after hydration so static HTML and the first render match.
@@ -105,6 +124,7 @@ export default function PlaygroundExperience({ entries }: { entries: TravelWindo
 
   useEffect(() => {
     if (opening !== "waiting" || status === "loading") return;
+    if (status === "ready" && revealPreparation !== "done") return;
     if (status === "ready" && (!openingChoice || (openingChoice === "sound" && musicState !== "primed" && musicState !== "failed"))) return;
 
     const frame = window.requestAnimationFrame(() => {
@@ -130,7 +150,7 @@ export default function PlaygroundExperience({ entries }: { entries: TravelWindo
       setOpening("revealing");
     });
     return () => window.cancelAnimationFrame(frame);
-  }, [musicState, opening, openingChoice, reduced, selectedIndex, status]);
+  }, [musicState, opening, openingChoice, reduced, selectedIndex, status, revealPreparation]);
 
   useEffect(() => {
     if (opening !== "revealing") return;
@@ -334,12 +354,15 @@ export default function PlaygroundExperience({ entries }: { entries: TravelWindo
   const displayed = status === "ready" ? entries[view.index] : undefined;
   const selected = view.preview ? displayed : undefined;
   const covered = flight && pathname?.startsWith("/playground");
+  const loading = status === "loading" || (status === "ready" && revealPreparation !== "done");
 
   return (
     <div ref={sundial} className="playground-page playground-sundial" lang="en" data-stage={selected ? "preview" : "menu"}
-      data-flight={covered ? "" : undefined} data-opening={opening} data-iris-started={irisStarted || undefined} data-closing={closing}>
+      data-flight={covered ? "" : undefined} data-opening={revealPreparation === "warming" ? "revealing" : opening}
+      data-preparing-iris={revealPreparation === "warming" || undefined}
+      data-iris-started={irisStarted || revealPreparation === "warming" || undefined} data-closing={closing}>
       <div inert={opening !== "done" || Boolean(closing)} aria-hidden={opening !== "done" || Boolean(closing) || undefined}>
-        <div ref={sceneAction} className="playground-scene" aria-busy={status === "loading"}
+        <div ref={sceneAction} className="playground-scene" aria-busy={loading}
           role={selected ? "button" : undefined} tabIndex={selected && !flight ? 0 : undefined}
           aria-label={selected ? `Open Wanderlogue: ${selected.title}` : undefined} aria-disabled={flight ? true : undefined}
           onKeyDown={(event) => {
@@ -449,16 +472,16 @@ export default function PlaygroundExperience({ entries }: { entries: TravelWindo
       {opening !== "done" && (
         <div className="sundial-opening" role={opening === "waiting" ? "dialog" : undefined}
           aria-label={status === "ready" ? undefined : "Atelier entrance"}
-          aria-labelledby={opening === "waiting" && status === "ready" ? "sundial-opening-title" : undefined}
+          aria-labelledby={opening === "waiting" && status === "ready" && !loading ? "sundial-opening-title" : undefined}
           aria-modal={opening === "waiting" ? true : undefined} aria-hidden={opening === "revealing"}
           onAnimationEnd={(event) => {
-            if (event.target === event.currentTarget && event.animationName === "sundial-entry-iris") setOpening("done");
+            if (event.target === event.currentTarget && event.animationName === "sundial-entry-iris") {
+              if (revealPreparation === "warming") setRevealPreparation("settling");
+              else setOpening("done");
+            }
           }}>
           <div className="sundial-opening-actions" inert={opening === "revealing"}>
-            <p className="sundial-opening-wait" role="status" aria-hidden={status !== "loading" || undefined}>
-              <span>Gathering light…</span>
-            </p>
-            {status === "ready" && (
+            {status === "ready" && !loading && (
               <div className="sundial-opening-options">
                 <h2 id="sundial-opening-title">
                   <span className="sundial-opening-greeting">Welcome to my Wanderlogue Garden</span>{" "}
@@ -480,6 +503,9 @@ export default function PlaygroundExperience({ entries }: { entries: TravelWindo
           </div>
         </div>
       )}
+      {loading && <div className="sundial-loading-cover">
+        <p className="sundial-opening-wait" role="status"><span>Gathering light…</span></p>
+      </div>}
       {lightCovering && (
         <div className="sundial-opening sundial-closing" aria-hidden="true" onAnimationEnd={(event) => {
           if (event.target === event.currentTarget && event.animationName === "sundial-opening-iris") setClosing("covered");

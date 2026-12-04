@@ -19,6 +19,7 @@
 ## 验收顺序
 
 - 先跑 `node scripts/check-playground-sundial.mjs`、`npm run check:refs`、`npm run check:i18n` 和站点静态构建。手工内容、入库派生数据、源码素材和发布资源按 [数据边界](ASSETS.md) 分层。
+- 改加载后构建并运行 `node scripts/check-playground-opening.mjs`，本机通过 `PLAYWRIGHT_MODULE` 和 `CHROME_PATH` 指定浏览器工具。覆盖桌面／390 手机、静音／有声、键盘、减少动态、近景返回和无 WebGL。检查预热时控件实际绘制、入口不提前出现、排练后重置、正式径向收光与约 1.55 秒时长，无页面／着色器错误；帧间隔为设备相关诊断。报告在忽略的 `output/playground-performance/`。当前 main 仅含加载优化；烧纸试样独立保留，不应将其脚本或运行代码混入本批。
 - 浏览器核对中英文主导航、首页悬浮封面、旅行页简介排序和链接。入口共用 `/playground/`，该页的界面语言为英语，标题为法语。
 - 用同一机位对照晨光、日间、斜照和月夜；检查窗框掠射影、彩光边缘、四叶格动画、石板纹路以及树冠和云的遮挡。
 - 验证快进快退、快速换窗、键盘焦点、减少动态、静音与有声入口、WebGL 失败兜底。试走主菜单回首页，以及分别从首页、Blog、Travel 和 Playground 进入游记后返回。直接访问游记应回落到对应语言的 Travel。

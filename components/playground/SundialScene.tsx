@@ -17,6 +17,7 @@ import { sundialInlay } from "./sundial-inlay";
 import { nightSkyDirection, sundialLighting } from "./sundial-optics";
 import { createOrbitInertia } from "./sundial-orbit-inertia";
 import { createSundialTitleLight } from "./sundial-title-light";
+import { createSundialReadiness, prepareSundialPrograms } from "./sundial-preparation";
 import { createCherryMotion, createCherrySwipe, type CherryMotion } from "./sundial-cherry-motion";
 import { PORTAL_DURATION, SUNDIAL_PAVING_INSET, sundialLayout, type Slot, type TravelWindow } from "./sundial-layout";
 import { SUNDIAL_EXPOSURE, lightElevation, sundialTimeAt, worldLightSnapshot, type LightLocation, type SundialClock } from "./sundial-world-light";
@@ -413,7 +414,11 @@ function SceneCamera({ props, layout, dragging, previewAtRef, optics, light, pre
   const controls = useRef<OrbitControls | null>(null);
   const orbitInertia = useRef<ReturnType<typeof createOrbitInertia> | null>(null);
   const shaking = useRef(false);
-  const pipeline = useRef<{ composer: EffectComposer; pass: ShaderPass; scatter?: SundialScatterPass } | null>(null);
+  const pipeline = useRef<{
+    composer: EffectComposer; pass: ShaderPass; scatter?: SundialScatterPass;
+    prepared: boolean; readiness: ReturnType<typeof createSundialReadiness>;
+  } | null>(null);
+  const { onUnavailable } = props;
   const cameraFocus = useRef(menuFocus.clone());
   const viewAmount = useRef(0);
   const menuEye = useRef<THREE.Vector3 | null>(null);
@@ -471,8 +476,26 @@ function SceneCamera({ props, layout, dragging, previewAtRef, optics, light, pre
     composer.addPass(bloom);
     composer.addPass(pass);
     composer.addPass(output);
-    pipeline.current = { composer, pass, scatter };
+    const preparedPipeline = { composer, pass, scatter, prepared: false, readiness: createSundialReadiness(gl.getContext()) };
+    pipeline.current = preparedPipeline;
+    let disposed = false;
+    // Environment and effect sizing must be installed before compiling their
+    // actual offscreen variants. Never render a throwaway bare scene first.
+    const preparation = window.requestAnimationFrame(() => {
+      const materials = [pass.material, bloom.materialHighPassFilter, ...bloom.separableBlurMaterials,
+        bloom.compositeMaterial, bloom.blendMaterial];
+      if (scatter) materials.push(scatter.material);
+      void prepareSundialPrograms(gl, scene, camera, composer.renderTarget1, materials, [
+        optics.art.value, optics.facets.value, optics.transmission.value, optics.paneIds.value,
+        optics.panePaths.texture.value, optics.tracery.texture.value,
+      ]).then(() => { if (!disposed) preparedPipeline.prepared = true; }).catch(error => {
+        if (!disposed) { console.error("Sundial preparation failed", error); onUnavailable(); }
+      });
+    });
     return () => {
+      disposed = true;
+      window.cancelAnimationFrame(preparation);
+      preparedPipeline.readiness.dispose();
       pipeline.current = null;
       composer.dispose();
       render.dispose();
@@ -481,7 +504,7 @@ function SceneCamera({ props, layout, dragging, previewAtRef, optics, light, pre
       bloom.dispose();
       output.dispose();
     };
-  }, [gl, scene, camera, light, optics, layout]);
+  }, [gl, scene, camera, light, optics, layout, onUnavailable]);
 
   useEffect(() => {
     const fx = pipeline.current;
@@ -501,6 +524,7 @@ function SceneCamera({ props, layout, dragging, previewAtRef, optics, light, pre
     const orbit = controls.current;
     const inertia = orbitInertia.current;
     const fx = pipeline.current;
+    if (!fx?.prepared) return;
     const { selected } = props;
     const target = poses[selected];
     const now = performance.now();
@@ -616,12 +640,10 @@ function SceneCamera({ props, layout, dragging, previewAtRef, optics, light, pre
       fx.pass.uniforms.flight.value = progress;
       fx.pass.uniforms.sharpness.value = props.reduced ? 0 : target ? .74 : .22;
       fx.composer.render(delta);
-      if (!firstFrame.current && !gl.getContext().isContextLost()) {
+      if (!firstFrame.current && fx.readiness.rendered()) {
         firstFrame.current = true;
         props.onReady();
       }
-    } else {
-      gl.render(scene, camera);
     }
   }, 1);
   return null;
