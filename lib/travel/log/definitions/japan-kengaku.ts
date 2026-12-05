@@ -1,7 +1,9 @@
 import card from "@/content/travel/japan-kengaku/card.json";
 import index from "@/content/travel/japan-kengaku/index.json";
 import research from "@/content/travel/japan-kengaku/places.json";
-import type { PlaceRecord, PlaceRecordBounds, PlaceRecordData, PlaceRecordRegion } from "@/lib/travel/place-records";
+import hangarArticles from "@/content/travel/japan-kengaku/hangar-articles.json";
+import type { PlaceRecord, PlaceRecordArticles, PlaceRecordBounds, PlaceRecordData, PlaceRecordRegion } from "@/lib/travel/place-records";
+import { validatePlaceArticles } from "@/lib/travel/place-articles";
 import type { PlacesDefinition } from "../types";
 
 interface ResearchPlace {
@@ -90,7 +92,8 @@ function regionBounds(id: string, ancestors = new Set<string>()): PlaceRecordBou
 }
 const regions: PlaceRecordRegion[] = regionSources.map(region => ({ id: region.id, title: region.title, bounds: regionBounds(region.id) }));
 const title = card.title;
-const data: PlaceRecordData = { title, intro: index.intro, places, regions };
+const content = validatePlaceArticles(hangarArticles as PlaceRecordArticles, places);
+const data: PlaceRecordData = { title, intro: index.intro, places, regions, content };
 
 // The card's date is the author's first visit, not a continuous trip window.
 export const japanKengaku: PlacesDefinition = {

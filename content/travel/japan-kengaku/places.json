@@ -35,7 +35,7 @@
       },
       "official": {
         "infoUrl": "https://www.jal.com/ja/kengaku/",
-        "bookingGuideUrl": "https://www.jal.com/ja/kengaku/reservations/",
+        "bookingGuideUrl": "https://www.jal.com/ja/kengaku/en/info/",
         "reservationUrl": null,
         "checkedAt": "2026-12-03",
         "linkPolicy": "Prefer bookingGuideUrl in the article; use reservationUrl only for the matching program. Null means no verified stable direct booking link, not no reservation.",
@@ -54,8 +54,30 @@
       ],
       "review": {
         "shortReview": null,
-        "overallRecommendation": null,
-        "visits": []
+        "overallRecommendation": "夯",
+        "visits": [
+          {
+            "date": null,
+            "season": "2025 summer",
+            "programId": "standard",
+            "reservationUsed": true,
+            "language": null,
+            "notes": "作者 Word：2025 年夏季，升级前；具体日期未提供。",
+            "source": "author",
+            "confirmedAt": "2026-12-03"
+          },
+          {
+            "date": null,
+            "season": "2026 summer",
+            "programId": "standard",
+            "reservationUsed": true,
+            "language": null,
+            "notes": "作者 Word：2026 年夏季，升级后；具体日期未提供。",
+            "source": "author",
+            "confirmedAt": "2026-12-03"
+          }
+        ],
+        "articleId": "jal-hangar-visits"
       },
       "researchNotes": [],
       "visitStatusSource": "user-outline",
@@ -136,8 +158,10 @@
       ],
       "review": {
         "shortReview": null,
-        "overallRecommendation": null,
-        "visits": []
+        "overallRecommendation": "夯",
+        "visits": [],
+        "articleId": "ana-hangar-visits",
+        "visitSummary": "作者 Word 合并叙述多次参观；次数和日期未明确，不拆成虚构到访记录。"
       },
       "researchNotes": [],
       "visitStatusSource": "user-outline",
@@ -227,8 +251,9 @@
       ],
       "review": {
         "shortReview": null,
-        "overallRecommendation": null,
-        "visits": []
+        "overallRecommendation": "顶级半步夯",
+        "visits": [],
+        "articleId": "ghibli-visit"
       },
       "researchNotes": [
         "作者优先英文预约入口，以避免日本国内预约渠道的日本手机号门槛；海外英文渠道的手机号要求另按该渠道页面核对，不把国内限制套到所有入口。"
@@ -311,8 +336,9 @@
       ],
       "review": {
         "shortReview": null,
-        "overallRecommendation": null,
-        "visits": []
+        "overallRecommendation": "NPC",
+        "visits": [],
+        "articleId": "morinaga-visit"
       },
       "researchNotes": [],
       "visitStatusSource": "user-outline",
@@ -396,7 +422,7 @@
       ],
       "review": {
         "shortReview": null,
-        "overallRecommendation": null,
+        "overallRecommendation": "顶级",
         "visits": [
           {
             "date": null,
@@ -407,7 +433,8 @@
             "source": "author",
             "confirmedAt": "2026-12-03"
           }
-        ]
+        ],
+        "articleId": "nissan-visit"
       },
       "researchNotes": [],
       "visitStatusSource": "user-outline",
@@ -491,8 +518,9 @@
       ],
       "review": {
         "shortReview": null,
-        "overallRecommendation": null,
-        "visits": []
+        "overallRecommendation": "历史迷：顶级／普通游客：NPC",
+        "visits": [],
+        "articleId": "ichigaya-visit"
       },
       "researchNotes": [],
       "visitStatusSource": "user-outline",
@@ -578,8 +606,9 @@
       ],
       "review": {
         "shortReview": null,
-        "overallRecommendation": null,
-        "visits": []
+        "overallRecommendation": "半步顶级",
+        "visits": [],
+        "articleId": "boj-visit"
       },
       "researchNotes": [],
       "visitStatusSource": "user-outline",
@@ -661,7 +690,8 @@
       "review": {
         "shortReview": null,
         "overallRecommendation": null,
-        "visits": []
+        "visits": [],
+        "articleId": "ozu-visit"
       },
       "researchNotes": [],
       "visitStatusSource": "user-outline",
@@ -773,12 +803,13 @@
             "date": null,
             "programId": "guided",
             "reservationUsed": true,
-            "language": null,
+            "language": "ja",
             "notes": "作者预约参加了导览；未声明参加模拟投资体验。",
             "source": "author",
             "confirmedAt": "2026-12-03"
           }
-        ]
+        ],
+        "articleId": "tse-visit"
       },
       "researchNotes": [],
       "visitStatusSource": "user-outline",
@@ -868,7 +899,7 @@
       ],
       "review": {
         "shortReview": null,
-        "overallRecommendation": null,
+        "overallRecommendation": "NPC",
         "visits": [
           {
             "date": null,
@@ -879,7 +910,8 @@
             "source": "author",
             "confirmedAt": "2026-12-03"
           }
-        ]
+        ],
+        "articleId": "diet-visit"
       },
       "researchNotes": [],
       "visitStatusSource": "user-outline",
@@ -978,7 +1010,7 @@
       ],
       "review": {
         "shortReview": null,
-        "overallRecommendation": null,
+        "overallRecommendation": "人上人",
         "visits": [
           {
             "date": null,
@@ -992,7 +1024,8 @@
               "japanese-annex"
             ]
           }
-        ]
+        ],
+        "articleId": "state-guest-houses"
       },
       "researchNotes": [],
       "visitStatusSource": "user-outline",
@@ -1080,8 +1113,9 @@
       ],
       "review": {
         "shortReview": null,
-        "overallRecommendation": null,
-        "visits": []
+        "overallRecommendation": "人上人",
+        "visits": [],
+        "articleId": "kyoto-guest-house-visit"
       },
       "researchNotes": [],
       "visitStatusSource": "user-outline",

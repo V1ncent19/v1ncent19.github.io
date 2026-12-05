@@ -2,11 +2,14 @@
   "schemaVersion": 1,
   "id": "japan-kengaku",
   "stage": "draft-page",
-  "title": "日本见学类景点测评",
-  "intro": "不知为何霓虹人很喜欢开放自己的企业和工厂这些东西给人参观，恰好这也是苯人在霓虹最爱的一类活动，这些见学活动基本都要提前预约，大大满足了本j人的预约癖（笑），所以在分享参观体验的同时也恰好作为一个预约指北。",
+  "title": "日本见学类景点从夯到拉",
+  "intro": "不知为何霓虹人很喜欢开放自己的企业和工厂这些东西给人参观，恰好这也是苯人在霓虹最爱的一类活动，这些见学活动基本都要提前预约，大大满足了本 j 人的预约癖（笑），所以在分享参观体验的同时也恰好作为一个预约指北。",
   "editorial": {
     "reviewFormat": "short-review-with-overall-recommendation",
-    "ratingScale": null,
+    "ratingScale": {
+      "kind": "author-defined-text",
+      "note": "保留作者原始档位及条件式评价；未评定的地点保持 null，不转换成星级或数值。"
+    },
     "preserveOriginalProse": true,
     "visitedDates": null,
     "postDateAnchor": {

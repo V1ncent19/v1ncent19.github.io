@@ -344,4 +344,4 @@ Taiwan 2026 的年度 CSV 位於被忽略的 `assets-src/travel-data/`，顯式�
 - build 报 EBUSY rmdir out/ = 有静态服务器还在锁目录，先杀 4173。
 - 验证流水线与 CDP 探针用法见 `handover.md` §4。
 
-Japan Kengaku 的 `places` 类型从人工资料中投影 32 条公开地点，正文按核心圈／首都圈广域／京阪分大章，各章内再分已访／想去。进入大章才改变地图范围，章内只更新高亮；全部标点保留。`index.json.regions` 管理区域及地点归属，广域镜头显式合入核心圈。Travel 卡片使用作者指定的羽田机库照片及 2025-06-19 日期锚点。详见 [内容与页面说明](../content/travel/japan-kengaku/README.md)。
+Japan Kengaku 的 `places` 类型从人工资料中投影 32 条公开地点，正文按核心圈／首都圈广域／京阪分大章，各章内再分已访／想去。进入大章才改变地图范围，章内只更新高亮；全部标点保留。`index.json.regions` 管理区域及地点归属，广域镜头显式合入核心圈。`hangar-articles.json`（沿用旧名）独立保存 12 处已访正文、共享段落、照片和五组双向对照；赤坂／京都合评以段落 reference 共用原文，各区域有独立锚点；`PlaceRecordArticle` 渲染，`place-articles.ts` 校验锚点和配对。共享段落可同时高亮两处地点，子段跳转仍沿用区域保护。Travel 卡片使用作者指定的羽田机库照片及 2025-06-19 日期锚点。详见 [内容与页面说明](../content/travel/japan-kengaku/README.md)。

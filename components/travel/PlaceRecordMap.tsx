@@ -24,8 +24,8 @@ function frameBounds(map: MLMap, bounds: PlaceRecordBounds, duration: number) {
     bearing: 0, pitch: 0, linear: true, duration, easing: t => t * t * (3 - 2 * t) });
 }
 
-export default function PlaceRecordMap({ places, regions, regionId, activeId, lang, onNavigate, onMapPrepared }: {
-  places: PlaceRecord[]; regions: PlaceRecordRegion[]; regionId: string | null; activeId: string | null; lang: LogLang;
+export default function PlaceRecordMap({ places, regions, regionId, activeIds, lang, onNavigate, onMapPrepared }: {
+  places: PlaceRecord[]; regions: PlaceRecordRegion[]; regionId: string | null; activeIds: string[]; lang: LogLang;
   onNavigate: (id: string) => void; onMapPrepared: ReportLogMap;
 }) {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -63,7 +63,7 @@ export default function PlaceRecordMap({ places, regions, regionId, activeId, la
         mapRef.current = current;
         current.once("load", () => {
           if (removed) return;
-          for (const place of places) {
+          for (const [markerIndex, place] of places.entries()) {
             const button = document.createElement("button");
             button.type = "button";
             button.className = `place-record-marker ${place.status}`;
@@ -71,6 +71,24 @@ export default function PlaceRecordMap({ places, regions, regionId, activeId, la
             button.title = place.name;
             button.setAttribute("aria-label", `${place.status === "visited" ? lang === "zh" ? "去过" : "Visited" : lang === "zh" ? "想去" : "To visit"} · ${place.name}`);
             button.setAttribute("aria-pressed", "false");
+            // Match TravelGlobe's solid visited ping / dashed wishlist pulse.
+            // Animate the inner SVG only: MapLibre owns the button transform.
+            button.style.setProperty("--marker-phase", `${-(markerIndex * 2600 * .173)}ms`);
+            const symbol = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+            symbol.setAttribute("class", "place-record-marker-symbol");
+            symbol.setAttribute("viewBox", "0 0 40 40");
+            symbol.setAttribute("aria-hidden", "true");
+            symbol.setAttribute("focusable", "false");
+            for (const [name, radius] of [["glow", 7], ["pulse", 5.5], ["wish-ring", 5.2], ["core", 3.8], ["hot-ring", 6.5]] as const) {
+              const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+              circle.setAttribute("class", `place-record-marker-${name}`);
+              circle.setAttribute("cx", "20");
+              circle.setAttribute("cy", "20");
+              circle.setAttribute("r", String(radius));
+              circle.setAttribute("vector-effect", "non-scaling-stroke");
+              symbol.append(circle);
+            }
+            button.append(symbol);
             const label = document.createElement("span");
             label.className = "place-record-marker-label";
             label.textContent = place.name;
@@ -113,11 +131,11 @@ export default function PlaceRecordMap({ places, regions, regionId, activeId, la
   useEffect(() => {
     for (const marker of markersRef.current) {
       const element = marker.getElement();
-      const selected = element.dataset.placeRecordId === activeId;
+      const selected = activeIds.includes(element.dataset.placeRecordId ?? "");
       element.classList.toggle("active", selected);
       element.setAttribute("aria-pressed", String(selected));
     }
-  }, [activeId, visualReady]);
+  }, [activeIds, visualReady]);
 
   useEffect(() => {
     const region = regions.find(region => region.id === regionId) ?? null;

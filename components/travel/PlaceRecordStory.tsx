@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useMemo, useRef } from "react";
+import { Fragment, useEffect, useLayoutEffect, useMemo, useRef } from "react";
 import { ArrowUpRight } from "lucide-react";
-import type { PlaceRecord, PlaceRecordData } from "@/lib/travel/place-records";
+import type { PlaceRecord, PlaceRecordArticle, PlaceRecordData } from "@/lib/travel/place-records";
 import type { LogChapter, LogLang } from "@/lib/travel/log/types";
 import { chapterElement, navigateToChapter } from "@/lib/travel/log/navigation";
 import { readingLine } from "@/lib/travel/log/reading-geometry";
@@ -11,15 +11,14 @@ import { pick } from "@/lib/localized";
 import ChapterNavigation from "./log/ChapterNavigation";
 import TravelLogFacts from "./log/TravelLogFacts";
 import TravelLogScrollCue from "./log/TravelLogScrollCue";
+import PlaceRecordArticleView, { mixedSpacing } from "./PlaceRecordArticle";
 
-function mixedSpacing(value: string) {
-  return value.replace(/([\p{Script=Han}])([A-Za-z0-9])/gu, "$1 $2")
-    .replace(/([A-Za-z0-9])([\p{Script=Han}])/gu, "$1 $2");
-}
-
-function PlaceChapter({ place, lang, active }: { place: PlaceRecord; lang: LogLang; active: boolean }) {
+function PlaceChapter({ place, lang, active, article, data, onNavigate }: {
+  place: PlaceRecord; lang: LogLang; active: boolean; article?: PlaceRecordArticle;
+  data: PlaceRecordData; onNavigate: (id: string) => void;
+}) {
   const visited = place.status === "visited";
-  return <article id={place.id} data-log-section={place.id} data-place-record={place.id}
+  return <article id={place.id} data-log-section={place.id} data-place-record={place.id} data-reading-places={place.id} data-reading-section={place.id}
     className={`place-record-chapter ${place.status}${active ? " is-active" : ""}`}>
     <div className="place-record-meta">
       <span className="place-record-status"><i className={`place-record-dot ${place.status}`} aria-hidden="true" />{visited ? lang === "zh" ? "去过" : "Visited" : lang === "zh" ? "想去" : "Want to visit"}</span>
@@ -29,6 +28,7 @@ function PlaceChapter({ place, lang, active }: { place: PlaceRecord; lang: LogLa
     <h4>{place.name}</h4>
     {place.program && <p className="place-record-program">{place.program}{place.language === "en" && <span> · {lang === "zh" ? "英文导览" : "English tour"}</span>}</p>}
     {place.review && <div className="place-record-prose">{place.review.split(/\n\s*\n/).filter(Boolean).map((paragraph, i) => <p key={i}>{mixedSpacing(paragraph)}</p>)}</div>}
+    {article && <PlaceRecordArticleView article={article} content={data.content} lang={lang} onNavigate={onNavigate} />}
     {place.accessNotes.map((note, i) => <p key={i} className="place-record-access">{mixedSpacing(note)}</p>)}
     <a className="place-record-official" href={place.officialUrl} target="_blank" rel="noopener noreferrer">
       {lang === "zh" ? "官方参观与预约" : "Official visit & booking"}<ArrowUpRight size={14} aria-hidden="true" />
@@ -36,14 +36,14 @@ function PlaceChapter({ place, lang, active }: { place: PlaceRecord; lang: LogLa
   </article>;
 }
 
-export default function PlaceRecordStory({ data, lang, activeId, activeRegionId, onReading, onNavigate, focus }: {
-  data: PlaceRecordData; lang: LogLang; activeId: string | null; activeRegionId: string | null;
-  onReading: (id: string | null, regionId: string | null) => void;
+export default function PlaceRecordStory({ data, lang, activeSectionId, activeRegionId, onReading, onNavigate, focus }: {
+  data: PlaceRecordData; lang: LogLang; activeSectionId: string | null; activeRegionId: string | null;
+  onReading: (ids: string[], regionId: string | null, sectionId: string | null) => void;
   onNavigate: (id: string) => void;
   focus: { id: string; nonce: number } | null;
 }) {
   const rootRef = useRef<HTMLDivElement>(null);
-  const lastReading = useRef<{ id: string | null; regionId: string | null }>({ id: null, regionId: null });
+  const lastReading = useRef<{ key: string; regionId: string | null; sectionId: string | null }>({ key: "", regionId: null, sectionId: null });
   const navigating = useRef(false);
   const readNow = useRef(() => {});
   const regions = useMemo(() => data.regions.map(region => ({
@@ -117,16 +117,20 @@ export default function PlaceRecordStory({ data, lang, activeId, activeRegionId,
         else break;
       }
       const regionId = region?.dataset.placeRegion ?? null;
-      let id: string | null = null;
+      let key = "";
+      let sectionId: string | null = null;
       if (region) {
-        for (const chapter of region.querySelectorAll<HTMLElement>("[data-place-record]")) {
-          if (chapter.getBoundingClientRect().top <= line + 1) id = chapter.dataset.placeRecord ?? null;
+        for (const chapter of region.querySelectorAll<HTMLElement>("[data-reading-places]")) {
+          if (chapter.getBoundingClientRect().top <= line + 1) {
+            key = chapter.dataset.readingPlaces ?? "";
+            sectionId = chapter.dataset.readingSection ?? null;
+          }
           else break;
         }
       }
-      if (id !== lastReading.current.id || regionId !== lastReading.current.regionId) {
-        lastReading.current = { id, regionId };
-        onReading(id, regionId);
+      if (key !== lastReading.current.key || regionId !== lastReading.current.regionId || sectionId !== lastReading.current.sectionId) {
+        lastReading.current = { key, regionId, sectionId };
+        onReading(key ? key.split(" ") : [], regionId, sectionId);
       }
     };
     readNow.current = measure;
@@ -162,7 +166,14 @@ export default function PlaceRecordStory({ data, lang, activeId, activeRegionId,
         <h2 id={`heading-${region.id}`}>{pick(region.title, lang)}<span>{region.groups.reduce((sum, group) => sum + group.places.length, 0)}</span></h2>
         {region.groups.filter(group => group.places.length > 0).map(group => <section key={group.id} className="place-record-status-group" data-place-status={group.id} aria-labelledby={`heading-${region.id}-${group.id}`}>
           <h3 id={`heading-${region.id}-${group.id}`}><i className={`place-record-dot ${group.id}`} aria-hidden="true" />{group.title}<span>{group.places.length}</span></h3>
-          {group.places.map(place => <PlaceChapter key={place.id} place={place} lang={lang} active={activeId === place.id} />)}
+          {group.places.map(place => <Fragment key={place.id}>
+            {data.content.articles.filter(article => article.placement.placeId === place.id && article.placement.kind === "before").map(article =>
+              <PlaceRecordArticleView key={article.id} article={article} content={data.content} lang={lang} onNavigate={onNavigate} active={activeSectionId === article.id} />)}
+            <PlaceChapter place={place} lang={lang} active={activeSectionId === place.id} data={data} onNavigate={onNavigate}
+              article={data.content.articles.find(article => article.placement.placeId === place.id && article.placement.kind === "place")} />
+            {data.content.articles.filter(article => article.placement.placeId === place.id && article.placement.kind === "after").map(article =>
+              <PlaceRecordArticleView key={article.id} article={article} content={data.content} lang={lang} onNavigate={onNavigate} active={activeSectionId === article.id} />)}
+          </Fragment>)}
         </section>)}
       </section>)}
       <p className="place-record-footnote">{lang === "zh" ? "预约方式与开放安排以各场所官网为准。" : "Check each official website for current booking and opening arrangements."}</p>
