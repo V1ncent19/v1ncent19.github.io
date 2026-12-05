@@ -3,11 +3,12 @@ import type { Attraction, TravelScene, TripInfo } from "../types";
 import type { PilgrimageData } from "../pilgrimage";
 import type { TerrainTravelData } from "../terrain";
 import type { ReconstructedData } from "../reconstructed";
+import type { PlaceRecordData } from "../place-records";
 
 /** Serializable page definitions: no component imports or browser state here. */
 interface LogBase {
   id: string;
-  card: TripCard;
+  card: Pick<TripCard, "title" | "blurb">;
   wordmark: string;
   /** Keep an article's established browser title when it differs from its card. */
   pageTitles?: { en: string; zh: string };
@@ -38,7 +39,12 @@ export interface ReconstructedDefinition extends LogBase {
   data: ReconstructedData;
 }
 
-export type TravelLogDefinition = JournalDefinition | PilgrimageDefinition | TerrainDefinition | ReconstructedDefinition;
+export interface PlacesDefinition extends LogBase {
+  kind: "places";
+  data: PlaceRecordData;
+}
+
+export type TravelLogDefinition = JournalDefinition | PilgrimageDefinition | TerrainDefinition | ReconstructedDefinition | PlacesDefinition;
 export type LogKind = TravelLogDefinition["kind"];
 export type LogLang = "en" | "zh";
 

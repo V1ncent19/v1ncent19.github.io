@@ -25,6 +25,7 @@
 | Flightly 单张地图、太平洋投影及跨切口大圆算法 | [FEATURE_FLIGHT_MAP.md](FEATURE_FLIGHT_MAP.md) |
 | 改 Guatemala 三维地形日志 | `FEATURE_GUATEMALA_TERRAIN_LOG.md` |
 | 编辑 Egypt 2026 原文、更新 GPS 或接入花窗 | [Egypt 2026 项目说明](../content/travel/egypt-2026/README.md) |
+| 编辑日本见学记录帖、核对官方预约与地图地点 | [Japan Kengaku 资料说明](../content/travel/japan-kengaku/README.md) 与 [核对清单](../content/travel/japan-kengaku/RESEARCH.md)（复用公共游记框架及 Travel 卡片） |
 | 2024 春季手写游记数字化、路线重建与交互初版 | `PLAN_FRANCE_2024_LOG.md` |
 | 维护 Playground 的浮空日晷、花窗、站内入口及扩展 | [AtelierDuVitrail/README.md](AtelierDuVitrail/README.md) |
 | 改巡礼页（`/travel/just-because`） | `FEATURE_PILGRIMAGE.md` |

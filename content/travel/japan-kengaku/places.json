@@ -1,0 +1,2677 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-12-03",
+  "coordinateSystem": "WGS84-compatible longitude-latitude",
+  "places": [
+    {
+      "id": "jal-sky-museum",
+      "nameJa": "JAL SKY MUSEUM",
+      "sourceOutlineLabel": "JAL SKY Museum",
+      "visitStatus": "visited",
+      "selectionStatus": "listed",
+      "category": "aviation",
+      "location": {
+        "region": "東京都大田区",
+        "addressJa": "東京都大田区羽田空港3-5-1",
+        "addressSourceUrl": "https://www.jal.com/ja/kengaku/access/",
+        "coordinates": [
+          139.7889192,
+          35.5415191
+        ],
+        "coordinateOrder": "longitude-latitude",
+        "coordinateQuality": "official-linked-map",
+        "entranceVerified": false,
+        "entranceNote": "JAL M1 ビル。下车站是新整備場，不是整備場。",
+        "geocoding": {
+          "provider": "国土地理院 地理院地図住所検索",
+          "query": "東京都大田区羽田空港3-5-1",
+          "matchedLabel": "東京都大田区羽田空港三丁目５番",
+          "sourceUrl": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%A4%A7%E7%94%B0%E5%8C%BA%E7%BE%BD%E7%94%B0%E7%A9%BA%E6%B8%AF3-5-1",
+          "checkedAt": "2026-12-03"
+        },
+        "suitableForRegionalMap": true,
+        "suitableForCloseupMap": true,
+        "coordinateSourceUrl": "https://www.jal.com/ja/kengaku/access/"
+      },
+      "official": {
+        "infoUrl": "https://www.jal.com/ja/kengaku/",
+        "bookingGuideUrl": "https://www.jal.com/ja/kengaku/en/info/",
+        "reservationUrl": null,
+        "checkedAt": "2026-12-03",
+        "linkPolicy": "Prefer bookingGuideUrl in the article; use reservationUrl only for the matching program. Null means no verified stable direct booking link, not no reservation.",
+        "currentSeatAvailability": null
+      },
+      "programs": [
+        {
+          "id": "standard",
+          "name": "通常参观／体验",
+          "bookingMode": "advance-web",
+          "note": "官网选择见学方案后在线预约；保留长期预约说明页，不保存日历会话链接。",
+          "sourceUrl": "https://www.jal.com/ja/kengaku/reservations/",
+          "checkedAt": "2026-12-03",
+          "reservationUrl": null
+        }
+      ],
+      "review": {
+        "shortReview": null,
+        "overallRecommendation": "夯",
+        "visits": [
+          {
+            "date": null,
+            "season": "2025 summer",
+            "programId": "standard",
+            "reservationUsed": true,
+            "language": null,
+            "notes": "作者 Word：2025 年夏季，升级前；具体日期未提供。",
+            "source": "author",
+            "confirmedAt": "2026-12-03"
+          },
+          {
+            "date": null,
+            "season": "2026 summer",
+            "programId": "standard",
+            "reservationUsed": true,
+            "language": null,
+            "notes": "作者 Word：2026 年夏季，升级后；具体日期未提供。",
+            "source": "author",
+            "confirmedAt": "2026-12-03"
+          }
+        ],
+        "articleId": "jal-hangar-visits"
+      },
+      "researchNotes": [],
+      "visitStatusSource": "user-outline",
+      "sourceOrder": 1,
+      "sources": [
+        {
+          "role": "overview",
+          "url": "https://www.jal.com/ja/kengaku/",
+          "checkedAt": "2026-12-03"
+        },
+        {
+          "role": "program",
+          "url": "https://www.jal.com/ja/kengaku/reservations/",
+          "checkedAt": "2026-12-03"
+        },
+        {
+          "role": "address",
+          "url": "https://www.jal.com/ja/kengaku/access/",
+          "checkedAt": "2026-12-03"
+        }
+      ]
+    },
+    {
+      "id": "ana-blue-hangar",
+      "nameJa": "ANA Blue Hangar Tour",
+      "sourceOutlineLabel": "ANA Blue Hangar Tour",
+      "visitStatus": "visited",
+      "selectionStatus": "listed",
+      "category": "aviation",
+      "location": {
+        "region": "東京都大田区",
+        "addressJa": "東京都大田区羽田空港3-5-5",
+        "addressSourceUrl": "https://www.anahd.co.jp/group/tour/ana-blue-hangar/access/",
+        "coordinates": [
+          139.7935973,
+          35.53758279
+        ],
+        "coordinateOrder": "longitude-latitude",
+        "coordinateQuality": "map-provider-building",
+        "entranceVerified": false,
+        "entranceNote": "ANA コンポーネントメンテナンスビル为接待楼；地图点是楼体位置，尚未逐门核实。",
+        "geocoding": {
+          "provider": "国土地理院 地理院地図住所検索",
+          "query": "東京都大田区羽田空港3-5-5",
+          "matchedLabel": "東京都大田区羽田空港三丁目５番",
+          "sourceUrl": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%A4%A7%E7%94%B0%E5%8C%BA%E7%BE%BD%E7%94%B0%E7%A9%BA%E6%B8%AF3-5-5",
+          "checkedAt": "2026-12-03"
+        },
+        "suitableForRegionalMap": true,
+        "suitableForCloseupMap": true,
+        "coordinateSourceUrl": "https://map.yahoo.co.jp/v3/place/KkJp--pwXr2"
+      },
+      "official": {
+        "infoUrl": "https://www.anahd.co.jp/group/tour/ana-blue-hangar/",
+        "bookingGuideUrl": "https://www.anahd.co.jp/group/tour/ana-blue-hangar/reservation/",
+        "reservationUrl": "https://ana-blue-hangar-tour.resv.jp",
+        "checkedAt": "2026-12-03",
+        "linkPolicy": "Prefer bookingGuideUrl in the article; use reservationUrl only for the matching program. Null means no verified stable direct booking link, not no reservation.",
+        "currentSeatAvailability": null,
+        "reservationLinkCheck": {
+          "checkedAt": "2026-12-03",
+          "method": "read-only HTTP GET",
+          "outcome": "reachable",
+          "finalUrl": "https://ana-blue-hangar-tour.resv.jp",
+          "note": null
+        }
+      },
+      "programs": [
+        {
+          "id": "standard",
+          "name": "通常参观／体验",
+          "bookingMode": "advance-web",
+          "note": "机体整备工厂见学；与另一处 ANA Blue Base 培训设施不同。",
+          "sourceUrl": "https://www.anahd.co.jp/group/tour/ana-blue-hangar/reservation/",
+          "checkedAt": "2026-12-03",
+          "reservationUrl": "https://ana-blue-hangar-tour.resv.jp"
+        }
+      ],
+      "review": {
+        "shortReview": null,
+        "overallRecommendation": "夯",
+        "visits": [],
+        "articleId": "ana-hangar-visits",
+        "visitSummary": "作者 Word 合并叙述多次参观；次数和日期未明确，不拆成虚构到访记录。"
+      },
+      "researchNotes": [],
+      "visitStatusSource": "user-outline",
+      "sourceOrder": 2,
+      "sources": [
+        {
+          "role": "overview",
+          "url": "https://www.anahd.co.jp/group/tour/ana-blue-hangar/",
+          "checkedAt": "2026-12-03"
+        },
+        {
+          "role": "program",
+          "url": "https://www.anahd.co.jp/group/tour/ana-blue-hangar/reservation/",
+          "checkedAt": "2026-12-03"
+        },
+        {
+          "role": "address",
+          "url": "https://www.anahd.co.jp/group/tour/ana-blue-hangar/access/",
+          "checkedAt": "2026-12-03"
+        },
+        {
+          "role": "reservation-system",
+          "url": "https://ana-blue-hangar-tour.resv.jp",
+          "checkedAt": "2026-12-03"
+        }
+      ]
+    },
+    {
+      "id": "ghibli-museum",
+      "nameJa": "三鷹の森ジブリ美術館",
+      "sourceOutlineLabel": "三鹰吉卜力之森博物馆",
+      "visitStatus": "visited",
+      "selectionStatus": "listed",
+      "category": "museum",
+      "location": {
+        "region": "東京都三鷹市",
+        "addressJa": "東京都三鷹市下連雀1-1-83",
+        "addressSourceUrl": "https://www.ghibli-museum.jp/howtogo/",
+        "coordinates": [
+          139.5704317,
+          35.696238
+        ],
+        "coordinateOrder": "longitude-latitude",
+        "coordinateQuality": "official-linked-map",
+        "entranceVerified": false,
+        "entranceNote": null,
+        "geocoding": {
+          "provider": "国土地理院 地理院地図住所検索",
+          "query": "東京都三鷹市下連雀1-1-83",
+          "matchedLabel": "東京都三鷹市下連雀一丁目１番８３号",
+          "sourceUrl": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E6%9D%B1%E4%BA%AC%E9%83%BD%E4%B8%89%E9%B7%B9%E5%B8%82%E4%B8%8B%E9%80%A3%E9%9B%801-1-83",
+          "checkedAt": "2026-12-03"
+        },
+        "suitableForRegionalMap": true,
+        "suitableForCloseupMap": true,
+        "coordinateSourceUrl": "https://goo.gl/maps/KsUgyEaQ9oH2",
+        "mapLinkedFromUrl": "https://www.ghibli-museum.jp/howtogo/"
+      },
+      "official": {
+        "infoUrl": "https://www.ghibli-museum.jp/en/tickets/",
+        "bookingGuideUrl": "https://www.ghibli-museum.jp/en/tickets/",
+        "reservationUrl": "https://l-tike.com/st1/ghibli-en-2",
+        "checkedAt": "2026-12-03",
+        "linkPolicy": "文章优先贴作者指定的官方说明入口；备用预约深链仅用于对应项目，不能替换主入口。",
+        "currentSeatAvailability": null,
+        "reservationLinkCheck": {
+          "checkedAt": "2026-12-03",
+          "method": "official English guide link inspection",
+          "outcome": "officially-linked-access-unconfirmed",
+          "url": "https://l-tike.com/st1/ghibli-en-2",
+          "note": "英文美术馆官网直接链接此 Lawson English 页面；读取工具未完成终端购票页验证，文章以美术馆英文说明页为长期入口。"
+        },
+        "authorSelectedUrl": true,
+        "preferredLanguage": "en",
+        "preferredAudience": "overseas"
+      },
+      "programs": [
+        {
+          "id": "standard",
+          "name": "通常参观／体验",
+          "bookingMode": "advance-ticket",
+          "note": "面向海外读者，优先通过美术馆英文 Tickets 页面进入 Lawson Ticket English；指定日期与时段入馆。",
+          "sourceUrl": "https://www.ghibli-museum.jp/en/tickets/",
+          "checkedAt": "2026-12-03",
+          "reservationUrl": "https://l-tike.com/st1/ghibli-en-2"
+        }
+      ],
+      "review": {
+        "shortReview": null,
+        "overallRecommendation": "顶级半步夯",
+        "visits": [],
+        "articleId": "ghibli-visit"
+      },
+      "researchNotes": [
+        "作者优先英文预约入口，以避免日本国内预约渠道的日本手机号门槛；海外英文渠道的手机号要求另按该渠道页面核对，不把国内限制套到所有入口。"
+      ],
+      "visitStatusSource": "user-outline",
+      "sourceOrder": 3,
+      "sources": [
+        {
+          "role": "program",
+          "url": "https://www.ghibli-museum.jp/en/tickets/",
+          "checkedAt": "2026-12-03"
+        },
+        {
+          "role": "address",
+          "url": "https://www.ghibli-museum.jp/howtogo/",
+          "checkedAt": "2026-12-03"
+        },
+        {
+          "role": "reservation-system",
+          "url": "https://l-tike.com/st1/ghibli-en-2",
+          "checkedAt": "2026-12-03"
+        }
+      ]
+    },
+    {
+      "id": "morinaga-morium-tsurumi",
+      "nameJa": "森永エンゼルミュージアム MORIUM ＆ 鶴見工場",
+      "sourceOutlineLabel": "森永製菓-鶴見",
+      "visitStatus": "visited",
+      "selectionStatus": "listed",
+      "category": "food-factory",
+      "location": {
+        "region": "神奈川県横浜市",
+        "addressJa": "神奈川県横浜市鶴見区下末吉2-1-1",
+        "addressSourceUrl": "https://www.morinaga.co.jp/factory/tsurumi/",
+        "coordinates": [
+          139.674412,
+          35.518252
+        ],
+        "coordinateOrder": "longitude-latitude",
+        "coordinateQuality": "official-linked-map",
+        "entranceVerified": false,
+        "entranceNote": "参观者专用入口位于面对工厂正门的右手边，按 MORIUM 指示进入。",
+        "geocoding": {
+          "provider": "国土地理院 地理院地図住所検索",
+          "query": "神奈川県横浜市鶴見区下末吉2-1-1",
+          "matchedLabel": "神奈川県横浜市鶴見区下末吉二丁目１番",
+          "sourceUrl": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E7%A5%9E%E5%A5%88%E5%B7%9D%E7%9C%8C%E6%A8%AA%E6%B5%9C%E5%B8%82%E9%B6%B4%E8%A6%8B%E5%8C%BA%E4%B8%8B%E6%9C%AB%E5%90%892-1-1",
+          "checkedAt": "2026-12-03"
+        },
+        "suitableForRegionalMap": true,
+        "suitableForCloseupMap": true,
+        "coordinateSourceUrl": "https://goo.gl/maps/epqBSdJ8XUN6xiJW8"
+      },
+      "official": {
+        "infoUrl": "https://www.morinaga.co.jp/factory/tsurumi/",
+        "bookingGuideUrl": "https://www.morinaga.co.jp/factory/tsurumi/indiv.html",
+        "reservationUrl": "https://morinaga.resv.jp/direct_calendar.php?direct_id=16",
+        "checkedAt": "2026-12-03",
+        "linkPolicy": "Prefer bookingGuideUrl in the article; use reservationUrl only for the matching program. Null means no verified stable direct booking link, not no reservation.",
+        "currentSeatAvailability": null,
+        "reservationLinkCheck": {
+          "checkedAt": "2026-12-03",
+          "method": "read-only HTTP GET",
+          "outcome": "reachable",
+          "finalUrl": "https://morinaga.resv.jp/reserve/calendar.php?direct_id=16",
+          "note": null
+        }
+      },
+      "programs": [
+        {
+          "id": "standard",
+          "name": "通常参观／体验",
+          "bookingMode": "advance-web",
+          "note": "MORIUM 展示与制造线联合导览；一般见学约 80 分钟，免费，小学生及以上。",
+          "sourceUrl": "https://www.morinaga.co.jp/factory/tsurumi/indiv.html",
+          "checkedAt": "2026-12-03",
+          "reservationUrl": "https://morinaga.resv.jp/direct_calendar.php?direct_id=16"
+        }
+      ],
+      "review": {
+        "shortReview": null,
+        "overallRecommendation": "NPC",
+        "visits": [],
+        "articleId": "morinaga-visit"
+      },
+      "researchNotes": [],
+      "visitStatusSource": "user-outline",
+      "sourceOrder": 4,
+      "sources": [
+        {
+          "role": "address",
+          "url": "https://www.morinaga.co.jp/factory/tsurumi/",
+          "checkedAt": "2026-12-03"
+        },
+        {
+          "role": "program",
+          "url": "https://www.morinaga.co.jp/factory/tsurumi/indiv.html",
+          "checkedAt": "2026-12-03"
+        },
+        {
+          "role": "reservation-system",
+          "url": "https://morinaga.resv.jp/direct_calendar.php?direct_id=16",
+          "checkedAt": "2026-12-03"
+        }
+      ]
+    },
+    {
+      "id": "nissan-yokohama",
+      "nameJa": "日産自動車 横浜工場／エンジンミュージアム",
+      "sourceOutlineLabel": "日产横滨engine",
+      "visitStatus": "visited",
+      "selectionStatus": "listed",
+      "category": "manufacturing",
+      "location": {
+        "region": "神奈川県横浜市",
+        "addressJa": "神奈川県横浜市神奈川区宝町2",
+        "addressSourceUrl": "https://www2.nissan-global.com/JP/PLANT/TOUR/VISIT/YOKOHAMA/",
+        "coordinates": [
+          139.6622914,
+          35.4818216
+        ],
+        "coordinateOrder": "longitude-latitude",
+        "coordinateQuality": "osm-facility-poi",
+        "entranceVerified": false,
+        "entranceNote": null,
+        "geocoding": {
+          "provider": "国土地理院 地理院地図住所検索",
+          "query": "神奈川県横浜市神奈川区宝町2",
+          "matchedLabel": "神奈川県横浜市神奈川区宝町",
+          "sourceUrl": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E7%A5%9E%E5%A5%88%E5%B7%9D%E7%9C%8C%E6%A8%AA%E6%B5%9C%E5%B8%82%E7%A5%9E%E5%A5%88%E5%B7%9D%E5%8C%BA%E5%AE%9D%E7%94%BA2",
+          "checkedAt": "2026-12-03"
+        },
+        "suitableForRegionalMap": true,
+        "suitableForCloseupMap": true,
+        "coordinateSourceUrl": "https://www.openstreetmap.org/node/8567584689",
+        "coordinateAttribution": "© OpenStreetMap contributors, ODbL 1.0; https://www.openstreetmap.org/copyright"
+      },
+      "official": {
+        "infoUrl": "https://www.nissan-global.com/JP/PLANT/YOKOHAMA/",
+        "bookingGuideUrl": "https://www2.nissan-global.com/JP/PLANT/TOUR/VISIT/YOKOHAMA/",
+        "reservationUrl": null,
+        "checkedAt": "2026-12-03",
+        "linkPolicy": "Prefer bookingGuideUrl in the article; use reservationUrl only for the matching program. Null means no verified stable direct booking link, not no reservation.",
+        "currentSeatAvailability": null
+      },
+      "programs": [
+        {
+          "id": "museum",
+          "name": "エンジンミュージアム／ゲストホール",
+          "bookingMode": "walk-in",
+          "note": "自由参观展示，与制造线导览分开。",
+          "sourceUrl": "https://www.nissan-global.com/JP/PLANT/YOKOHAMA/",
+          "reservationUrl": null,
+          "checkedAt": "2026-12-03"
+        },
+        {
+          "id": "factory-tour",
+          "name": "横浜工場見学",
+          "bookingMode": "advance",
+          "note": "制造线现场见学需提前申请，预约制度以当期官方通知为准。",
+          "sourceUrl": "https://www2.nissan-global.com/JP/PLANT/TOUR/VISIT/YOKOHAMA/",
+          "reservationUrl": null,
+          "checkedAt": "2026-12-03"
+        }
+      ],
+      "review": {
+        "shortReview": null,
+        "overallRecommendation": "顶级",
+        "visits": [
+          {
+            "date": null,
+            "programId": "factory-tour",
+            "reservationUsed": true,
+            "language": null,
+            "notes": "作者预约参加了横滨工厂制造线现场见学。",
+            "source": "author",
+            "confirmedAt": "2026-12-03"
+          }
+        ],
+        "articleId": "nissan-visit"
+      },
+      "researchNotes": [],
+      "visitStatusSource": "user-outline",
+      "sourceOrder": 5,
+      "sources": [
+        {
+          "role": "program",
+          "url": "https://www.nissan-global.com/JP/PLANT/YOKOHAMA/",
+          "checkedAt": "2026-12-03"
+        },
+        {
+          "role": "program",
+          "url": "https://www2.nissan-global.com/JP/PLANT/TOUR/VISIT/YOKOHAMA/",
+          "checkedAt": "2026-12-03"
+        }
+      ],
+      "articleProgramId": "factory-tour"
+    },
+    {
+      "id": "ichigaya-memorial",
+      "nameJa": "防衛省 市ヶ谷台ツアー／市ヶ谷記念館",
+      "sourceOutlineLabel": "市ヶ谷き記念館",
+      "visitStatus": "visited",
+      "selectionStatus": "listed",
+      "category": "civic",
+      "location": {
+        "region": "東京都新宿区",
+        "addressJa": "東京都新宿区市谷本村町5-1",
+        "addressSourceUrl": "https://www.mod.go.jp/j/profile/mod_sdf/access.html",
+        "coordinates": [
+          139.729782,
+          35.692505
+        ],
+        "coordinateOrder": "longitude-latitude",
+        "coordinateQuality": "address-reference",
+        "entranceVerified": false,
+        "entranceNote": "官方说明在防卫省正门前受付；当前坐标为厂区地址参考，尚未核实到正门精确坐标。",
+        "geocoding": {
+          "provider": "国土地理院 地理院地図住所検索",
+          "query": "東京都新宿区市谷本村町5-1",
+          "matchedLabel": "東京都新宿区市谷本村町５番",
+          "sourceUrl": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%96%B0%E5%AE%BF%E5%8C%BA%E5%B8%82%E8%B0%B7%E6%9C%AC%E6%9D%91%E7%94%BA5-1",
+          "checkedAt": "2026-12-03"
+        },
+        "suitableForRegionalMap": true,
+        "suitableForCloseupMap": false,
+        "coordinateSourceUrl": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%96%B0%E5%AE%BF%E5%8C%BA%E5%B8%82%E8%B0%B7%E6%9C%AC%E6%9D%91%E7%94%BA5-1"
+      },
+      "official": {
+        "infoUrl": "https://www.mod.go.jp/en/access/index.html",
+        "bookingGuideUrl": "https://www.mod.go.jp/en/access/index.html",
+        "reservationUrl": "https://www.mod.go.jp/j/form/press/form_ichigaya_tour_en.html",
+        "checkedAt": "2026-12-03",
+        "linkPolicy": "文章优先贴作者指定的官方说明入口；备用预约深链仅用于对应项目，不能替换主入口。",
+        "currentSeatAvailability": null,
+        "authorSelectedUrl": true,
+        "reservationLinkCheck": null,
+        "preferredLanguage": "en",
+        "preferredAudience": "overseas",
+        "notices": [
+          {
+            "id": "memorial-renovation-2026",
+            "text": "市ヶ谷記念館 2026-12-01 至 2027-02-28 整修；期间一般上午见学取消，下午路线不含纪念馆。与作者过去的到访经历分开。",
+            "validFrom": "2026-12-01",
+            "validThrough": "2027-02-28",
+            "sourceUrl": "https://www.mod.go.jp/j/press/ichigaya/index.html",
+            "checkedAt": "2026-12-03"
+          }
+        ]
+      },
+      "programs": [
+        {
+          "id": "standard",
+          "name": "市ヶ谷台ツアー",
+          "bookingMode": "advance-form-and-confirmation",
+          "note": "从英文 Access Map 页面进入 Reservation 英文申请表，提交希望日期等资料；提交询问不等于预约完成，须等待邮件确认并按要求交名簿。导览基本使用日语。",
+          "sourceUrl": "https://www.mod.go.jp/en/access/index.html",
+          "reservationUrl": "https://www.mod.go.jp/j/form/press/form_ichigaya_tour_en.html",
+          "checkedAt": "2026-12-03"
+        }
+      ],
+      "review": {
+        "shortReview": null,
+        "overallRecommendation": "历史迷：顶级／普通游客：NPC",
+        "visits": [],
+        "articleId": "ichigaya-visit"
+      },
+      "researchNotes": [],
+      "visitStatusSource": "user-outline",
+      "sourceOrder": 6,
+      "sources": [
+        {
+          "role": "program",
+          "url": "https://www.mod.go.jp/en/access/index.html",
+          "checkedAt": "2026-12-03"
+        },
+        {
+          "role": "address",
+          "url": "https://www.mod.go.jp/j/profile/mod_sdf/access.html",
+          "checkedAt": "2026-12-03"
+        },
+        {
+          "role": "reservation-system",
+          "url": "https://www.mod.go.jp/j/form/press/form_ichigaya_tour_en.html",
+          "checkedAt": "2026-12-03"
+        },
+        {
+          "role": "current-notice",
+          "url": "https://www.mod.go.jp/j/press/ichigaya/index.html",
+          "checkedAt": "2026-12-03"
+        }
+      ]
+    },
+    {
+      "id": "bank-of-japan",
+      "nameJa": "日本銀行 本店",
+      "sourceOutlineLabel": "日本银行",
+      "visitStatus": "visited",
+      "selectionStatus": "listed",
+      "category": "finance",
+      "location": {
+        "region": "東京都中央区",
+        "addressJa": "東京都中央区日本橋本石町2-1-1",
+        "addressSourceUrl": "https://www.boj.or.jp/about/services/kengaku.htm",
+        "coordinates": [
+          139.771301,
+          35.685619
+        ],
+        "coordinateOrder": "longitude-latitude",
+        "coordinateQuality": "address-reference",
+        "entranceVerified": false,
+        "entranceNote": "官方指定本店西门为参观者入口；当前坐标为本店地址点，不是西门精确坐标。",
+        "geocoding": {
+          "provider": "国土地理院 地理院地図住所検索",
+          "query": "東京都中央区日本橋本石町2-1-1",
+          "matchedLabel": "東京都中央区日本橋本石町二丁目１番１号",
+          "sourceUrl": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E6%9D%B1%E4%BA%AC%E9%83%BD%E4%B8%AD%E5%A4%AE%E5%8C%BA%E6%97%A5%E6%9C%AC%E6%A9%8B%E6%9C%AC%E7%9F%B3%E7%94%BA2-1-1",
+          "checkedAt": "2026-12-03"
+        },
+        "suitableForRegionalMap": true,
+        "suitableForCloseupMap": false,
+        "coordinateSourceUrl": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E6%9D%B1%E4%BA%AC%E9%83%BD%E4%B8%AD%E5%A4%AE%E5%8C%BA%E6%97%A5%E6%9C%AC%E6%A9%8B%E6%9C%AC%E7%9F%B3%E7%94%BA2-1-1"
+      },
+      "official": {
+        "infoUrl": "https://www.boj.or.jp/about/services/kengaku.htm",
+        "bookingGuideUrl": "https://www.boj.or.jp/about/services/kengaku.htm",
+        "reservationUrl": "https://bojtour.rsvsys.jp/",
+        "checkedAt": "2026-12-03",
+        "linkPolicy": "Prefer bookingGuideUrl in the article; use reservationUrl only for the matching program. Null means no verified stable direct booking link, not no reservation.",
+        "currentSeatAvailability": null,
+        "reservationLinkCheck": {
+          "checkedAt": "2026-12-03",
+          "method": "read-only HTTP GET",
+          "outcome": "reachable",
+          "finalUrl": "https://bojtour.rsvsys.jp/",
+          "note": null
+        }
+      },
+      "programs": [
+        {
+          "id": "standard",
+          "name": "通常参观／体验",
+          "bookingMode": "advance-web",
+          "note": "本店导览约 60 分钟，免费；参观者从本店西门进入，不是货币博物馆。",
+          "sourceUrl": "https://www.boj.or.jp/about/services/kengaku.htm",
+          "checkedAt": "2026-12-03",
+          "reservationUrl": "https://bojtour.rsvsys.jp/"
+        }
+      ],
+      "review": {
+        "shortReview": null,
+        "overallRecommendation": "半步顶级",
+        "visits": [],
+        "articleId": "boj-visit"
+      },
+      "researchNotes": [],
+      "visitStatusSource": "user-outline",
+      "sourceOrder": 7,
+      "sources": [
+        {
+          "role": "program",
+          "url": "https://www.boj.or.jp/about/services/kengaku.htm",
+          "checkedAt": "2026-12-03"
+        },
+        {
+          "role": "reservation-system",
+          "url": "https://bojtour.rsvsys.jp/",
+          "checkedAt": "2026-12-03"
+        }
+      ]
+    },
+    {
+      "id": "ozu-washi",
+      "nameJa": "小津和紙 手漉き和紙体験工房",
+      "sourceOutlineLabel": "小津和纸",
+      "visitStatus": "visited",
+      "selectionStatus": "listed",
+      "category": "craft",
+      "location": {
+        "region": "東京都中央区",
+        "addressJa": "東京都中央区日本橋本町3-6-2",
+        "addressSourceUrl": "https://www.chuo-kanko.or.jp/pages/company_details/133224",
+        "coordinates": [
+          139.776245,
+          35.688778
+        ],
+        "coordinateOrder": "longitude-latitude",
+        "coordinateQuality": "address-reference",
+        "entranceVerified": false,
+        "entranceNote": null,
+        "geocoding": {
+          "provider": "国土地理院 地理院地図住所検索",
+          "query": "東京都中央区日本橋本町3-6-2",
+          "matchedLabel": "東京都中央区日本橋本町三丁目６番２号",
+          "sourceUrl": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E6%9D%B1%E4%BA%AC%E9%83%BD%E4%B8%AD%E5%A4%AE%E5%8C%BA%E6%97%A5%E6%9C%AC%E6%A9%8B%E6%9C%AC%E7%94%BA3-6-2",
+          "checkedAt": "2026-12-03"
+        },
+        "suitableForRegionalMap": true,
+        "suitableForCloseupMap": false,
+        "coordinateSourceUrl": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E6%9D%B1%E4%BA%AC%E9%83%BD%E4%B8%AD%E5%A4%AE%E5%8C%BA%E6%97%A5%E6%9C%AC%E6%A9%8B%E6%9C%AC%E7%94%BA3-6-2"
+      },
+      "official": {
+        "infoUrl": "https://www.ozuwashi.net/workshop.html",
+        "bookingGuideUrl": "https://www.ozuwashi.net/workshop.html",
+        "reservationUrl": null,
+        "checkedAt": "2026-12-03",
+        "linkPolicy": "文章优先贴作者指定的官方说明入口；备用预约深链仅用于对应项目，不能替换主入口。",
+        "currentSeatAvailability": null,
+        "authorSelectedUrl": true,
+        "reservationLinkCheck": null,
+        "notices": [
+          {
+            "id": "booking-form-maintenance",
+            "text": "在线预约表暂不可用，维护期间通过邮件申请。",
+            "sourceUrl": "https://www.ozuwashi.net/workshop.html",
+            "instructionsUrl": "https://www.ozuwashi.net/contact/index.php",
+            "checkedAt": "2026-12-03"
+          }
+        ]
+      },
+      "programs": [
+        {
+          "id": "papermaking",
+          "name": "手漉き和紙体験",
+          "bookingMode": "advance-email-during-maintenance",
+          "note": "官网当前公告在线预约表维护，改按临时联系窗口的说明邮件申请；空位可当日受付。文章使用作者指定的 workshop 页面。",
+          "sourceUrl": "https://www.ozuwashi.net/workshop.html",
+          "reservationUrl": null,
+          "reservationInstructionsUrl": "https://www.ozuwashi.net/contact/index.php",
+          "checkedAt": "2026-12-03"
+        }
+      ],
+      "review": {
+        "shortReview": null,
+        "overallRecommendation": null,
+        "visits": [],
+        "articleId": "ozu-visit"
+      },
+      "researchNotes": [],
+      "visitStatusSource": "user-outline",
+      "sourceOrder": 8,
+      "sources": [
+        {
+          "role": "current-notice",
+          "url": "https://www.ozuwashi.net/workshop.html",
+          "checkedAt": "2026-12-03"
+        },
+        {
+          "role": "address",
+          "url": "https://www.chuo-kanko.or.jp/pages/company_details/133224",
+          "checkedAt": "2026-12-03"
+        },
+        {
+          "role": "booking-instructions",
+          "url": "https://www.ozuwashi.net/contact/index.php",
+          "checkedAt": "2026-12-03"
+        }
+      ],
+      "accessNotes": [
+        {
+          "text": "需要挂日本 VPN 访问。",
+          "source": "author",
+          "confirmedAt": "2026-12-03"
+        }
+      ]
+    },
+    {
+      "id": "tokyo-stock-exchange",
+      "nameJa": "東京証券取引所 東証Arrows",
+      "sourceOutlineLabel": "东京证交所",
+      "visitStatus": "visited",
+      "selectionStatus": "listed",
+      "category": "finance",
+      "location": {
+        "region": "東京都中央区",
+        "addressJa": "東京都中央区日本橋兜町2-1",
+        "addressSourceUrl": "https://www.jpx.co.jp/corporate/about-jpx/access/index.html",
+        "coordinates": [
+          139.77861,
+          35.683239
+        ],
+        "coordinateOrder": "longitude-latitude",
+        "coordinateQuality": "address-reference",
+        "entranceVerified": false,
+        "entranceNote": null,
+        "geocoding": {
+          "provider": "国土地理院 地理院地図住所検索",
+          "query": "東京都中央区日本橋兜町2-1",
+          "matchedLabel": "東京都中央区日本橋兜町２番１号",
+          "sourceUrl": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E6%9D%B1%E4%BA%AC%E9%83%BD%E4%B8%AD%E5%A4%AE%E5%8C%BA%E6%97%A5%E6%9C%AC%E6%A9%8B%E5%85%9C%E7%94%BA2-1",
+          "checkedAt": "2026-12-03"
+        },
+        "suitableForRegionalMap": true,
+        "suitableForCloseupMap": false,
+        "coordinateSourceUrl": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E6%9D%B1%E4%BA%AC%E9%83%BD%E4%B8%AD%E5%A4%AE%E5%8C%BA%E6%97%A5%E6%9C%AC%E6%A9%8B%E5%85%9C%E7%94%BA2-1"
+      },
+      "official": {
+        "infoUrl": "https://www.jpx.co.jp/corporate/learning/tour/arrows/01.html",
+        "bookingGuideUrl": "https://www.jpx.co.jp/corporate/learning/tour/arrows/01.html",
+        "reservationUrl": "https://visit.jpx.co.jp/tosho/registration",
+        "checkedAt": "2026-12-03",
+        "linkPolicy": "Prefer bookingGuideUrl in the article; use reservationUrl only for the matching program. Null means no verified stable direct booking link, not no reservation.",
+        "currentSeatAvailability": null,
+        "reservationLinkCheck": {
+          "checkedAt": "2026-12-03",
+          "method": "read-only HTTP GET",
+          "outcome": "reachable",
+          "finalUrl": "https://visit.jpx.co.jp/registration",
+          "note": null
+        }
+      },
+      "programs": [
+        {
+          "id": "self-guided",
+          "name": "自由見学",
+          "bookingMode": "walk-in",
+          "note": "1–9 人普通自由参观无需预约。",
+          "sourceUrl": "https://www.jpx.co.jp/corporate/learning/tour/arrows/01.html",
+          "reservationUrl": null,
+          "checkedAt": "2026-12-03"
+        },
+        {
+          "id": "guided",
+          "name": "案内付き見学",
+          "bookingMode": "advance-web",
+          "note": "预约导览参观；与自由参观、模拟投资体验分开。",
+          "sourceUrl": "https://www.jpx.co.jp/corporate/learning/tour/arrows/01.html",
+          "reservationUrl": "https://visit.jpx.co.jp/tosho/registration",
+          "checkedAt": "2026-12-03"
+        },
+        {
+          "id": "investment-experience",
+          "name": "投資体験",
+          "bookingMode": "advance-web",
+          "note": "另一个需按项目预约的模拟投资体验，不归入作者已确认的导览经历。",
+          "sourceUrl": "https://www.jpx.co.jp/corporate/learning/tour/arrows/01.html",
+          "reservationUrl": "https://visit.jpx.co.jp/tosho/registration",
+          "checkedAt": "2026-12-03"
+        }
+      ],
+      "review": {
+        "shortReview": null,
+        "overallRecommendation": null,
+        "visits": [
+          {
+            "date": null,
+            "programId": "guided",
+            "reservationUsed": true,
+            "language": "ja",
+            "notes": "作者预约参加了导览；未声明参加模拟投资体验。",
+            "source": "author",
+            "confirmedAt": "2026-12-03"
+          }
+        ],
+        "articleId": "tse-visit"
+      },
+      "researchNotes": [],
+      "visitStatusSource": "user-outline",
+      "sourceOrder": 9,
+      "sources": [
+        {
+          "role": "program",
+          "url": "https://www.jpx.co.jp/corporate/learning/tour/arrows/01.html",
+          "checkedAt": "2026-12-03"
+        },
+        {
+          "role": "address",
+          "url": "https://www.jpx.co.jp/corporate/about-jpx/access/index.html",
+          "checkedAt": "2026-12-03"
+        },
+        {
+          "role": "reservation-system",
+          "url": "https://visit.jpx.co.jp/tosho/registration",
+          "checkedAt": "2026-12-03"
+        }
+      ],
+      "articleProgramId": "guided"
+    },
+    {
+      "id": "house-of-representatives",
+      "nameJa": "衆議院 国会参観",
+      "sourceOutlineLabel": "日本众议院",
+      "visitStatus": "visited",
+      "selectionStatus": "listed",
+      "category": "civic",
+      "location": {
+        "region": "東京都千代田区",
+        "addressJa": "東京都千代田区永田町1-7-1",
+        "addressSourceUrl": "https://www.shugiin.go.jp/internet/itdb_annai.nsf/html/statics/saiyo/access.html",
+        "coordinates": [
+          139.744385,
+          35.677414
+        ],
+        "coordinateOrder": "longitude-latitude",
+        "coordinateQuality": "address-reference",
+        "entranceVerified": false,
+        "entranceNote": "按英文导览确认邮件中的集合地点、时间和护照要求入场；不套用普通日语参观的工作日／周末入口规则。",
+        "geocoding": {
+          "provider": "国土地理院 地理院地図住所検索",
+          "query": "東京都千代田区永田町1-7-1",
+          "matchedLabel": "東京都千代田区永田町一丁目７番",
+          "sourceUrl": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E6%B0%B8%E7%94%B0%E7%94%BA1-7-1",
+          "checkedAt": "2026-12-03"
+        },
+        "suitableForRegionalMap": true,
+        "suitableForCloseupMap": false,
+        "coordinateSourceUrl": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E6%B0%B8%E7%94%B0%E7%94%BA1-7-1"
+      },
+      "official": {
+        "infoUrl": "https://www.shugiin.go.jp/internet/itdb_english.nsf/html/statics/guide/tours.htm",
+        "bookingGuideUrl": "https://www.shugiin.go.jp/internet/itdb_english.nsf/html/statics/guide/tours.htm",
+        "reservationUrl": null,
+        "checkedAt": "2026-12-03",
+        "linkPolicy": "文章优先贴作者指定的官方说明入口；备用预约深链仅用于对应项目，不能替换主入口。",
+        "currentSeatAvailability": null,
+        "authorSelectedUrl": true,
+        "reservationLinkCheck": null,
+        "preferredLanguage": "en",
+        "preferredAudience": "overseas",
+        "reservationEmail": "diettour@shugiinjk.go.jp"
+      },
+      "programs": [
+        {
+          "id": "japanese",
+          "name": "通常参観（日语）",
+          "bookingMode": "by-group-size",
+          "note": "9 人以内无需事前预约；10 人以上申请。",
+          "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_annai.nsf/html/statics/tetuzuki/sankan.htm",
+          "reservationUrl": null,
+          "checkedAt": "2026-12-03"
+        },
+        {
+          "id": "english",
+          "name": "英語による国会参観",
+          "bookingMode": "advance-email",
+          "note": "英文导览须邮件预约，按日本时间至少提前 24 小时；官网列出申请资料，获确认后携带登记表与护照。",
+          "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_english.nsf/html/statics/guide/tours.htm",
+          "reservationUrl": null,
+          "checkedAt": "2026-12-03",
+          "reservationEmail": "diettour@shugiinjk.go.jp"
+        }
+      ],
+      "review": {
+        "shortReview": null,
+        "overallRecommendation": "NPC",
+        "visits": [
+          {
+            "date": null,
+            "programId": "english",
+            "reservationUsed": true,
+            "language": "en",
+            "notes": "作者参加的是提前预约的英文导览。",
+            "source": "author",
+            "confirmedAt": "2026-12-03"
+          }
+        ],
+        "articleId": "diet-visit"
+      },
+      "researchNotes": [],
+      "visitStatusSource": "user-outline",
+      "sourceOrder": 10,
+      "sources": [
+        {
+          "role": "program",
+          "url": "https://www.shugiin.go.jp/internet/itdb_english.nsf/html/statics/guide/tours.htm",
+          "checkedAt": "2026-12-03"
+        },
+        {
+          "role": "address",
+          "url": "https://www.shugiin.go.jp/internet/itdb_annai.nsf/html/statics/saiyo/access.html",
+          "checkedAt": "2026-12-03"
+        },
+        {
+          "role": "program",
+          "url": "https://www.shugiin.go.jp/internet/itdb_annai.nsf/html/statics/tetuzuki/sankan.htm",
+          "checkedAt": "2026-12-03"
+        }
+      ],
+      "articleProgramId": "english"
+    },
+    {
+      "id": "akasaka-palace",
+      "nameJa": "迎賓館赤坂離宮",
+      "sourceOutlineLabel": "迎宾馆赤坂离宫",
+      "visitStatus": "visited",
+      "selectionStatus": "listed",
+      "category": "architecture",
+      "location": {
+        "region": "東京都港区",
+        "addressJa": "東京都港区元赤坂2-1-1",
+        "addressSourceUrl": "https://www.geihinkan.go.jp/akasaka/visit/",
+        "coordinates": [
+          139.7275,
+          35.6812
+        ],
+        "coordinateOrder": "longitude-latitude",
+        "coordinateQuality": "official-structured-location",
+        "entranceVerified": false,
+        "entranceNote": "场馆坐标取自官网结构化位置；实际参观者入口与正门不同，按官网交通图行走。",
+        "geocoding": {
+          "provider": "国土地理院 地理院地図住所検索",
+          "query": "東京都港区元赤坂2-1-1",
+          "matchedLabel": "東京都港区元赤坂二丁目１番",
+          "sourceUrl": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B8%AF%E5%8C%BA%E5%85%83%E8%B5%A4%E5%9D%822-1-1",
+          "checkedAt": "2026-12-03"
+        },
+        "suitableForRegionalMap": true,
+        "suitableForCloseupMap": true,
+        "coordinateSourceUrl": "https://www.geihinkan.go.jp/akasaka/access/"
+      },
+      "official": {
+        "infoUrl": "https://www.geihinkan.go.jp/akasaka/visit/",
+        "bookingGuideUrl": "https://www.geihinkan.go.jp/akasaka/visit/visit_area2/",
+        "reservationUrl": "https://form.geihinkan.go.jp/entry/P01?lang=ja&place=akasaka",
+        "checkedAt": "2026-12-03",
+        "linkPolicy": "Prefer bookingGuideUrl in the article; use reservationUrl only for the matching program. Null means no verified stable direct booking link, not no reservation.",
+        "currentSeatAvailability": null,
+        "reservationLinkCheck": {
+          "checkedAt": "2026-12-03",
+          "method": "read-only HTTP GET",
+          "outcome": "reachable",
+          "finalUrl": "https://form.geihinkan.go.jp/entry/P01?lang=ja&place=akasaka",
+          "note": null
+        }
+      },
+      "programs": [
+        {
+          "id": "main-and-gardens",
+          "name": "本館・庭園",
+          "bookingMode": "walk-in",
+          "note": "通常无需事先申请；须先确认公开日历。",
+          "sourceUrl": "https://www.geihinkan.go.jp/akasaka/visit/visit_area1/",
+          "reservationUrl": null,
+          "checkedAt": "2026-12-03"
+        },
+        {
+          "id": "full-course",
+          "name": "和風別館・本館・庭園",
+          "bookingMode": "advance-web",
+          "note": "完整版参观包含和风别馆、本馆与庭园；导览仅包含和风别馆，本馆与庭园自行参观。",
+          "components": [
+            "japanese-annex",
+            "main-building",
+            "gardens"
+          ],
+          "guidedComponents": [
+            "japanese-annex"
+          ],
+          "sourceUrl": "https://www.geihinkan.go.jp/akasaka/visit/visit_area2/",
+          "reservationUrl": "https://form.geihinkan.go.jp/entry/P01?lang=ja&place=akasaka",
+          "checkedAt": "2026-12-03"
+        }
+      ],
+      "review": {
+        "shortReview": null,
+        "overallRecommendation": "人上人",
+        "visits": [
+          {
+            "date": null,
+            "programId": "full-course",
+            "reservationUsed": true,
+            "language": null,
+            "notes": "作者预约了和風別館・本館・庭園完整版；只有和风别馆部分带导览。",
+            "source": "author",
+            "confirmedAt": "2026-12-03",
+            "guidedComponents": [
+              "japanese-annex"
+            ]
+          }
+        ],
+        "articleId": "state-guest-houses"
+      },
+      "researchNotes": [],
+      "visitStatusSource": "user-outline",
+      "sourceOrder": 11,
+      "sources": [
+        {
+          "role": "address",
+          "url": "https://www.geihinkan.go.jp/akasaka/visit/",
+          "checkedAt": "2026-12-03"
+        },
+        {
+          "role": "program",
+          "url": "https://www.geihinkan.go.jp/akasaka/visit/visit_area2/",
+          "checkedAt": "2026-12-03"
+        },
+        {
+          "role": "program",
+          "url": "https://www.geihinkan.go.jp/akasaka/visit/visit_area1/",
+          "checkedAt": "2026-12-03"
+        },
+        {
+          "role": "reservation-system",
+          "url": "https://form.geihinkan.go.jp/entry/P01?lang=ja&place=akasaka",
+          "checkedAt": "2026-12-03"
+        }
+      ],
+      "articleProgramId": "full-course"
+    },
+    {
+      "id": "kyoto-state-guest-house",
+      "nameJa": "京都迎賓館",
+      "sourceOutlineLabel": "京都迎宾馆",
+      "visitStatus": "visited",
+      "selectionStatus": "listed",
+      "category": "architecture",
+      "location": {
+        "region": "京都府京都市",
+        "addressJa": "京都府京都市上京区京都御苑23",
+        "addressSourceUrl": "https://www.geihinkan.go.jp/kyoto/visit/",
+        "coordinates": [
+          135.7656189,
+          35.0252839
+        ],
+        "coordinateOrder": "longitude-latitude",
+        "coordinateQuality": "osm-facility-poi",
+        "entranceVerified": false,
+        "entranceNote": "建筑 POI 已核对；当日受付地点／集合安排见京都迎宾馆官网。",
+        "geocoding": {
+          "provider": "国土地理院 地理院地図住所検索",
+          "query": "京都府京都市上京区京都御苑23",
+          "matchedLabel": "京都府京都市上京区京都御苑",
+          "sourceUrl": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%8A%E4%BA%AC%E5%8C%BA%E4%BA%AC%E9%83%BD%E5%BE%A1%E8%8B%9123",
+          "checkedAt": "2026-12-03"
+        },
+        "suitableForRegionalMap": true,
+        "suitableForCloseupMap": true,
+        "coordinateSourceUrl": "https://www.openstreetmap.org/way/580521956",
+        "coordinateAttribution": "© OpenStreetMap contributors, ODbL 1.0; https://www.openstreetmap.org/copyright"
+      },
+      "official": {
+        "infoUrl": "https://www.geihinkan.go.jp/kyoto/visit/",
+        "bookingGuideUrl": "https://www.geihinkan.go.jp/kyoto/visit/guided_tours/",
+        "reservationUrl": "https://form.geihinkan.go.jp/entry/P01?lang=ja&place=kyoto",
+        "checkedAt": "2026-12-03",
+        "linkPolicy": "Prefer bookingGuideUrl in the article; use reservationUrl only for the matching program. Null means no verified stable direct booking link, not no reservation.",
+        "currentSeatAvailability": null,
+        "reservationLinkCheck": {
+          "checkedAt": "2026-12-03",
+          "method": "read-only HTTP GET",
+          "outcome": "reachable",
+          "finalUrl": "https://form.geihinkan.go.jp/entry/P01?lang=ja&place=kyoto",
+          "note": null
+        }
+      },
+      "programs": [
+        {
+          "id": "standard",
+          "name": "通常参观／体验",
+          "bookingMode": "advance-or-same-day",
+          "note": "导览可提前预约，也有当日整理券；可能因接待国宾调整公开安排。不是京都御所。",
+          "sourceUrl": "https://www.geihinkan.go.jp/kyoto/visit/guided_tours/",
+          "checkedAt": "2026-12-03",
+          "reservationUrl": "https://form.geihinkan.go.jp/entry/P01?lang=ja&place=kyoto"
+        }
+      ],
+      "review": {
+        "shortReview": null,
+        "overallRecommendation": "人上人",
+        "visits": [],
+        "articleId": "kyoto-guest-house-visit"
+      },
+      "researchNotes": [],
+      "visitStatusSource": "user-outline",
+      "sourceOrder": 12,
+      "sources": [
+        {
+          "role": "address",
+          "url": "https://www.geihinkan.go.jp/kyoto/visit/",
+          "checkedAt": "2026-12-03"
+        },
+        {
+          "role": "program",
+          "url": "https://www.geihinkan.go.jp/kyoto/visit/guided_tours/",
+          "checkedAt": "2026-12-03"
+        },
+        {
+          "role": "reservation-system",
+          "url": "https://form.geihinkan.go.jp/entry/P01?lang=ja&place=kyoto",
+          "checkedAt": "2026-12-03"
+        }
+      ]
+    },
+    {
+      "id": "kirin-shonan",
+      "nameJa": "キリンビバレッジ 湘南工場",
+      "sourceOutlineLabel": "麒麟-午后红茶湘南工厂",
+      "visitStatus": "wishlist",
+      "selectionStatus": "listed",
+      "category": "food-factory",
+      "location": {
+        "region": "神奈川県寒川町",
+        "addressJa": "神奈川県高座郡寒川町倉見1620",
+        "addressSourceUrl": "https://www.kirin.co.jp/experience/factory/shonan/",
+        "coordinates": [
+          139.387756,
+          35.394234
+        ],
+        "coordinateOrder": "longitude-latitude",
+        "coordinateQuality": "address-reference",
+        "entranceVerified": false,
+        "entranceNote": null,
+        "geocoding": {
+          "provider": "国土地理院 地理院地図住所検索",
+          "query": "神奈川県高座郡寒川町倉見1620",
+          "matchedLabel": "神奈川県寒川町倉見１６２０番地",
+          "sourceUrl": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E7%A5%9E%E5%A5%88%E5%B7%9D%E7%9C%8C%E9%AB%98%E5%BA%A7%E9%83%A1%E5%AF%92%E5%B7%9D%E7%94%BA%E5%80%89%E8%A6%8B1620",
+          "checkedAt": "2026-12-03"
+        },
+        "suitableForRegionalMap": true,
+        "suitableForCloseupMap": false,
+        "coordinateSourceUrl": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E7%A5%9E%E5%A5%88%E5%B7%9D%E7%9C%8C%E9%AB%98%E5%BA%A7%E9%83%A1%E5%AF%92%E5%B7%9D%E7%94%BA%E5%80%89%E8%A6%8B1620"
+      },
+      "official": {
+        "infoUrl": "https://www.kirin.co.jp/experience/factory/shonan/",
+        "bookingGuideUrl": "https://www.kirin.co.jp/experience/factory/shonan/event/visit.html",
+        "reservationUrl": "https://kirinfactory.revn.jp/?label=6",
+        "checkedAt": "2026-12-03",
+        "linkPolicy": "Prefer bookingGuideUrl in the article; use reservationUrl only for the matching program. Null means no verified stable direct booking link, not no reservation.",
+        "currentSeatAvailability": null,
+        "reservationLinkCheck": {
+          "checkedAt": "2026-12-03",
+          "method": "read-only HTTP GET",
+          "outcome": "reachable",
+          "finalUrl": "https://kirinfactory.revn.jp/?label=6",
+          "note": null
+        }
+      },
+      "programs": [
+        {
+          "id": "standard",
+          "name": "通常参观／体验",
+          "bookingMode": "advance-web",
+          "note": "午後の紅茶主题展示与品鉴；官网说明不直接参观实际生产线，不应标作生产线观摩。",
+          "sourceUrl": "https://www.kirin.co.jp/experience/factory/shonan/event/visit.html",
+          "checkedAt": "2026-12-03",
+          "reservationUrl": "https://kirinfactory.revn.jp/?label=6"
+        }
+      ],
+      "review": {
+        "shortReview": null,
+        "overallRecommendation": null,
+        "visits": []
+      },
+      "researchNotes": [],
+      "visitStatusSource": "user-wishlist-or-research-candidate",
+      "sourceOrder": 13,
+      "sources": [
+        {
+          "role": "address",
+          "url": "https://www.kirin.co.jp/experience/factory/shonan/",
+          "checkedAt": "2026-12-03"
+        },
+        {
+          "role": "program",
+          "url": "https://www.kirin.co.jp/experience/factory/shonan/event/visit.html",
+          "checkedAt": "2026-12-03"
+        },
+        {
+          "role": "reservation-system",
+          "url": "https://kirinfactory.revn.jp/?label=6",
+          "checkedAt": "2026-12-03"
+        }
+      ]
+    },
+    {
+      "id": "kirin-yokohama",
+      "nameJa": "キリンビール 横浜工場",
+      "sourceOutlineLabel": "麒麟-横滨啤酒厂",
+      "visitStatus": "wishlist",
+      "selectionStatus": "listed",
+      "category": "food-factory",
+      "location": {
+        "region": "神奈川県横浜市",
+        "addressJa": "神奈川県横浜市鶴見区生麦1-17-1",
+        "addressSourceUrl": "https://www.kirin.co.jp/experience/factory/yokohama/",
+        "coordinates": [
+          139.665878,
+          35.490688
+        ],
+        "coordinateOrder": "longitude-latitude",
+        "coordinateQuality": "address-reference",
+        "entranceVerified": false,
+        "entranceNote": null,
+        "geocoding": {
+          "provider": "国土地理院 地理院地図住所検索",
+          "query": "神奈川県横浜市鶴見区生麦1-17-1",
+          "matchedLabel": "神奈川県横浜市鶴見区生麦一丁目１７番",
+          "sourceUrl": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E7%A5%9E%E5%A5%88%E5%B7%9D%E7%9C%8C%E6%A8%AA%E6%B5%9C%E5%B8%82%E9%B6%B4%E8%A6%8B%E5%8C%BA%E7%94%9F%E9%BA%A61-17-1",
+          "checkedAt": "2026-12-03"
+        },
+        "suitableForRegionalMap": true,
+        "suitableForCloseupMap": false,
+        "coordinateSourceUrl": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E7%A5%9E%E5%A5%88%E5%B7%9D%E7%9C%8C%E6%A8%AA%E6%B5%9C%E5%B8%82%E9%B6%B4%E8%A6%8B%E5%8C%BA%E7%94%9F%E9%BA%A61-17-1"
+      },
+      "official": {
+        "infoUrl": "https://www.kirin.co.jp/experience/factory/yokohama/",
+        "bookingGuideUrl": "https://www.kirin.co.jp/experience/factory/yokohama/",
+        "reservationUrl": "https://kirinfactory.revn.jp/?label=5",
+        "checkedAt": "2026-12-03",
+        "linkPolicy": "Prefer bookingGuideUrl in the article; use reservationUrl only for the matching program. Null means no verified stable direct booking link, not no reservation.",
+        "currentSeatAvailability": null,
+        "reservationLinkCheck": {
+          "checkedAt": "2026-12-03",
+          "method": "read-only HTTP GET",
+          "outcome": "reachable",
+          "finalUrl": "https://kirinfactory.revn.jp/?label=5",
+          "note": null
+        }
+      },
+      "programs": [
+        {
+          "id": "standard",
+          "name": "通常参观／体验",
+          "bookingMode": "advance-web",
+          "note": "啤酒制造导览与品鉴；参加、饮酒及驾车限制按选定课程说明。",
+          "sourceUrl": "https://www.kirin.co.jp/experience/factory/yokohama/",
+          "checkedAt": "2026-12-03",
+          "reservationUrl": "https://kirinfactory.revn.jp/?label=5"
+        }
+      ],
+      "review": {
+        "shortReview": null,
+        "overallRecommendation": null,
+        "visits": []
+      },
+      "researchNotes": [],
+      "visitStatusSource": "user-wishlist-or-research-candidate",
+      "sourceOrder": 14,
+      "sources": [
+        {
+          "role": "program",
+          "url": "https://www.kirin.co.jp/experience/factory/yokohama/",
+          "checkedAt": "2026-12-03"
+        },
+        {
+          "role": "reservation-system",
+          "url": "https://kirinfactory.revn.jp/?label=5",
+          "checkedAt": "2026-12-03"
+        }
+      ]
+    },
+    {
+      "id": "npb-tokyo",
+      "nameJa": "国立印刷局 東京工場",
+      "sourceOutlineLabel": "国立印刷局-东京/小田原",
+      "visitStatus": "wishlist",
+      "selectionStatus": "listed",
+      "category": "manufacturing",
+      "location": {
+        "region": "東京都北区",
+        "addressJa": "東京都北区西ケ原2-3-15",
+        "addressSourceUrl": "https://www.npb.go.jp/event/kengaku/tokyo.html",
+        "coordinates": [
+          139.741898,
+          35.746544
+        ],
+        "coordinateOrder": "longitude-latitude",
+        "coordinateQuality": "address-reference",
+        "entranceVerified": false,
+        "entranceNote": null,
+        "geocoding": {
+          "provider": "国土地理院 地理院地図住所検索",
+          "query": "東京都北区西ケ原2-3-15",
+          "matchedLabel": "東京都北区西ケ原二丁目３番１５号",
+          "sourceUrl": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8C%97%E5%8C%BA%E8%A5%BF%E3%82%B1%E5%8E%9F2-3-15",
+          "checkedAt": "2026-12-03"
+        },
+        "suitableForRegionalMap": true,
+        "suitableForCloseupMap": false,
+        "coordinateSourceUrl": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8C%97%E5%8C%BA%E8%A5%BF%E3%82%B1%E5%8E%9F2-3-15"
+      },
+      "official": {
+        "infoUrl": "https://www.npb.go.jp/event/kengaku/tokyo.html",
+        "bookingGuideUrl": "https://www.npb.go.jp/event/kengaku/tokyo.html",
+        "reservationUrl": "https://npb-plant-tour.resv.jp/reserve/calendar.php?direct_id=1",
+        "checkedAt": "2026-12-03",
+        "linkPolicy": "Prefer bookingGuideUrl in the article; use reservationUrl only for the matching program. Null means no verified stable direct booking link, not no reservation.",
+        "currentSeatAvailability": null,
+        "reservationLinkCheck": {
+          "checkedAt": "2026-12-03",
+          "method": "read-only HTTP GET",
+          "outcome": "reachable",
+          "finalUrl": "https://npb-plant-tour.resv.jp/reserve/calendar.php?direct_id=1",
+          "note": null
+        }
+      },
+      "programs": [
+        {
+          "id": "standard",
+          "name": "通常参观／体验",
+          "bookingMode": "advance-web",
+          "note": "纸币印刷生产现场、展示与防伪知识；提前网上预约，需登记全体参加者资料。",
+          "sourceUrl": "https://www.npb.go.jp/event/kengaku/tokyo.html",
+          "checkedAt": "2026-12-03",
+          "reservationUrl": "https://npb-plant-tour.resv.jp/reserve/calendar.php?direct_id=1"
+        }
+      ],
+      "review": {
+        "shortReview": null,
+        "overallRecommendation": null,
+        "visits": []
+      },
+      "researchNotes": [],
+      "visitStatusSource": "user-wishlist-or-research-candidate",
+      "sourceOrder": 15,
+      "sources": [
+        {
+          "role": "program",
+          "url": "https://www.npb.go.jp/event/kengaku/tokyo.html",
+          "checkedAt": "2026-12-03"
+        },
+        {
+          "role": "reservation-system",
+          "url": "https://npb-plant-tour.resv.jp/reserve/calendar.php?direct_id=1",
+          "checkedAt": "2026-12-03"
+        }
+      ]
+    },
+    {
+      "id": "npb-odawara",
+      "nameJa": "国立印刷局 小田原工場",
+      "sourceOutlineLabel": "国立印刷局-东京/小田原",
+      "visitStatus": "wishlist",
+      "selectionStatus": "listed",
+      "category": "manufacturing",
+      "location": {
+        "region": "神奈川県小田原市",
+        "addressJa": "神奈川県小田原市酒匂6-2-1",
+        "addressSourceUrl": "https://www.npb.go.jp/event/kengaku/odawara.html",
+        "coordinates": [
+          139.191284,
+          35.274532
+        ],
+        "coordinateOrder": "longitude-latitude",
+        "coordinateQuality": "address-reference",
+        "entranceVerified": false,
+        "entranceNote": null,
+        "geocoding": {
+          "provider": "国土地理院 地理院地図住所検索",
+          "query": "神奈川県小田原市酒匂6-2-1",
+          "matchedLabel": "神奈川県小田原市酒匂六丁目２番",
+          "sourceUrl": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E7%A5%9E%E5%A5%88%E5%B7%9D%E7%9C%8C%E5%B0%8F%E7%94%B0%E5%8E%9F%E5%B8%82%E9%85%92%E5%8C%826-2-1",
+          "checkedAt": "2026-12-03"
+        },
+        "suitableForRegionalMap": true,
+        "suitableForCloseupMap": false,
+        "coordinateSourceUrl": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E7%A5%9E%E5%A5%88%E5%B7%9D%E7%9C%8C%E5%B0%8F%E7%94%B0%E5%8E%9F%E5%B8%82%E9%85%92%E5%8C%826-2-1"
+      },
+      "official": {
+        "infoUrl": "https://www.npb.go.jp/event/kengaku/odawara.html",
+        "bookingGuideUrl": "https://www.npb.go.jp/event/kengaku/odawara.html",
+        "reservationUrl": "https://npb-plant-tour.resv.jp/reserve/calendar.php?direct_id=5",
+        "checkedAt": "2026-12-03",
+        "linkPolicy": "Prefer bookingGuideUrl in the article; use reservationUrl only for the matching program. Null means no verified stable direct booking link, not no reservation.",
+        "currentSeatAvailability": null,
+        "reservationLinkCheck": {
+          "checkedAt": "2026-12-03",
+          "method": "read-only HTTP GET",
+          "outcome": "reachable",
+          "finalUrl": "https://npb-plant-tour.resv.jp/reserve/calendar.php?direct_id=5",
+          "note": null
+        }
+      },
+      "programs": [
+        {
+          "id": "standard",
+          "name": "通常参观／体验",
+          "bookingMode": "advance-web",
+          "note": "纸币印刷生产现场与展示，约 90 分钟；提前网上预约，需登记全体参加者资料。",
+          "sourceUrl": "https://www.npb.go.jp/event/kengaku/odawara.html",
+          "checkedAt": "2026-12-03",
+          "reservationUrl": "https://npb-plant-tour.resv.jp/reserve/calendar.php?direct_id=5"
+        }
+      ],
+      "review": {
+        "shortReview": null,
+        "overallRecommendation": null,
+        "visits": []
+      },
+      "researchNotes": [],
+      "visitStatusSource": "user-wishlist-or-research-candidate",
+      "sourceOrder": 16,
+      "sources": [
+        {
+          "role": "program",
+          "url": "https://www.npb.go.jp/event/kengaku/odawara.html",
+          "checkedAt": "2026-12-03"
+        },
+        {
+          "role": "reservation-system",
+          "url": "https://npb-plant-tour.resv.jp/reserve/calendar.php?direct_id=5",
+          "checkedAt": "2026-12-03"
+        }
+      ]
+    },
+    {
+      "id": "ginzabashi",
+      "nameJa": "銀座箸（木の暮らし）",
+      "sourceOutlineLabel": "银座做筷子",
+      "visitStatus": "wishlist",
+      "selectionStatus": "selected",
+      "category": "craft",
+      "location": {
+        "region": "東京都中央区",
+        "addressJa": "東京都中央区銀座2-9-13",
+        "addressSourceUrl": "https://kinokurashi.com/chara/shoplist.php?loc=top_inquiry",
+        "coordinates": [
+          139.768097,
+          35.672604
+        ],
+        "coordinateOrder": "longitude-latitude",
+        "coordinateQuality": "address-reference",
+        "entranceVerified": false,
+        "entranceNote": null,
+        "geocoding": {
+          "provider": "国土地理院 地理院地図住所検索",
+          "query": "東京都中央区銀座2-9-13",
+          "matchedLabel": "東京都中央区銀座二丁目９番１３号",
+          "sourceUrl": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E6%9D%B1%E4%BA%AC%E9%83%BD%E4%B8%AD%E5%A4%AE%E5%8C%BA%E9%8A%80%E5%BA%A72-9-13",
+          "checkedAt": "2026-12-03"
+        },
+        "suitableForRegionalMap": true,
+        "suitableForCloseupMap": false,
+        "coordinateSourceUrl": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E6%9D%B1%E4%BA%AC%E9%83%BD%E4%B8%AD%E5%A4%AE%E5%8C%BA%E9%8A%80%E5%BA%A72-9-13"
+      },
+      "official": {
+        "infoUrl": "https://ginzabashi.com/",
+        "bookingGuideUrl": "https://ginzabashi.com/",
+        "reservationUrl": null,
+        "checkedAt": "2026-12-03",
+        "linkPolicy": "Prefer bookingGuideUrl in the article; use reservationUrl only for the matching program. Null means no verified stable direct booking link, not no reservation.",
+        "currentSeatAvailability": null
+      },
+      "programs": [
+        {
+          "id": "standard",
+          "name": "通常参观／体验",
+          "bookingMode": "verify-course",
+          "note": "运营方有箸作体验；已核对银座门店现址，正式发布前继续核对个人预约入口。",
+          "sourceUrl": "https://ginzabashi.com/",
+          "checkedAt": "2026-12-03",
+          "reservationUrl": null
+        }
+      ],
+      "review": {
+        "shortReview": null,
+        "overallRecommendation": null,
+        "visits": []
+      },
+      "researchNotes": [
+        "木工房蔵官网门店表已核对银座现址；体验预约直达页面仍需核实。"
+      ],
+      "visitStatusSource": "user-wishlist-or-research-candidate",
+      "sourceOrder": 17,
+      "sources": [
+        {
+          "role": "program",
+          "url": "https://ginzabashi.com/",
+          "checkedAt": "2026-12-03"
+        },
+        {
+          "role": "address",
+          "url": "https://kinokurashi.com/chara/shoplist.php?loc=top_inquiry",
+          "checkedAt": "2026-12-03"
+        },
+        {
+          "role": "operator-announcement",
+          "url": "https://prtimes.jp/main/html/rd/p/000000012.000067641.html",
+          "checkedAt": "2026-12-03"
+        }
+      ]
+    },
+    {
+      "id": "metropolitan-outer-discharge-channel",
+      "nameJa": "首都圏外郭放水路（龍Q館）",
+      "sourceOutlineLabel": "防灾地下神殿",
+      "visitStatus": "wishlist",
+      "selectionStatus": "listed",
+      "category": "infrastructure",
+      "location": {
+        "region": "埼玉県春日部市",
+        "addressJa": "埼玉県春日部市上金崎720",
+        "addressSourceUrl": "https://www.ktr.mlit.go.jp/edogawa/edogawa_index048.html",
+        "coordinates": [
+          139.8114455,
+          35.997475
+        ],
+        "coordinateOrder": "longitude-latitude",
+        "coordinateQuality": "official-linked-map",
+        "entranceVerified": false,
+        "entranceNote": null,
+        "geocoding": {
+          "provider": "国土地理院 地理院地図住所検索",
+          "query": "埼玉県春日部市上金崎720",
+          "matchedLabel": "埼玉県春日部市上金崎７２０番地",
+          "sourceUrl": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E5%9F%BC%E7%8E%89%E7%9C%8C%E6%98%A5%E6%97%A5%E9%83%A8%E5%B8%82%E4%B8%8A%E9%87%91%E5%B4%8E720",
+          "checkedAt": "2026-12-03"
+        },
+        "suitableForRegionalMap": true,
+        "suitableForCloseupMap": true,
+        "coordinateSourceUrl": "https://goo.gl/maps/Q6oXhHBN8492"
+      },
+      "official": {
+        "infoUrl": "https://www.ktr.mlit.go.jp/edogawa/edogawa_index048.html",
+        "bookingGuideUrl": "https://gaikaku.jp/apply/#apply_01",
+        "reservationUrl": null,
+        "checkedAt": "2026-12-03",
+        "linkPolicy": "文章优先贴作者指定的官方说明入口；备用预约深链仅用于对应项目，不能替换主入口。",
+        "currentSeatAvailability": null,
+        "reservationLinkCheck": null,
+        "authorSelectedUrl": true,
+        "displayGuideOnly": true
+      },
+      "programs": [
+        {
+          "id": "standard",
+          "name": "通常参观／体验",
+          "bookingMode": "advance-web",
+          "note": "从个人申请说明段落进入预约，先按人数和路线确认规则；文章使用作者指定的 apply_01 锚点。",
+          "sourceUrl": "https://gaikaku.jp/apply/#apply_01",
+          "checkedAt": "2026-12-03",
+          "reservationUrl": null
+        }
+      ],
+      "review": {
+        "shortReview": null,
+        "overallRecommendation": null,
+        "visits": []
+      },
+      "researchNotes": [],
+      "visitStatusSource": "user-wishlist-or-research-candidate",
+      "sourceOrder": 18,
+      "sources": [
+        {
+          "role": "address",
+          "url": "https://www.ktr.mlit.go.jp/edogawa/edogawa_index048.html",
+          "checkedAt": "2026-12-03"
+        },
+        {
+          "role": "program",
+          "url": "https://gaikaku.jp/apply/#apply_01",
+          "checkedAt": "2026-12-03"
+        }
+      ]
+    },
+    {
+      "id": "kiyoken-yokohama",
+      "nameJa": "崎陽軒 横浜工場",
+      "sourceOutlineLabel": "崎陽軒 横滨",
+      "visitStatus": "wishlist",
+      "selectionStatus": "listed",
+      "category": "food-factory",
+      "location": {
+        "region": "神奈川県横浜市",
+        "addressJa": "神奈川県横浜市都筑区川向町675-1",
+        "addressSourceUrl": "https://kiyoken.com/factory/",
+        "coordinates": [
+          139.594162,
+          35.517887
+        ],
+        "coordinateOrder": "longitude-latitude",
+        "coordinateQuality": "address-reference",
+        "entranceVerified": false,
+        "entranceNote": null,
+        "geocoding": {
+          "provider": "国土地理院 地理院地図住所検索",
+          "query": "神奈川県横浜市都筑区川向町675-1",
+          "matchedLabel": "神奈川県横浜市都筑区川向町６７５番地",
+          "sourceUrl": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E7%A5%9E%E5%A5%88%E5%B7%9D%E7%9C%8C%E6%A8%AA%E6%B5%9C%E5%B8%82%E9%83%BD%E7%AD%91%E5%8C%BA%E5%B7%9D%E5%90%91%E7%94%BA675-1",
+          "checkedAt": "2026-12-03"
+        },
+        "suitableForRegionalMap": true,
+        "suitableForCloseupMap": false,
+        "coordinateSourceUrl": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E7%A5%9E%E5%A5%88%E5%B7%9D%E7%9C%8C%E6%A8%AA%E6%B5%9C%E5%B8%82%E9%83%BD%E7%AD%91%E5%8C%BA%E5%B7%9D%E5%90%91%E7%94%BA675-1"
+      },
+      "official": {
+        "infoUrl": "https://kiyoken.com/factory/",
+        "bookingGuideUrl": "https://kiyoken.com/factory/",
+        "reservationUrl": "https://kiyoken-yokohamafactory.resv.jp/",
+        "checkedAt": "2026-12-03",
+        "linkPolicy": "Prefer bookingGuideUrl in the article; use reservationUrl only for the matching program. Null means no verified stable direct booking link, not no reservation.",
+        "currentSeatAvailability": null,
+        "reservationLinkCheck": {
+          "checkedAt": "2026-12-03",
+          "method": "read-only HTTP GET",
+          "outcome": "reachable",
+          "finalUrl": "https://kiyoken-yokohamafactory.resv.jp/",
+          "note": null
+        }
+      },
+      "programs": [
+        {
+          "id": "standard",
+          "name": "通常参观／体验",
+          "bookingMode": "advance-web",
+          "note": "制造线导览提前预约，免费；另有无需预约的迷你博物馆商店，不等同于完整见学。",
+          "sourceUrl": "https://kiyoken.com/factory/",
+          "checkedAt": "2026-12-03",
+          "reservationUrl": "https://kiyoken-yokohamafactory.resv.jp/"
+        }
+      ],
+      "review": {
+        "shortReview": null,
+        "overallRecommendation": null,
+        "visits": []
+      },
+      "researchNotes": [],
+      "visitStatusSource": "user-wishlist-or-research-candidate",
+      "sourceOrder": 19,
+      "sources": [
+        {
+          "role": "program",
+          "url": "https://kiyoken.com/factory/",
+          "checkedAt": "2026-12-03"
+        },
+        {
+          "role": "reservation-system",
+          "url": "https://kiyoken-yokohamafactory.resv.jp/",
+          "checkedAt": "2026-12-03"
+        }
+      ]
+    },
+    {
+      "id": "ajinomoto-kawasaki",
+      "nameJa": "味の素グループ 川崎工場",
+      "sourceOutlineLabel": "味の素 川崎",
+      "visitStatus": "wishlist",
+      "selectionStatus": "listed",
+      "category": "food-factory",
+      "location": {
+        "region": "神奈川県川崎市",
+        "addressJa": "神奈川県川崎市川崎区鈴木町3-4",
+        "addressSourceUrl": "https://www.ajinomoto.co.jp/kfb/kengaku/kawasaki/access.html",
+        "coordinates": [
+          139.7197948,
+          35.5350661
+        ],
+        "coordinateOrder": "longitude-latitude",
+        "coordinateQuality": "official-linked-map",
+        "entranceVerified": false,
+        "entranceNote": "接待位于うま味体験館，按该馆落点而不是整个川崎工厂中心。",
+        "geocoding": {
+          "provider": "国土地理院 地理院地図住所検索",
+          "query": "神奈川県川崎市川崎区鈴木町3-4",
+          "matchedLabel": "神奈川県川崎市川崎区鈴木町３番",
+          "sourceUrl": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E7%A5%9E%E5%A5%88%E5%B7%9D%E7%9C%8C%E5%B7%9D%E5%B4%8E%E5%B8%82%E5%B7%9D%E5%B4%8E%E5%8C%BA%E9%88%B4%E6%9C%A8%E7%94%BA3-4",
+          "checkedAt": "2026-12-03"
+        },
+        "suitableForRegionalMap": true,
+        "suitableForCloseupMap": true,
+        "coordinateSourceUrl": "https://www.ajinomoto.co.jp/kfb/kengaku/kawasaki/access.html"
+      },
+      "official": {
+        "infoUrl": "https://www.ajinomoto.co.jp/kfb/kengaku/kawasaki/",
+        "bookingGuideUrl": "https://www.ajinomoto.co.jp/kfb/kengaku/kawasaki/calendar.html",
+        "reservationUrl": null,
+        "checkedAt": "2026-12-03",
+        "linkPolicy": "Prefer bookingGuideUrl in the article; use reservationUrl only for the matching program. Null means no verified stable direct booking link, not no reservation.",
+        "currentSeatAvailability": null
+      },
+      "programs": [
+        {
+          "id": "tour-selection",
+          "name": "工場見学（选择课程）",
+          "bookingMode": "advance-web",
+          "note": "课程含ほんだし、Cook Do、味の素、クノール等；在课程日历中确认条件。",
+          "sourceUrl": "https://www.ajinomoto.co.jp/kfb/kengaku/kawasaki/calendar.html",
+          "reservationUrl": null,
+          "checkedAt": "2026-12-03"
+        },
+        {
+          "id": "umami-center",
+          "name": "うま味体験館",
+          "bookingMode": "walk-in",
+          "note": "开放日可自由参观的展示部分与导览课程分开，先查看官网开放安排。",
+          "sourceUrl": "https://www.ajinomoto.co.jp/kfb/kengaku/kawasaki/tour_umami.html",
+          "reservationUrl": null,
+          "checkedAt": "2026-12-03"
+        }
+      ],
+      "review": {
+        "shortReview": null,
+        "overallRecommendation": null,
+        "visits": []
+      },
+      "researchNotes": [],
+      "visitStatusSource": "user-wishlist-or-research-candidate",
+      "sourceOrder": 20,
+      "sources": [
+        {
+          "role": "overview",
+          "url": "https://www.ajinomoto.co.jp/kfb/kengaku/kawasaki/",
+          "checkedAt": "2026-12-03"
+        },
+        {
+          "role": "program",
+          "url": "https://www.ajinomoto.co.jp/kfb/kengaku/kawasaki/calendar.html",
+          "checkedAt": "2026-12-03"
+        },
+        {
+          "role": "address",
+          "url": "https://www.ajinomoto.co.jp/kfb/kengaku/kawasaki/access.html",
+          "checkedAt": "2026-12-03"
+        },
+        {
+          "role": "program",
+          "url": "https://www.ajinomoto.co.jp/kfb/kengaku/kawasaki/tour_umami.html",
+          "checkedAt": "2026-12-03"
+        }
+      ]
+    },
+    {
+      "id": "yakult-ibaraki",
+      "nameJa": "ヤクルト本社 茨城工場",
+      "sourceOutlineLabel": "益力多 茨城",
+      "visitStatus": "wishlist",
+      "selectionStatus": "listed",
+      "category": "food-factory",
+      "location": {
+        "region": "茨城県五霞町",
+        "addressJa": "茨城県猿島郡五霞町川妻1232-2",
+        "addressSourceUrl": "https://www.yakult.co.jp/maintenance/visit/factory/",
+        "coordinates": [
+          139.712845,
+          36.132195
+        ],
+        "coordinateOrder": "longitude-latitude",
+        "coordinateQuality": "address-reference",
+        "entranceVerified": false,
+        "entranceNote": null,
+        "geocoding": {
+          "provider": "国土地理院 地理院地図住所検索",
+          "query": "茨城県猿島郡五霞町川妻1232-2",
+          "matchedLabel": "茨城県五霞町川妻１２３２番地",
+          "sourceUrl": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E8%8C%A8%E5%9F%8E%E7%9C%8C%E7%8C%BF%E5%B3%B6%E9%83%A1%E4%BA%94%E9%9C%9E%E7%94%BA%E5%B7%9D%E5%A6%BB1232-2",
+          "checkedAt": "2026-12-03"
+        },
+        "suitableForRegionalMap": true,
+        "suitableForCloseupMap": false,
+        "coordinateSourceUrl": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E8%8C%A8%E5%9F%8E%E7%9C%8C%E7%8C%BF%E5%B3%B6%E9%83%A1%E4%BA%94%E9%9C%9E%E7%94%BA%E5%B7%9D%E5%A6%BB1232-2"
+      },
+      "official": {
+        "infoUrl": "https://www.yakult.co.jp/maintenance/visit/factory/",
+        "bookingGuideUrl": "https://www.yakult.co.jp/maintenance/visit/factory/",
+        "reservationUrl": null,
+        "checkedAt": "2026-12-03",
+        "linkPolicy": "文章仅贴总的见学页，不展示茨城工厂详情或直达预约深链。",
+        "currentSeatAvailability": null,
+        "reservationLinkCheck": null,
+        "authorSelectedUrl": true,
+        "displayGuideOnly": true
+      },
+      "programs": [
+        {
+          "id": "standard",
+          "name": "通常参观／体验",
+          "bookingMode": "advance-web-or-phone",
+          "note": "从总的工厂见学页选择茨城工厂，再按该工厂指引预约；正文仅展示总页链接。",
+          "sourceUrl": "https://www.yakult.co.jp/maintenance/visit/factory/",
+          "checkedAt": "2026-12-03",
+          "reservationUrl": null
+        }
+      ],
+      "review": {
+        "shortReview": null,
+        "overallRecommendation": null,
+        "visits": []
+      },
+      "researchNotes": [
+        "保留茨城工厂的地点与地址；按作者要求，文章只提供总见学页。"
+      ],
+      "visitStatusSource": "user-wishlist-or-research-candidate",
+      "sourceOrder": 21,
+      "sources": [
+        {
+          "role": "program",
+          "url": "https://www.yakult.co.jp/maintenance/visit/factory/",
+          "checkedAt": "2026-12-03"
+        }
+      ]
+    },
+    {
+      "id": "glicopia-east",
+      "nameJa": "グリコピア・イースト",
+      "sourceOutlineLabel": "格力高 埼玉/千叶",
+      "visitStatus": "wishlist",
+      "selectionStatus": "listed",
+      "category": "food-factory",
+      "location": {
+        "region": "埼玉県北本市",
+        "addressJa": "埼玉県北本市中丸9-55",
+        "addressSourceUrl": "https://www.glico.com/jp/enjoy/experience/glicopia/east/",
+        "coordinates": [
+          139.5553954,
+          36.0265741
+        ],
+        "coordinateOrder": "longitude-latitude",
+        "coordinateQuality": "official-linked-map",
+        "entranceVerified": false,
+        "entranceNote": null,
+        "geocoding": {
+          "provider": "国土地理院 地理院地図住所検索",
+          "query": "埼玉県北本市中丸9-55",
+          "matchedLabel": "埼玉県北本市中丸九丁目５５番地",
+          "sourceUrl": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E5%9F%BC%E7%8E%89%E7%9C%8C%E5%8C%97%E6%9C%AC%E5%B8%82%E4%B8%AD%E4%B8%B89-55",
+          "checkedAt": "2026-12-03"
+        },
+        "suitableForRegionalMap": true,
+        "suitableForCloseupMap": true,
+        "coordinateSourceUrl": "https://maps.app.goo.gl/WcxpPJmsj2C3jgps6"
+      },
+      "official": {
+        "infoUrl": "https://www.glico.com/jp/enjoy/experience/glicopia/east/",
+        "bookingGuideUrl": "https://www.glico.com/jp/enjoy/experience/glicopia/east/",
+        "reservationUrl": null,
+        "checkedAt": "2026-12-03",
+        "linkPolicy": "Prefer bookingGuideUrl in the article; use reservationUrl only for the matching program. Null means no verified stable direct booking link, not no reservation.",
+        "currentSeatAvailability": null
+      },
+      "programs": [
+        {
+          "id": "standard",
+          "name": "通常参观／体验",
+          "bookingMode": "advance-web",
+          "note": "埼玉的糖果制造见学；使用官网的预约按钮，按当前 Glico 会员与放号安排申请。",
+          "sourceUrl": "https://www.glico.com/jp/enjoy/experience/glicopia/east/",
+          "checkedAt": "2026-12-03",
+          "reservationUrl": null
+        }
+      ],
+      "review": {
+        "shortReview": null,
+        "overallRecommendation": null,
+        "visits": []
+      },
+      "researchNotes": [],
+      "visitStatusSource": "user-wishlist-or-research-candidate",
+      "sourceOrder": 22,
+      "sources": [
+        {
+          "role": "program",
+          "url": "https://www.glico.com/jp/enjoy/experience/glicopia/east/",
+          "checkedAt": "2026-12-03"
+        }
+      ]
+    },
+    {
+      "id": "glicopia-chiba",
+      "nameJa": "グリコピア CHIBA",
+      "sourceOutlineLabel": "格力高 埼玉/千叶",
+      "visitStatus": "wishlist",
+      "selectionStatus": "listed",
+      "category": "food-factory",
+      "location": {
+        "region": "千葉県野田市",
+        "addressJa": "千葉県野田市蕃昌10",
+        "addressSourceUrl": "https://www.glico.com/jp/enjoy/experience/glicopia/chiba/",
+        "coordinates": [
+          139.867645,
+          35.971241
+        ],
+        "coordinateOrder": "longitude-latitude",
+        "coordinateQuality": "address-reference",
+        "entranceVerified": false,
+        "entranceNote": null,
+        "geocoding": {
+          "provider": "国土地理院 地理院地図住所検索",
+          "query": "千葉県野田市蕃昌10",
+          "matchedLabel": "千葉県野田市蕃昌１０番地",
+          "sourceUrl": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E5%8D%83%E8%91%89%E7%9C%8C%E9%87%8E%E7%94%B0%E5%B8%82%E8%95%83%E6%98%8C10",
+          "checkedAt": "2026-12-03"
+        },
+        "suitableForRegionalMap": true,
+        "suitableForCloseupMap": false,
+        "coordinateSourceUrl": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E5%8D%83%E8%91%89%E7%9C%8C%E9%87%8E%E7%94%B0%E5%B8%82%E8%95%83%E6%98%8C10"
+      },
+      "official": {
+        "infoUrl": "https://www.glico.com/jp/enjoy/experience/glicopia/chiba/",
+        "bookingGuideUrl": "https://www.glico.com/jp/enjoy/experience/glicopia/chiba/",
+        "reservationUrl": null,
+        "checkedAt": "2026-12-03",
+        "linkPolicy": "Prefer bookingGuideUrl in the article; use reservationUrl only for the matching program. Null means no verified stable direct booking link, not no reservation.",
+        "currentSeatAvailability": null
+      },
+      "programs": [
+        {
+          "id": "standard",
+          "name": "通常参观／体验",
+          "bookingMode": "by-program",
+          "note": "冰淇淋制造见学；附加手作体验可能需要在工厂见学之外另预约。",
+          "sourceUrl": "https://www.glico.com/jp/enjoy/experience/glicopia/chiba/",
+          "checkedAt": "2026-12-03",
+          "reservationUrl": null
+        }
+      ],
+      "review": {
+        "shortReview": null,
+        "overallRecommendation": null,
+        "visits": []
+      },
+      "researchNotes": [],
+      "visitStatusSource": "user-wishlist-or-research-candidate",
+      "sourceOrder": 23,
+      "sources": [
+        {
+          "role": "program",
+          "url": "https://www.glico.com/jp/enjoy/experience/glicopia/chiba/",
+          "checkedAt": "2026-12-03"
+        }
+      ]
+    },
+    {
+      "id": "meiji-sakado",
+      "nameJa": "明治なるほどファクトリー坂戸",
+      "sourceOutlineLabel": "明治 埼玉/茨城/大阪",
+      "visitStatus": "wishlist",
+      "selectionStatus": "listed",
+      "category": "food-factory",
+      "location": {
+        "region": "埼玉県坂戸市",
+        "addressJa": "埼玉県坂戸市千代田5-3-1",
+        "addressSourceUrl": "https://www.meiji.co.jp/learned/factory/sakado/access.html",
+        "coordinates": [
+          139.414383,
+          35.960938
+        ],
+        "coordinateOrder": "longitude-latitude",
+        "coordinateQuality": "address-reference",
+        "entranceVerified": false,
+        "entranceNote": null,
+        "geocoding": {
+          "provider": "国土地理院 地理院地図住所検索",
+          "query": "埼玉県坂戸市千代田5-3-1",
+          "matchedLabel": "埼玉県坂戸市千代田五丁目３番１号",
+          "sourceUrl": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E5%9F%BC%E7%8E%89%E7%9C%8C%E5%9D%82%E6%88%B8%E5%B8%82%E5%8D%83%E4%BB%A3%E7%94%B05-3-1",
+          "checkedAt": "2026-12-03"
+        },
+        "suitableForRegionalMap": true,
+        "suitableForCloseupMap": false,
+        "coordinateSourceUrl": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E5%9F%BC%E7%8E%89%E7%9C%8C%E5%9D%82%E6%88%B8%E5%B8%82%E5%8D%83%E4%BB%A3%E7%94%B05-3-1"
+      },
+      "official": {
+        "infoUrl": "https://www.meiji.co.jp/learned/factory/sakado/index.html",
+        "bookingGuideUrl": "https://www.meiji.co.jp/learned/factory/sakado/yoyakutmp.html",
+        "reservationUrl": "https://meiji-sakado.resv.jp/reserve/calendar.php?smp=1",
+        "checkedAt": "2026-12-03",
+        "linkPolicy": "Prefer bookingGuideUrl in the article; use reservationUrl only for the matching program. Null means no verified stable direct booking link, not no reservation.",
+        "currentSeatAvailability": null,
+        "reservationLinkCheck": {
+          "checkedAt": "2026-12-03",
+          "method": "read-only HTTP GET",
+          "outcome": "reachable",
+          "finalUrl": "https://meiji-sakado.resv.jp/reserve/calendar.php?smp=1",
+          "note": null
+        }
+      },
+      "programs": [
+        {
+          "id": "standard",
+          "name": "通常参观／体验",
+          "bookingMode": "advance-web-or-phone",
+          "note": "巧克力等制造线，约 80 分钟；官网普通预约有参加人数和年龄限制，不能默认单人可报名。",
+          "sourceUrl": "https://www.meiji.co.jp/learned/factory/sakado/yoyakutmp.html",
+          "checkedAt": "2026-12-03",
+          "reservationUrl": "https://meiji-sakado.resv.jp/reserve/calendar.php?smp=1"
+        }
+      ],
+      "review": {
+        "shortReview": null,
+        "overallRecommendation": null,
+        "visits": []
+      },
+      "researchNotes": [
+        "官网预约说明：普通 WEB 申请 2–10 人，4 岁以上；外国参加者需预约后电话联系，说明注明面向在日居住者。其他工厂不可直接套用这条条件。"
+      ],
+      "visitStatusSource": "user-wishlist-or-research-candidate",
+      "sourceOrder": 24,
+      "sources": [
+        {
+          "role": "overview",
+          "url": "https://www.meiji.co.jp/learned/factory/sakado/index.html",
+          "checkedAt": "2026-12-03"
+        },
+        {
+          "role": "program",
+          "url": "https://www.meiji.co.jp/learned/factory/sakado/yoyakutmp.html",
+          "checkedAt": "2026-12-03"
+        },
+        {
+          "role": "address",
+          "url": "https://www.meiji.co.jp/learned/factory/sakado/access.html",
+          "checkedAt": "2026-12-03"
+        },
+        {
+          "role": "reservation-system",
+          "url": "https://meiji-sakado.resv.jp/reserve/calendar.php?smp=1",
+          "checkedAt": "2026-12-03"
+        }
+      ]
+    },
+    {
+      "id": "meiji-moriya",
+      "nameJa": "明治なるほどファクトリー守谷",
+      "sourceOutlineLabel": "明治 埼玉/茨城/大阪",
+      "visitStatus": "wishlist",
+      "selectionStatus": "listed",
+      "category": "food-factory",
+      "location": {
+        "region": "茨城県守谷市",
+        "addressJa": "茨城県守谷市野木崎3456",
+        "addressSourceUrl": "https://www.meiji.co.jp/learned/factory/moriya/access.html",
+        "coordinates": [
+          139.961685,
+          35.937214
+        ],
+        "coordinateOrder": "longitude-latitude",
+        "coordinateQuality": "address-reference",
+        "entranceVerified": false,
+        "entranceNote": null,
+        "geocoding": {
+          "provider": "国土地理院 地理院地図住所検索",
+          "query": "茨城県守谷市野木崎3456",
+          "matchedLabel": "茨城県守谷市野木崎３４５６番地",
+          "sourceUrl": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E8%8C%A8%E5%9F%8E%E7%9C%8C%E5%AE%88%E8%B0%B7%E5%B8%82%E9%87%8E%E6%9C%A8%E5%B4%8E3456",
+          "checkedAt": "2026-12-03"
+        },
+        "suitableForRegionalMap": true,
+        "suitableForCloseupMap": false,
+        "coordinateSourceUrl": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E8%8C%A8%E5%9F%8E%E7%9C%8C%E5%AE%88%E8%B0%B7%E5%B8%82%E9%87%8E%E6%9C%A8%E5%B4%8E3456"
+      },
+      "official": {
+        "infoUrl": "https://www.meiji.co.jp/learned/factory/moriya/index.html",
+        "bookingGuideUrl": "https://www.meiji.co.jp/learned/factory/moriya/yoyakutmp.html",
+        "reservationUrl": null,
+        "checkedAt": "2026-12-03",
+        "linkPolicy": "Prefer bookingGuideUrl in the article; use reservationUrl only for the matching program. Null means no verified stable direct booking link, not no reservation.",
+        "currentSeatAvailability": null
+      },
+      "programs": [
+        {
+          "id": "standard",
+          "name": "通常参观／体验",
+          "bookingMode": "advance-web-or-phone",
+          "note": "乳制品与酸奶工厂，约 70 分钟；提前预约。",
+          "sourceUrl": "https://www.meiji.co.jp/learned/factory/moriya/visit.html",
+          "checkedAt": "2026-12-03",
+          "reservationUrl": null
+        }
+      ],
+      "review": {
+        "shortReview": null,
+        "overallRecommendation": null,
+        "visits": []
+      },
+      "researchNotes": [],
+      "visitStatusSource": "user-wishlist-or-research-candidate",
+      "sourceOrder": 25,
+      "sources": [
+        {
+          "role": "overview",
+          "url": "https://www.meiji.co.jp/learned/factory/moriya/index.html",
+          "checkedAt": "2026-12-03"
+        },
+        {
+          "role": "booking-guide",
+          "url": "https://www.meiji.co.jp/learned/factory/moriya/yoyakutmp.html",
+          "checkedAt": "2026-12-03"
+        },
+        {
+          "role": "address",
+          "url": "https://www.meiji.co.jp/learned/factory/moriya/access.html",
+          "checkedAt": "2026-12-03"
+        },
+        {
+          "role": "program",
+          "url": "https://www.meiji.co.jp/learned/factory/moriya/visit.html",
+          "checkedAt": "2026-12-03"
+        }
+      ]
+    },
+    {
+      "id": "coca-cola-tama",
+      "nameJa": "コカ・コーラ ボトラーズジャパン 多摩工場",
+      "sourceOutlineLabel": "可口可乐 多摩",
+      "visitStatus": "wishlist",
+      "selectionStatus": "listed",
+      "category": "food-factory",
+      "location": {
+        "region": "東京都東久留米市",
+        "addressJa": "東京都東久留米市野火止1-2-9",
+        "addressSourceUrl": "https://www.ccbji.co.jp/plant/",
+        "coordinates": [
+          139.514542,
+          35.759586
+        ],
+        "coordinateOrder": "longitude-latitude",
+        "coordinateQuality": "address-reference",
+        "entranceVerified": false,
+        "entranceNote": null,
+        "geocoding": {
+          "provider": "国土地理院 地理院地図住所検索",
+          "query": "東京都東久留米市野火止1-2-9",
+          "matchedLabel": "東京都東久留米市野火止一丁目２番９号",
+          "sourceUrl": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%9D%B1%E4%B9%85%E7%95%99%E7%B1%B3%E5%B8%82%E9%87%8E%E7%81%AB%E6%AD%A21-2-9",
+          "checkedAt": "2026-12-03"
+        },
+        "suitableForRegionalMap": true,
+        "suitableForCloseupMap": false,
+        "coordinateSourceUrl": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%9D%B1%E4%B9%85%E7%95%99%E7%B1%B3%E5%B8%82%E9%87%8E%E7%81%AB%E6%AD%A21-2-9"
+      },
+      "official": {
+        "infoUrl": "https://www.ccbji.co.jp/plant/",
+        "bookingGuideUrl": "https://www.ccbji.co.jp/plant/",
+        "reservationUrl": "https://www.ccbji.co.jp/plant/reserve/calendar?f=tama",
+        "checkedAt": "2026-12-03",
+        "linkPolicy": "Prefer bookingGuideUrl in the article; use reservationUrl only for the matching program. Null means no verified stable direct booking link, not no reservation.",
+        "currentSeatAvailability": null,
+        "reservationLinkCheck": {
+          "checkedAt": "2026-12-03",
+          "method": "read-only HTTP GET",
+          "outcome": "reachable",
+          "finalUrl": "https://www.ccbji.co.jp/plant/reserve/calendar?f=tama",
+          "note": null
+        }
+      },
+      "programs": [
+        {
+          "id": "standard",
+          "name": "通常参观／体验",
+          "bookingMode": "advance-web",
+          "note": "多摩工厂在东久留米市；从官网选择多摩后预约，不应定位到多摩市。",
+          "sourceUrl": "https://www.ccbji.co.jp/plant/",
+          "checkedAt": "2026-12-03",
+          "reservationUrl": "https://www.ccbji.co.jp/plant/reserve/calendar?f=tama"
+        }
+      ],
+      "review": {
+        "shortReview": null,
+        "overallRecommendation": null,
+        "visits": []
+      },
+      "researchNotes": [],
+      "visitStatusSource": "user-wishlist-or-research-candidate",
+      "sourceOrder": 26,
+      "sources": [
+        {
+          "role": "program",
+          "url": "https://www.ccbji.co.jp/plant/",
+          "checkedAt": "2026-12-03"
+        },
+        {
+          "role": "reservation-system",
+          "url": "https://www.ccbji.co.jp/plant/reserve/calendar?f=tama",
+          "checkedAt": "2026-12-03"
+        }
+      ]
+    },
+    {
+      "id": "yamato-haneda-chronogate",
+      "nameJa": "羽田クロノゲート",
+      "sourceOutlineLabel": "黑猫 羽田",
+      "visitStatus": "wishlist",
+      "selectionStatus": "listed",
+      "category": "logistics",
+      "location": {
+        "region": "東京都大田区",
+        "addressJa": "東京都大田区羽田旭町11-1",
+        "addressSourceUrl": "https://www.yamato-hd.co.jp/facilities/haneda-chronogate/access.html",
+        "coordinates": [
+          139.7508336,
+          35.5532437
+        ],
+        "coordinateOrder": "longitude-latitude",
+        "coordinateQuality": "official-linked-map",
+        "entranceVerified": false,
+        "entranceNote": "接待楼 1F，建筑落点已取自官网地图。",
+        "geocoding": {
+          "provider": "国土地理院 地理院地図住所検索",
+          "query": "東京都大田区羽田旭町11-1",
+          "matchedLabel": "東京都大田区羽田旭町１１番１号",
+          "sourceUrl": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%A4%A7%E7%94%B0%E5%8C%BA%E7%BE%BD%E7%94%B0%E6%97%AD%E7%94%BA11-1",
+          "checkedAt": "2026-12-03"
+        },
+        "suitableForRegionalMap": true,
+        "suitableForCloseupMap": true,
+        "coordinateSourceUrl": "https://goo.gl/maps/kPy3eUP3hrxYeJoU8"
+      },
+      "official": {
+        "infoUrl": "https://www.yamato-hd.co.jp/facilities/haneda-chronogate/",
+        "bookingGuideUrl": "https://www.yamato-hd.co.jp/facilities/haneda-chronogate/reservation.html",
+        "reservationUrl": "https://yamato-hd-kengaku.resv.jp/",
+        "checkedAt": "2026-12-03",
+        "linkPolicy": "Prefer bookingGuideUrl in the article; use reservationUrl only for the matching program. Null means no verified stable direct booking link, not no reservation.",
+        "currentSeatAvailability": null,
+        "reservationLinkCheck": {
+          "checkedAt": "2026-12-03",
+          "method": "read-only HTTP GET",
+          "outcome": "reachable",
+          "finalUrl": "https://yamato-hd-kengaku.resv.jp/",
+          "note": null
+        }
+      },
+      "programs": [
+        {
+          "id": "standard",
+          "name": "通常参观／体验",
+          "bookingMode": "advance-web",
+          "note": "宅急便物流设施见学；小人数从官网预约，学校团体另有安排。",
+          "sourceUrl": "https://www.yamato-hd.co.jp/facilities/haneda-chronogate/reservation.html",
+          "checkedAt": "2026-12-03",
+          "reservationUrl": "https://yamato-hd-kengaku.resv.jp/"
+        }
+      ],
+      "review": {
+        "shortReview": null,
+        "overallRecommendation": null,
+        "visits": []
+      },
+      "researchNotes": [],
+      "visitStatusSource": "user-wishlist-or-research-candidate",
+      "sourceOrder": 27,
+      "sources": [
+        {
+          "role": "overview",
+          "url": "https://www.yamato-hd.co.jp/facilities/haneda-chronogate/",
+          "checkedAt": "2026-12-03"
+        },
+        {
+          "role": "program",
+          "url": "https://www.yamato-hd.co.jp/facilities/haneda-chronogate/reservation.html",
+          "checkedAt": "2026-12-03"
+        },
+        {
+          "role": "address",
+          "url": "https://www.yamato-hd.co.jp/facilities/haneda-chronogate/access.html",
+          "checkedAt": "2026-12-03"
+        },
+        {
+          "role": "reservation-system",
+          "url": "https://yamato-hd-kengaku.resv.jp/",
+          "checkedAt": "2026-12-03"
+        }
+      ]
+    },
+    {
+      "id": "morinaga-milk-tone",
+      "nameJa": "森永乳業 利根工場／モリナガスマイルファクトリー",
+      "sourceOutlineLabel": "森永 利根",
+      "visitStatus": "wishlist",
+      "selectionStatus": "listed",
+      "category": "food-factory",
+      "location": {
+        "region": "茨城県常総市",
+        "addressJa": "茨城県常総市内守谷町4013-1",
+        "addressSourceUrl": "https://www.morinagamilk.co.jp/learn_enjoy/factory_tour/factory/tone/general_reserve/",
+        "coordinates": [
+          139.948639,
+          35.983105
+        ],
+        "coordinateOrder": "longitude-latitude",
+        "coordinateQuality": "address-reference",
+        "entranceVerified": false,
+        "entranceNote": null,
+        "geocoding": {
+          "provider": "国土地理院 地理院地図住所検索",
+          "query": "茨城県常総市内守谷町4013-1",
+          "matchedLabel": "茨城県常総市内守谷町４０１３番地",
+          "sourceUrl": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E8%8C%A8%E5%9F%8E%E7%9C%8C%E5%B8%B8%E7%B7%8F%E5%B8%82%E5%86%85%E5%AE%88%E8%B0%B7%E7%94%BA4013-1",
+          "checkedAt": "2026-12-03"
+        },
+        "suitableForRegionalMap": true,
+        "suitableForCloseupMap": false,
+        "coordinateSourceUrl": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E8%8C%A8%E5%9F%8E%E7%9C%8C%E5%B8%B8%E7%B7%8F%E5%B8%82%E5%86%85%E5%AE%88%E8%B0%B7%E7%94%BA4013-1"
+      },
+      "official": {
+        "infoUrl": "https://www.morinagamilk.co.jp/learn_enjoy/factory_tour/factory/tone/",
+        "bookingGuideUrl": "https://www.morinagamilk.co.jp/learn_enjoy/factory_tour/factory/tone/general_reserve/",
+        "reservationUrl": null,
+        "checkedAt": "2026-12-03",
+        "linkPolicy": "Prefer bookingGuideUrl in the article; use reservationUrl only for the matching program. Null means no verified stable direct booking link, not no reservation.",
+        "currentSeatAvailability": null
+      },
+      "programs": [
+        {
+          "id": "standard",
+          "name": "通常参观／体验",
+          "bookingMode": "advance-web",
+          "note": "酸奶制造线见学；隶属森永乳业，区别于 MORIUM 的森永制菓。个人与团体分别预约。",
+          "sourceUrl": "https://www.morinagamilk.co.jp/learn_enjoy/factory_tour/factory/tone/general_reserve/",
+          "checkedAt": "2026-12-03",
+          "reservationUrl": null
+        }
+      ],
+      "review": {
+        "shortReview": null,
+        "overallRecommendation": null,
+        "visits": []
+      },
+      "researchNotes": [
+        "官网实际预约链接带 wicket-crypt 参数，因此文章使用 general_reserve 长期指引页，不保存短期加密深链。"
+      ],
+      "visitStatusSource": "user-wishlist-or-research-candidate",
+      "sourceOrder": 28,
+      "sources": [
+        {
+          "role": "overview",
+          "url": "https://www.morinagamilk.co.jp/learn_enjoy/factory_tour/factory/tone/",
+          "checkedAt": "2026-12-03"
+        },
+        {
+          "role": "program",
+          "url": "https://www.morinagamilk.co.jp/learn_enjoy/factory_tour/factory/tone/general_reserve/",
+          "checkedAt": "2026-12-03"
+        }
+      ]
+    },
+    {
+      "id": "cupnoodles-yokohama",
+      "nameJa": "カップヌードルミュージアム 横浜",
+      "sourceOutlineLabel": "日清",
+      "visitStatus": "wishlist",
+      "selectionStatus": "selected",
+      "category": "museum-workshop",
+      "location": {
+        "region": "神奈川県横浜市",
+        "addressJa": "神奈川県横浜市中区新港2-3-4",
+        "addressSourceUrl": "https://www.cupnoodles-museum.jp/ja/yokohama/",
+        "coordinates": [
+          139.639923,
+          35.454914
+        ],
+        "coordinateOrder": "longitude-latitude",
+        "coordinateQuality": "address-reference",
+        "entranceVerified": false,
+        "entranceNote": null,
+        "geocoding": {
+          "provider": "国土地理院 地理院地図住所検索",
+          "query": "神奈川県横浜市中区新港2-3-4",
+          "matchedLabel": "神奈川県横浜市中区新港二丁目３番",
+          "sourceUrl": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E7%A5%9E%E5%A5%88%E5%B7%9D%E7%9C%8C%E6%A8%AA%E6%B5%9C%E5%B8%82%E4%B8%AD%E5%8C%BA%E6%96%B0%E6%B8%AF2-3-4",
+          "checkedAt": "2026-12-03"
+        },
+        "suitableForRegionalMap": true,
+        "suitableForCloseupMap": false,
+        "coordinateSourceUrl": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E7%A5%9E%E5%A5%88%E5%B7%9D%E7%9C%8C%E6%A8%AA%E6%B5%9C%E5%B8%82%E4%B8%AD%E5%8C%BA%E6%96%B0%E6%B8%AF2-3-4"
+      },
+      "official": {
+        "infoUrl": "https://www.cupnoodles-museum.jp/ja/yokohama/",
+        "bookingGuideUrl": "https://www.cupnoodles-museum.jp/reservation/yokohama/",
+        "reservationUrl": "https://www.cupnoodles-museum.jp/reservation/yokohama/",
+        "checkedAt": "2026-12-03",
+        "linkPolicy": "文章优先贴作者指定的官方说明入口；备用预约深链仅用于对应项目，不能替换主入口。",
+        "currentSeatAvailability": null,
+        "reservationLinkCheck": null,
+        "authorSelectedUrl": true
+      },
+      "programs": [
+        {
+          "id": "museum",
+          "name": "馆内展览／其他制作体验",
+          "bookingMode": "check-course",
+          "note": "普通入馆、My CUPNOODLES 与手作拉面的名额制度分开，不保证普通门票包含体验。",
+          "sourceUrl": "https://www.cupnoodles-museum.jp/reservation/yokohama/",
+          "reservationUrl": null,
+          "checkedAt": "2026-12-03"
+        },
+        {
+          "id": "chicken-ramen",
+          "name": "チキンラーメンファクトリー",
+          "bookingMode": "advance-web",
+          "note": "手作鸡汤拉面，使用所选场馆的官方预约系统。",
+          "sourceUrl": "https://www.cupnoodles-museum.jp/reservation/yokohama/",
+          "reservationUrl": "https://www.cupnoodles-museum.jp/reservation/yokohama/",
+          "checkedAt": "2026-12-03"
+        }
+      ],
+      "review": {
+        "shortReview": null,
+        "overallRecommendation": null,
+        "visits": []
+      },
+      "researchNotes": [],
+      "visitStatusSource": "user-wishlist-or-research-candidate",
+      "sourceOrder": 29,
+      "sources": [
+        {
+          "role": "address",
+          "url": "https://www.cupnoodles-museum.jp/ja/yokohama/",
+          "checkedAt": "2026-12-03"
+        },
+        {
+          "role": "reservation-system",
+          "url": "https://www.cupnoodles-museum.jp/reservation/yokohama/",
+          "checkedAt": "2026-12-03"
+        }
+      ],
+      "articleProgramId": "chicken-ramen"
+    },
+    {
+      "id": "suntory-yamazaki",
+      "nameJa": "サントリー 山崎蒸溜所",
+      "sourceOutlineLabel": "各种蒸馏所",
+      "visitStatus": "wishlist",
+      "selectionStatus": "selected",
+      "category": "distillery",
+      "location": {
+        "region": "大阪府島本町",
+        "addressJa": "大阪府三島郡島本町山崎5-2-1",
+        "addressSourceUrl": "https://www.suntory.co.jp/factory/yamazaki/",
+        "coordinates": [
+          135.6744508,
+          34.8924574
+        ],
+        "coordinateOrder": "longitude-latitude",
+        "coordinateQuality": "official-linked-map",
+        "entranceVerified": false,
+        "entranceNote": null,
+        "geocoding": {
+          "provider": "国土地理院 地理院地図住所検索",
+          "query": "大阪府三島郡島本町山崎5-2-1",
+          "matchedLabel": "大阪府島本町山崎五丁目２番",
+          "sourceUrl": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E5%A4%A7%E9%98%AA%E5%BA%9C%E4%B8%89%E5%B3%B6%E9%83%A1%E5%B3%B6%E6%9C%AC%E7%94%BA%E5%B1%B1%E5%B4%8E5-2-1",
+          "checkedAt": "2026-12-03"
+        },
+        "suitableForRegionalMap": true,
+        "suitableForCloseupMap": true,
+        "coordinateSourceUrl": "https://maps.app.goo.gl/N4Jh5ksBFGik8XKs7",
+        "mapLinkedFromUrl": "https://www.suntory.co.jp/factory/yamazaki/"
+      },
+      "official": {
+        "infoUrl": "https://www.suntory.co.jp/factory/yamazaki/",
+        "bookingGuideUrl": "https://www.suntory.co.jp/factory/yamazaki/",
+        "reservationUrl": null,
+        "checkedAt": "2026-12-03",
+        "linkPolicy": "Prefer bookingGuideUrl in the article; use reservationUrl only for the matching program. Null means no verified stable direct booking link, not no reservation.",
+        "currentSeatAvailability": null
+      },
+      "programs": [
+        {
+          "id": "standard",
+          "name": "通常参观／体验",
+          "bookingMode": "by-program",
+          "note": "候选蒸馏所；从官网选择入场或制造导览，不同课程可能采取抽选或先到先得。",
+          "sourceUrl": "https://www.suntory.co.jp/factory/yamazaki/",
+          "checkedAt": "2026-12-03",
+          "reservationUrl": null
+        }
+      ],
+      "review": {
+        "shortReview": null,
+        "overallRecommendation": null,
+        "visits": []
+      },
+      "researchNotes": [],
+      "visitStatusSource": "user-wishlist-or-research-candidate",
+      "sourceOrder": 30,
+      "sources": [
+        {
+          "role": "program",
+          "url": "https://www.suntory.co.jp/factory/yamazaki/",
+          "checkedAt": "2026-12-03"
+        }
+      ]
+    },
+    {
+      "id": "suntory-hakushu",
+      "nameJa": "サントリー 白州蒸溜所",
+      "sourceOutlineLabel": "各种蒸馏所",
+      "visitStatus": "wishlist",
+      "selectionStatus": "selected",
+      "category": "distillery",
+      "location": {
+        "region": "山梨県北杜市",
+        "addressJa": "山梨県北杜市白州町鳥原2913-1",
+        "addressSourceUrl": "https://www.suntory.co.jp/factory/hakushu/",
+        "coordinates": [
+          138.303616,
+          35.8280752
+        ],
+        "coordinateOrder": "longitude-latitude",
+        "coordinateQuality": "official-linked-map",
+        "entranceVerified": false,
+        "entranceNote": null,
+        "geocoding": {
+          "provider": "国土地理院 地理院地図住所検索",
+          "query": "山梨県北杜市白州町鳥原2913-1",
+          "matchedLabel": "山梨県北杜市白州町鳥原",
+          "sourceUrl": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E5%B1%B1%E6%A2%A8%E7%9C%8C%E5%8C%97%E6%9D%9C%E5%B8%82%E7%99%BD%E5%B7%9E%E7%94%BA%E9%B3%A5%E5%8E%9F2913-1",
+          "checkedAt": "2026-12-03"
+        },
+        "suitableForRegionalMap": true,
+        "suitableForCloseupMap": true,
+        "coordinateSourceUrl": "https://maps.app.goo.gl/ds7hkiMZ7xBLb1LU6",
+        "mapLinkedFromUrl": "https://www.suntory.co.jp/factory/hakushu/"
+      },
+      "official": {
+        "infoUrl": "https://www.suntory.co.jp/factory/hakushu/",
+        "bookingGuideUrl": "https://www.suntory.co.jp/factory/hakushu/",
+        "reservationUrl": null,
+        "checkedAt": "2026-12-03",
+        "linkPolicy": "Prefer bookingGuideUrl in the article; use reservationUrl only for the matching program. Null means no verified stable direct booking link, not no reservation.",
+        "currentSeatAvailability": null
+      },
+      "programs": [
+        {
+          "id": "standard",
+          "name": "通常参观／体验",
+          "bookingMode": "by-program",
+          "note": "候选蒸馏所；场地入场和付费导览按官网分别申请。",
+          "sourceUrl": "https://www.suntory.co.jp/factory/hakushu/",
+          "checkedAt": "2026-12-03",
+          "reservationUrl": null
+        }
+      ],
+      "review": {
+        "shortReview": null,
+        "overallRecommendation": null,
+        "visits": []
+      },
+      "researchNotes": [],
+      "visitStatusSource": "user-wishlist-or-research-candidate",
+      "sourceOrder": 31,
+      "sources": [
+        {
+          "role": "program",
+          "url": "https://www.suntory.co.jp/factory/hakushu/",
+          "checkedAt": "2026-12-03"
+        }
+      ]
+    },
+    {
+      "id": "kirin-fuji-gotemba",
+      "nameJa": "キリンディスティラリー 富士御殿場蒸溜所",
+      "sourceOutlineLabel": "各种蒸馏所",
+      "visitStatus": "wishlist",
+      "selectionStatus": "selected",
+      "category": "distillery",
+      "location": {
+        "region": "静岡県御殿場市",
+        "addressJa": "静岡県御殿場市柴怒田970",
+        "addressSourceUrl": "https://www.kirin.co.jp/experience/factory/gotemba/",
+        "coordinates": [
+          138.899933,
+          35.334778
+        ],
+        "coordinateOrder": "longitude-latitude",
+        "coordinateQuality": "address-reference",
+        "entranceVerified": false,
+        "entranceNote": null,
+        "geocoding": {
+          "provider": "国土地理院 地理院地図住所検索",
+          "query": "静岡県御殿場市柴怒田970",
+          "matchedLabel": "静岡県御殿場市柴怒田９７０番地",
+          "sourceUrl": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E9%9D%99%E5%B2%A1%E7%9C%8C%E5%BE%A1%E6%AE%BF%E5%A0%B4%E5%B8%82%E6%9F%B4%E6%80%92%E7%94%B0970",
+          "checkedAt": "2026-12-03"
+        },
+        "suitableForRegionalMap": true,
+        "suitableForCloseupMap": false,
+        "coordinateSourceUrl": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E9%9D%99%E5%B2%A1%E7%9C%8C%E5%BE%A1%E6%AE%BF%E5%A0%B4%E5%B8%82%E6%9F%B4%E6%80%92%E7%94%B0970"
+      },
+      "official": {
+        "infoUrl": "https://www.kirin.co.jp/experience/factory/gotemba/",
+        "bookingGuideUrl": "https://www.kirin.co.jp/experience/factory/gotemba/event/fs.html",
+        "reservationUrl": "https://kirinfactory.revn.jp/?label=12",
+        "checkedAt": "2026-12-03",
+        "linkPolicy": "Prefer bookingGuideUrl in the article; use reservationUrl only for the matching program. Null means no verified stable direct booking link, not no reservation.",
+        "currentSeatAvailability": null,
+        "reservationLinkCheck": {
+          "checkedAt": "2026-12-03",
+          "method": "read-only HTTP GET",
+          "outcome": "reachable",
+          "finalUrl": "https://kirinfactory.revn.jp/?label=12",
+          "note": null
+        }
+      },
+      "programs": [
+        {
+          "id": "standard",
+          "name": "通常参观／体验",
+          "bookingMode": "advance-web",
+          "note": "候选蒸馏所；制造导览与品鉴，官网线上预约。",
+          "sourceUrl": "https://www.kirin.co.jp/experience/factory/gotemba/event/fs.html",
+          "checkedAt": "2026-12-03",
+          "reservationUrl": "https://kirinfactory.revn.jp/?label=12"
+        }
+      ],
+      "review": {
+        "shortReview": null,
+        "overallRecommendation": null,
+        "visits": []
+      },
+      "researchNotes": [],
+      "visitStatusSource": "user-wishlist-or-research-candidate",
+      "sourceOrder": 32,
+      "sources": [
+        {
+          "role": "address",
+          "url": "https://www.kirin.co.jp/experience/factory/gotemba/",
+          "checkedAt": "2026-12-03"
+        },
+        {
+          "role": "program",
+          "url": "https://www.kirin.co.jp/experience/factory/gotemba/event/fs.html",
+          "checkedAt": "2026-12-03"
+        },
+        {
+          "role": "reservation-system",
+          "url": "https://kirinfactory.revn.jp/?label=12",
+          "checkedAt": "2026-12-03"
+        }
+      ]
+    }
+  ],
+  "mapAttribution": {
+    "addressGeocoding": "国土地理院 地理院地図住所検索; https://maps.gsi.go.jp/",
+    "osm": "© OpenStreetMap contributors; https://www.openstreetmap.org/copyright",
+    "note": "官网链接的商业地图仅用作地点核对来源；不复制底图、截图或地图瓦片。"
+  }
+}

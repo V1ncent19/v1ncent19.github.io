@@ -13,6 +13,7 @@ const TRANSITIONS = {
   pilgrimage: { immersive: ["pj-immersive", "tl-immersive"], boot: "pj-boot", open: "pj-veil-open", beat: 180 },
   terrain: { immersive: ["terrain-immersive", "tl-immersive"], boot: "terrain-boot", open: "terrain-veil-open", beat: 260 },
   reconstructed: { immersive: ["tl-immersive"], boot: "tl-veil-boot", open: "tl-veil-open", beat: 200 },
+  places: { immersive: ["tl-immersive"], boot: "tl-veil-boot", open: "tl-veil-open", beat: 200 },
 } as const;
 const ENTRY_ANIMATIONS = ["travel-log-entry-open", "travel-log-entry-fallback"];
 
@@ -111,7 +112,7 @@ export default function TravelLogShell({ kind, id, wordmark, lang, dataReady, ma
 }) {
   useTravelTransition(kind, dataReady, mapPhase, failed);
   const layout = useMemo(() => ({ storageKey: `travel-log-split:${id}`, legacyStorageKey, ...LOG_LAYOUTS[kind] }), [id, kind, legacyStorageKey]);
-  const journalLayout = kind === "journal" || kind === "reconstructed";
+  const journalLayout = kind === "journal" || kind === "reconstructed" || kind === "places";
   return <LogLayoutContext.Provider value={layout}>
     <div style={{ "--log-default-map-height": `${layout.defaultVh}vh` } as CSSProperties} className={journalLayout ? "travel-layout" : "pj-page"} data-travel-log={id} data-log-kind={kind}>
       {map && (journalLayout ? <div className="map-col" data-log-map>{map}</div> : map)}
