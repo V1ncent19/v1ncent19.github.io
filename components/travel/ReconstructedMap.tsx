@@ -1,6 +1,7 @@
 "use client";
 
 import { whenInitialTravelMapPaints, type ReportLogMap } from "@/lib/travel/log/map-preparation";
+import { onUserMapGesture } from "@/lib/travel/log/map-gestures";
 
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import type { GeoJSONSource, Map as MLMap, Marker } from "maplibre-gl";
@@ -183,8 +184,7 @@ export default function ReconstructedMap({ data, reading, lang, onMapPrepared, o
           }).catch(reportFailure);
         });
         current.on("style.load", () => { if (!removed) void paintMarkers(current, readingRef.current.dayId); });
-        current.on("dragstart", () => setCameraMode("manual"));
-        current.getCanvas().addEventListener("wheel", () => setCameraMode("manual"), { passive: true });
+        onUserMapGesture(current, () => setCameraMode("manual"));
       } catch (cause) { reportFailure(cause); }
     };
     void start();

@@ -1,6 +1,7 @@
 "use client";
 
 import { whenInitialTravelMapPaints, type ReportLogMap } from "@/lib/travel/log/map-preparation";
+import { onUserMapGesture } from "@/lib/travel/log/map-gestures";
 
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import type { GeoJSONSource, Map as MLMap, Marker as MLMarker, StyleSpecification } from "maplibre-gl";
@@ -473,10 +474,10 @@ export default function TerrainMap({ data, reading, lang, onMapPrepared, onNavig
           onMapPreparedRef.current("ready");
         });
       });
-      const manual = () => { followingRef.current = false; setFollow(false); };
-      map.on("dragstart", manual);
-      map.on("wheel", manual);
-      map.on("touchstart", manual);
+      onUserMapGesture(map, () => {
+        followingRef.current = false;
+        setFollow(false);
+      });
       // ResizeObserver can fire while MapLibre is still draining its render
       // task queue (notably during a smooth chapter jump). Defer and collapse
       // those notifications so resize() never re-enters the renderer.

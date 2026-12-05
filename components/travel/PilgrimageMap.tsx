@@ -1,6 +1,7 @@
 "use client";
 
 import { whenInitialTravelMapPaints, type ReportLogMap } from "@/lib/travel/log/map-preparation";
+import { onUserMapGesture } from "@/lib/travel/log/map-gestures";
 
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import type { Map as MLMap, GeoJSONSource, MapMouseEvent, Point } from "maplibre-gl";
@@ -1207,31 +1208,17 @@ export default function PilgrimageMap({
   useEffect(() => {
     const m = mapRef.current;
     if (!m || !ready) return;
-    // Only REAL gestures. Deliberately NOT `zoomstart`: our own easeTo fires it
-    // too, so listening there would have the follow camera pause itself the
-    // instant it moved. `dragstart` covers pointer/touch panning, `wheel` the
-    // modifier-wheel zoom, `touchstart` the two-finger pinch (pinch zoom also
-    // produces `dragstart` on some platforms, but not all).
-    //
     // A gesture parks the camera in "manual". It does NOT quietly re-arm
     // following for the next stop, which is what the old one-shot
     // `userMovedRef` did — that made "look at something else for a second"
     // impossible without turning the mode off in the pill.
-    const onUser = () => {
+    return onUserMapGesture(m, () => {
       cameraOwnedRef.current = true;
       if (cameraModeRef.current === "follow" || cameraModeRef.current === "overview") {
         cameraModeRef.current = cameraAfterGesture();
         applyCameraMode(cameraModeRef.current);
       }
-    };
-    m.on("dragstart", onUser);
-    m.on("wheel", onUser);
-    m.on("touchstart", onUser);
-    return () => {
-      m.off("dragstart", onUser);
-      m.off("wheel", onUser);
-      m.off("touchstart", onUser);
-    };
+    });
   }, [ready]);
 
   useEffect(() => {

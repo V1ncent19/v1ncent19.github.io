@@ -4,6 +4,11 @@
 
 最初走查是候选建议；下文后续记录包含实际修改、撤销与试验。**当前定稿以 `FEATURE_HOME_NAVIGATION.md` 和 `FEATURE_TRAVEL_LOG.md` 为准**，不能把历史参数当成现行规则。About 整组文字下移只讨论过，尚未实施；用户已撤回后续 Anitabi 幕布故障报告。
 
+## 2026-12-04 地图滚轮误接管修复
+
+- 旧版已复现首次普通滚轮误入 manual。根因是应用监听原始 wheel，在 MapLibre 的 cooperativeGestures 判断之前接管故事镜头。四种地图统一使用 `onUserMapGesture`：未获准的 wheel 不改变模式；有效 wheel 在第一帧前暂停故事相机，实际其他手势以带 originalEvent 的 movestart 接管，程序运镜不会暂停自身。
+- Edge 回归六篇游记，覆盖首次／连续滚轮、触控板小 delta、真实 Ctrl 缩放、正文滚动继续跟随、Resume story 及之后的余量；四种地图拖拽接管亦通过。隔离文档滚动时中心／倍率或 DOM 标点投影完全不变，释放滚动后故事镜头继续工作。81 页构建／类型及目标 lint 通过。仅本机 main 工作树修复，未提交或发布。
+
 ## 2026-12-03 Playground 加载优化选择性发布
 
 - 发布基线为已成功部署的 `06f8fc7`，含台湾／埃及城镇运镜及 Evanston 起段全景；本批只新增 Playground 加载优化。日本见学仍在原工作树，烧纸全部未提交内容另留 `codex/playground-burn` 工作树；发布目录不存在烧纸模块／测试页或 Japan Kengaku 路由，旅行数据、照片、字体与线上基线无差异。

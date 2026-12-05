@@ -1,9 +1,15 @@
 # Handover — 站点现状与新功能启动入口
 
-**最后更新：2026-12-03。** 这是 `structure_file/` 的主入口。接手时**先读这一份**，再按需查：
+**最后更新：2026-12-04。** 这是 `structure_file/` 的主入口。接手时**先读这一份**，再按需查：
 `ARCHITECTURE.md`（系统怎么搭的）、`CONVENTIONS.md`（该怎么做）、`FEATURE_TRAVEL_LOG.md`（公共日志）、`FEATURE_GUATEMALA_TERRAIN_LOG.md`（Guatemala 三维地形日志）、`FEATURE_PILGRIMAGE.md`（巡礼页）、`FEATURE_HOME_NAVIGATION.md`（首页、导航、标签与卡片）。
 
 ---
+
+## 2026-12-04 地图滚轮与故事跟随（已修复，未发布）
+
+旧版已用真实 Edge 滚轮复现：第一次未按 Ctrl 的滚轮即进入 manual／显示恢复按钮。四种地图统一通过 `lib/travel/log/map-gestures.ts` 接管镜头：实际手势的 `movestart.originalEvent`；滚轮则先匹配 MapLibre 的协作手势许可、平台修饰键与非零 delta，再在延迟缩放帧之前暂停故事更新。普通滚轮仍由 MapLibre 显示原提示，并滚动正文，不接管相机。
+
+`scripts/check-map-wheel.mjs` 覆盖 PTES、台湾、埃及、巡礼、Guatemala、France：首次／连续未修饰滚轮和触控板小 delta 只提示、无额外镜头变化，正文仍滚动且后续章节仍驱动相机；Ctrl + 滚轮接管、恢复跟随、恢复后的未修饰余量通过。四种实现另验拖拽接管。测试用 document 冒泡监听临时冻结页面滚动来分离“滚轮缩放”与正常的故事运镜，随后释放并验证正文滚动。81 页构建／类型／引用／双语和目标 lint 通过（TravelMap 两项既有 hook 警告）；未提交或发布。
 
 ## 2026-12-03 选择性发布：Playground 加载优化
 

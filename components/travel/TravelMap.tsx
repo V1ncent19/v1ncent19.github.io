@@ -1,6 +1,7 @@
 "use client";
 
 import { whenInitialTravelMapPaints, type ReportLogMap } from "@/lib/travel/log/map-preparation";
+import { onUserMapGesture } from "@/lib/travel/log/map-gestures";
 
 // REQUIRED: maplibre-gl.css carries the container (.maplibregl-map is
 // position:relative / overflow:hidden) plus the attribution + control chrome.
@@ -889,13 +890,9 @@ export default function TravelMap({
 
       remountRef.current = tryRemount;
 
-      // explore mode: any direct manipulation pauses the story camera
-      const explore = () => {
+      onUserMapGesture(map, () => {
         if (modeRef.current === "follow") onUserInteract();
-      };
-      map.on("dragstart", explore);
-      map.on("wheel", explore);
-      map.on("touchstart", explore);
+      });
 
       // v21: with no special basemap chosen, the vector pair follows
       // <html class="dark"> — the 自/昼/夜 radio, or the OS when the mode is

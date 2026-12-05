@@ -26,6 +26,7 @@
 | `components/travel/log/TravelLogPage.tsx` | 解析期沉浸/幕布脚本；连接语言与内容类型；生成页面 metadata |
 | `TravelLogShell.tsx` | 公共框架、返回、离场动画、幕布就绪/超时/失败处理、加载与错误状态、布局 context |
 | `lib/travel/log/map-preparation.ts` | 四种地图共用的首帧就绪检测与状态类型 |
+| `lib/travel/log/map-gestures.ts` | 只将 MapLibre 许可的非零修饰键滚轮／真实相机手势交给手动探索；拦截的普通滚轮只提示并保留故事跟随 |
 | `ChapterNavigation.tsx` | 一份章节测量、阅读百分比、桌面轨道、移动端拖拽提示、目录与返回顶部逻辑；保留两套正文边栏的视觉 skin |
 | `MapToolbar.tsx` | 公共主题控件与定位；地图专属按钮通过 children 接入 |
 | `TravelLogFacts.tsx` | 三列开场元数据窗格；每种日志提供自己的 label/value，但不再复制结构和样式 |
